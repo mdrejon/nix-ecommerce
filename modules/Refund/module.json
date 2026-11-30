@@ -1,0 +1,13 @@
+{
+  "name": "Refund",
+  "alias": "refund",
+  "description": "Customer refund requests, vendor decisions, and wallet/gateway refunds",
+  "version": "1.0.0",
+  "priority": 50,
+  "type": "feature",
+  "required": false,
+  "requires": [],
+  "providers": [
+    "Modules\\Refund\\Providers\\RefundServiceProvider"
+  ]
+}

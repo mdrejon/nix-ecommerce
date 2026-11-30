@@ -1,0 +1,14 @@
+/* Panel custom styles (Bootstrap 5 / Datta Able) */
+
+.cursor-pointer {
+    cursor: pointer;
+}
+
+.multiselect {
+    --ms-font-size: 0.9rem;
+    --ms-min-height: 38px;
+    --ms-border-color: #ced4da;
+    --ms-radius: 4px;
+    --ms-tag-bg: #fcca19;
+    --ms-tag-color: #2c2c2c;
+}

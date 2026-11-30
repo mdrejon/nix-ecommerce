@@ -1,0 +1,5 @@
+<?php
+
+use Illuminate\Support\Facades\Route;
+
+// Vendor routes for {{NAME}} module (prefixed /vendor, named vendor.*)

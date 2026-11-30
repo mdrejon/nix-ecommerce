@@ -1,0 +1,13 @@
+{
+  "name": "Hello",
+  "alias": "hello",
+  "description": "Fixture module for tests",
+  "version": "1.0.0",
+  "priority": 50,
+  "type": "feature",
+  "required": false,
+  "requires": [],
+  "providers": [
+    "Tests\\Fixtures\\Modules\\Hello\\Providers\\HelloServiceProvider"
+  ]
+}

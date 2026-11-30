@@ -1,0 +1,13 @@
+{
+  "name": "BulkPayment",
+  "alias": "bulk-payment",
+  "description": "Manual bank / mobile-banking transfer with payment proof upload and bulk multi-order payment",
+  "version": "1.0.0",
+  "priority": 50,
+  "type": "payment",
+  "required": false,
+  "requires": [],
+  "providers": [
+    "Modules\\BulkPayment\\Providers\\BulkPaymentServiceProvider"
+  ]
+}

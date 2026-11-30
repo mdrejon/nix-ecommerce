@@ -1,0 +1,13 @@
+{
+  "name": "Coinbase",
+  "alias": "coinbase",
+  "description": "Coinbase Commerce crypto payment gateway",
+  "version": "1.0.0",
+  "priority": 50,
+  "type": "payment",
+  "required": false,
+  "requires": [],
+  "providers": [
+    "Modules\\Coinbase\\Providers\\CoinbaseServiceProvider"
+  ]
+}

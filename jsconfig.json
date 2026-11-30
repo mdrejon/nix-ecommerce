@@ -1,0 +1,13 @@
+{
+    "compilerOptions": {
+        "baseUrl": ".",
+        "paths": {
+            "@shared/*": ["resources/js/shared/*"],
+            "@storefront/*": ["resources/js/storefront/*"],
+            "@panel/*": ["resources/js/panel/*"],
+            "@modules/*": ["modules/*"],
+            "ziggy-js": ["vendor/tightenco/ziggy"]
+        }
+    },
+    "exclude": ["node_modules", "public"]
+}

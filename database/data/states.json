@@ -1,0 +1,1767 @@
+[
+    {
+        "country_code": "AU",
+        "name": "Australian Capital Territory",
+        "code": "ACT"
+    },
+    {
+        "country_code": "AU",
+        "name": "New South Wales",
+        "code": "NSW"
+    },
+    {
+        "country_code": "AU",
+        "name": "Northern Territory",
+        "code": "NT"
+    },
+    {
+        "country_code": "AU",
+        "name": "Queensland",
+        "code": "QLD"
+    },
+    {
+        "country_code": "AU",
+        "name": "South Australia",
+        "code": "SA"
+    },
+    {
+        "country_code": "AU",
+        "name": "Tasmania",
+        "code": "TAS"
+    },
+    {
+        "country_code": "AU",
+        "name": "Victoria",
+        "code": "VIC"
+    },
+    {
+        "country_code": "AU",
+        "name": "Western Australia",
+        "code": "WA"
+    },
+    {
+        "country_code": "BD",
+        "name": "Barisal",
+        "code": "A"
+    },
+    {
+        "country_code": "BD",
+        "name": "Chittagong",
+        "code": "B"
+    },
+    {
+        "country_code": "BD",
+        "name": "Dhaka",
+        "code": "C"
+    },
+    {
+        "country_code": "BD",
+        "name": "Khulna",
+        "code": "D"
+    },
+    {
+        "country_code": "BD",
+        "name": "Mymensingh",
+        "code": "H"
+    },
+    {
+        "country_code": "BD",
+        "name": "Rajshahi",
+        "code": "E"
+    },
+    {
+        "country_code": "BD",
+        "name": "Rangpur",
+        "code": "F"
+    },
+    {
+        "country_code": "BD",
+        "name": "Sylhet",
+        "code": "G"
+    },
+    {
+        "country_code": "CA",
+        "name": "Alberta",
+        "code": "AB"
+    },
+    {
+        "country_code": "CA",
+        "name": "British Columbia",
+        "code": "BC"
+    },
+    {
+        "country_code": "CA",
+        "name": "Manitoba",
+        "code": "MB"
+    },
+    {
+        "country_code": "CA",
+        "name": "New Brunswick",
+        "code": "NB"
+    },
+    {
+        "country_code": "CA",
+        "name": "Newfoundland and Labrador",
+        "code": "NL"
+    },
+    {
+        "country_code": "CA",
+        "name": "Northwest Territories",
+        "code": "NT"
+    },
+    {
+        "country_code": "CA",
+        "name": "Nova Scotia",
+        "code": "NS"
+    },
+    {
+        "country_code": "CA",
+        "name": "Nunavut",
+        "code": "NU"
+    },
+    {
+        "country_code": "CA",
+        "name": "Ontario",
+        "code": "ON"
+    },
+    {
+        "country_code": "CA",
+        "name": "Prince Edward Island",
+        "code": "PE"
+    },
+    {
+        "country_code": "CA",
+        "name": "Quebec",
+        "code": "QC"
+    },
+    {
+        "country_code": "CA",
+        "name": "Saskatchewan",
+        "code": "SK"
+    },
+    {
+        "country_code": "CA",
+        "name": "Yukon",
+        "code": "YT"
+    },
+    {
+        "country_code": "IN",
+        "name": "Andaman and Nicobar Islands",
+        "code": "AN"
+    },
+    {
+        "country_code": "IN",
+        "name": "Andhra Pradesh",
+        "code": "AP"
+    },
+    {
+        "country_code": "IN",
+        "name": "Arunachal Pradesh",
+        "code": "AR"
+    },
+    {
+        "country_code": "IN",
+        "name": "Assam",
+        "code": "AS"
+    },
+    {
+        "country_code": "IN",
+        "name": "Bihar",
+        "code": "BR"
+    },
+    {
+        "country_code": "IN",
+        "name": "Chandigarh",
+        "code": "CH"
+    },
+    {
+        "country_code": "IN",
+        "name": "Chhattisgarh",
+        "code": "CT"
+    },
+    {
+        "country_code": "IN",
+        "name": "Dadra and Nagar Haveli and Daman and Diu",
+        "code": "DH"
+    },
+    {
+        "country_code": "IN",
+        "name": "Delhi",
+        "code": "DL"
+    },
+    {
+        "country_code": "IN",
+        "name": "Goa",
+        "code": "GA"
+    },
+    {
+        "country_code": "IN",
+        "name": "Gujarat",
+        "code": "GJ"
+    },
+    {
+        "country_code": "IN",
+        "name": "Haryana",
+        "code": "HR"
+    },
+    {
+        "country_code": "IN",
+        "name": "Himachal Pradesh",
+        "code": "HP"
+    },
+    {
+        "country_code": "IN",
+        "name": "Jammu and Kashmir",
+        "code": "JK"
+    },
+    {
+        "country_code": "IN",
+        "name": "Jharkhand",
+        "code": "JH"
+    },
+    {
+        "country_code": "IN",
+        "name": "Karnataka",
+        "code": "KA"
+    },
+    {
+        "country_code": "IN",
+        "name": "Kerala",
+        "code": "KL"
+    },
+    {
+        "country_code": "IN",
+        "name": "Ladakh",
+        "code": "LA"
+    },
+    {
+        "country_code": "IN",
+        "name": "Lakshadweep",
+        "code": "LD"
+    },
+    {
+        "country_code": "IN",
+        "name": "Madhya Pradesh",
+        "code": "MP"
+    },
+    {
+        "country_code": "IN",
+        "name": "Maharashtra",
+        "code": "MH"
+    },
+    {
+        "country_code": "IN",
+        "name": "Manipur",
+        "code": "MN"
+    },
+    {
+        "country_code": "IN",
+        "name": "Meghalaya",
+        "code": "ML"
+    },
+    {
+        "country_code": "IN",
+        "name": "Mizoram",
+        "code": "MZ"
+    },
+    {
+        "country_code": "IN",
+        "name": "Nagaland",
+        "code": "NL"
+    },
+    {
+        "country_code": "IN",
+        "name": "Odisha",
+        "code": "OR"
+    },
+    {
+        "country_code": "IN",
+        "name": "Puducherry",
+        "code": "PY"
+    },
+    {
+        "country_code": "IN",
+        "name": "Punjab",
+        "code": "PB"
+    },
+    {
+        "country_code": "IN",
+        "name": "Rajasthan",
+        "code": "RJ"
+    },
+    {
+        "country_code": "IN",
+        "name": "Sikkim",
+        "code": "SK"
+    },
+    {
+        "country_code": "IN",
+        "name": "Tamil Nadu",
+        "code": "TN"
+    },
+    {
+        "country_code": "IN",
+        "name": "Telangana",
+        "code": "TG"
+    },
+    {
+        "country_code": "IN",
+        "name": "Tripura",
+        "code": "TR"
+    },
+    {
+        "country_code": "IN",
+        "name": "Uttar Pradesh",
+        "code": "UP"
+    },
+    {
+        "country_code": "IN",
+        "name": "Uttarakhand",
+        "code": "UK"
+    },
+    {
+        "country_code": "IN",
+        "name": "West Bengal",
+        "code": "WB"
+    },
+    {
+        "country_code": "AE",
+        "name": "Abu Dhabi",
+        "code": "AZ"
+    },
+    {
+        "country_code": "AE",
+        "name": "Ajman",
+        "code": "AJ"
+    },
+    {
+        "country_code": "AE",
+        "name": "Dubai",
+        "code": "DU"
+    },
+    {
+        "country_code": "AE",
+        "name": "Fujairah",
+        "code": "FU"
+    },
+    {
+        "country_code": "AE",
+        "name": "Ras Al Khaimah",
+        "code": "RK"
+    },
+    {
+        "country_code": "AE",
+        "name": "Sharjah",
+        "code": "SH"
+    },
+    {
+        "country_code": "AE",
+        "name": "Umm Al Quwain",
+        "code": "UQ"
+    },
+    {
+        "country_code": "GB",
+        "name": "Aberdeen",
+        "code": "ABE"
+    },
+    {
+        "country_code": "GB",
+        "name": "Aberdeenshire",
+        "code": "ABD"
+    },
+    {
+        "country_code": "GB",
+        "name": "Angus",
+        "code": "ANS"
+    },
+    {
+        "country_code": "GB",
+        "name": "Antrim and Newtownabbey",
+        "code": "ANN"
+    },
+    {
+        "country_code": "GB",
+        "name": "Ards and North Down",
+        "code": "AND"
+    },
+    {
+        "country_code": "GB",
+        "name": "Argyll and Bute",
+        "code": "AGB"
+    },
+    {
+        "country_code": "GB",
+        "name": "Armagh, Banbridge and Craigavon",
+        "code": "ABC"
+    },
+    {
+        "country_code": "GB",
+        "name": "Barking and Dagenham",
+        "code": "BDG"
+    },
+    {
+        "country_code": "GB",
+        "name": "Barnet",
+        "code": "BNE"
+    },
+    {
+        "country_code": "GB",
+        "name": "Barnsley",
+        "code": "BNS"
+    },
+    {
+        "country_code": "GB",
+        "name": "Bath and North East Somerset",
+        "code": "BAS"
+    },
+    {
+        "country_code": "GB",
+        "name": "Bedford",
+        "code": "BDF"
+    },
+    {
+        "country_code": "GB",
+        "name": "Belfast",
+        "code": "BFS"
+    },
+    {
+        "country_code": "GB",
+        "name": "Bexley",
+        "code": "BEX"
+    },
+    {
+        "country_code": "GB",
+        "name": "Birmingham",
+        "code": "BIR"
+    },
+    {
+        "country_code": "GB",
+        "name": "Blackburn with Darwen",
+        "code": "BBD"
+    },
+    {
+        "country_code": "GB",
+        "name": "Blackpool",
+        "code": "BPL"
+    },
+    {
+        "country_code": "GB",
+        "name": "Blaenau Gwent",
+        "code": "BGW"
+    },
+    {
+        "country_code": "GB",
+        "name": "Bolton",
+        "code": "BOL"
+    },
+    {
+        "country_code": "GB",
+        "name": "Bournemouth, Christchurch and Poole",
+        "code": "BCP"
+    },
+    {
+        "country_code": "GB",
+        "name": "Bracknell Forest",
+        "code": "BRC"
+    },
+    {
+        "country_code": "GB",
+        "name": "Bradford",
+        "code": "BRD"
+    },
+    {
+        "country_code": "GB",
+        "name": "Brent",
+        "code": "BEN"
+    },
+    {
+        "country_code": "GB",
+        "name": "Bridgend",
+        "code": "BGE"
+    },
+    {
+        "country_code": "GB",
+        "name": "Brighton and Hove",
+        "code": "BNH"
+    },
+    {
+        "country_code": "GB",
+        "name": "Bristol",
+        "code": "BST"
+    },
+    {
+        "country_code": "GB",
+        "name": "Bromley",
+        "code": "BRY"
+    },
+    {
+        "country_code": "GB",
+        "name": "Buckinghamshire",
+        "code": "BKM"
+    },
+    {
+        "country_code": "GB",
+        "name": "Bury",
+        "code": "BUR"
+    },
+    {
+        "country_code": "GB",
+        "name": "Caerphilly",
+        "code": "CAY"
+    },
+    {
+        "country_code": "GB",
+        "name": "Calderdale",
+        "code": "CLD"
+    },
+    {
+        "country_code": "GB",
+        "name": "Cambridgeshire",
+        "code": "CAM"
+    },
+    {
+        "country_code": "GB",
+        "name": "Camden",
+        "code": "CMD"
+    },
+    {
+        "country_code": "GB",
+        "name": "Cardiff",
+        "code": "CRF"
+    },
+    {
+        "country_code": "GB",
+        "name": "Carmarthenshire",
+        "code": "CMN"
+    },
+    {
+        "country_code": "GB",
+        "name": "Causeway Coast and Glens",
+        "code": "CCG"
+    },
+    {
+        "country_code": "GB",
+        "name": "Central Bedfordshire",
+        "code": "CBF"
+    },
+    {
+        "country_code": "GB",
+        "name": "Ceredigion",
+        "code": "CGN"
+    },
+    {
+        "country_code": "GB",
+        "name": "Cheshire East",
+        "code": "CHE"
+    },
+    {
+        "country_code": "GB",
+        "name": "Cheshire West and Chester",
+        "code": "CHW"
+    },
+    {
+        "country_code": "GB",
+        "name": "City of Kingston upon Hull",
+        "code": "KHL"
+    },
+    {
+        "country_code": "GB",
+        "name": "City of Southampton",
+        "code": "STH"
+    },
+    {
+        "country_code": "GB",
+        "name": "Clackmannanshire",
+        "code": "CLK"
+    },
+    {
+        "country_code": "GB",
+        "name": "Conwy",
+        "code": "CWY"
+    },
+    {
+        "country_code": "GB",
+        "name": "Cornwall",
+        "code": "CON"
+    },
+    {
+        "country_code": "GB",
+        "name": "Coventry",
+        "code": "COV"
+    },
+    {
+        "country_code": "GB",
+        "name": "Croydon",
+        "code": "CRY"
+    },
+    {
+        "country_code": "GB",
+        "name": "Cumbria",
+        "code": "CMA"
+    },
+    {
+        "country_code": "GB",
+        "name": "Darlington",
+        "code": "DAL"
+    },
+    {
+        "country_code": "GB",
+        "name": "Denbighshire",
+        "code": "DEN"
+    },
+    {
+        "country_code": "GB",
+        "name": "Derby",
+        "code": "DER"
+    },
+    {
+        "country_code": "GB",
+        "name": "Derbyshire",
+        "code": "DBY"
+    },
+    {
+        "country_code": "GB",
+        "name": "Derry City and Strabane",
+        "code": "DRS"
+    },
+    {
+        "country_code": "GB",
+        "name": "Devon",
+        "code": "DEV"
+    },
+    {
+        "country_code": "GB",
+        "name": "Doncaster",
+        "code": "DNC"
+    },
+    {
+        "country_code": "GB",
+        "name": "Dorset",
+        "code": "DOR"
+    },
+    {
+        "country_code": "GB",
+        "name": "Dudley",
+        "code": "DUD"
+    },
+    {
+        "country_code": "GB",
+        "name": "Dumfries and Galloway",
+        "code": "DGY"
+    },
+    {
+        "country_code": "GB",
+        "name": "Dundee",
+        "code": "DND"
+    },
+    {
+        "country_code": "GB",
+        "name": "Durham",
+        "code": "DUR"
+    },
+    {
+        "country_code": "GB",
+        "name": "Ealing",
+        "code": "EAL"
+    },
+    {
+        "country_code": "GB",
+        "name": "East Ayrshire",
+        "code": "EAY"
+    },
+    {
+        "country_code": "GB",
+        "name": "East Dunbartonshire",
+        "code": "EDU"
+    },
+    {
+        "country_code": "GB",
+        "name": "East Lothian",
+        "code": "ELN"
+    },
+    {
+        "country_code": "GB",
+        "name": "East Renfrewshire",
+        "code": "ERW"
+    },
+    {
+        "country_code": "GB",
+        "name": "East Riding of Yorkshire",
+        "code": "ERY"
+    },
+    {
+        "country_code": "GB",
+        "name": "East Sussex",
+        "code": "ESX"
+    },
+    {
+        "country_code": "GB",
+        "name": "Edinburgh",
+        "code": "EDH"
+    },
+    {
+        "country_code": "GB",
+        "name": "Enfield",
+        "code": "ENF"
+    },
+    {
+        "country_code": "GB",
+        "name": "England",
+        "code": "ENG"
+    },
+    {
+        "country_code": "GB",
+        "name": "Essex",
+        "code": "ESS"
+    },
+    {
+        "country_code": "GB",
+        "name": "Falkirk",
+        "code": "FAL"
+    },
+    {
+        "country_code": "GB",
+        "name": "Fermanagh and Omagh",
+        "code": "FMO"
+    },
+    {
+        "country_code": "GB",
+        "name": "Fife",
+        "code": "FIF"
+    },
+    {
+        "country_code": "GB",
+        "name": "Flintshire",
+        "code": "FLN"
+    },
+    {
+        "country_code": "GB",
+        "name": "Gateshead",
+        "code": "GAT"
+    },
+    {
+        "country_code": "GB",
+        "name": "Glasgow",
+        "code": "GLG"
+    },
+    {
+        "country_code": "GB",
+        "name": "Gloucestershire",
+        "code": "GLS"
+    },
+    {
+        "country_code": "GB",
+        "name": "Greenwich",
+        "code": "GRE"
+    },
+    {
+        "country_code": "GB",
+        "name": "Gwynedd",
+        "code": "GWN"
+    },
+    {
+        "country_code": "GB",
+        "name": "Hackney",
+        "code": "HCK"
+    },
+    {
+        "country_code": "GB",
+        "name": "Halton",
+        "code": "HAL"
+    },
+    {
+        "country_code": "GB",
+        "name": "Hammersmith and Fulham",
+        "code": "HMF"
+    },
+    {
+        "country_code": "GB",
+        "name": "Hampshire",
+        "code": "HAM"
+    },
+    {
+        "country_code": "GB",
+        "name": "Haringey",
+        "code": "HRY"
+    },
+    {
+        "country_code": "GB",
+        "name": "Harrow",
+        "code": "HRW"
+    },
+    {
+        "country_code": "GB",
+        "name": "Hartlepool",
+        "code": "HPL"
+    },
+    {
+        "country_code": "GB",
+        "name": "Havering",
+        "code": "HAV"
+    },
+    {
+        "country_code": "GB",
+        "name": "Herefordshire",
+        "code": "HEF"
+    },
+    {
+        "country_code": "GB",
+        "name": "Hertfordshire",
+        "code": "HRT"
+    },
+    {
+        "country_code": "GB",
+        "name": "Highland",
+        "code": "HLD"
+    },
+    {
+        "country_code": "GB",
+        "name": "Hillingdon",
+        "code": "HIL"
+    },
+    {
+        "country_code": "GB",
+        "name": "Hounslow",
+        "code": "HNS"
+    },
+    {
+        "country_code": "GB",
+        "name": "Inverclyde",
+        "code": "IVC"
+    },
+    {
+        "country_code": "GB",
+        "name": "Isle of Anglesey",
+        "code": "AGY"
+    },
+    {
+        "country_code": "GB",
+        "name": "Isle of Wight",
+        "code": "IOW"
+    },
+    {
+        "country_code": "GB",
+        "name": "Isles of Scilly",
+        "code": "IOS"
+    },
+    {
+        "country_code": "GB",
+        "name": "Islington",
+        "code": "ISL"
+    },
+    {
+        "country_code": "GB",
+        "name": "Kensington and Chelsea",
+        "code": "KEC"
+    },
+    {
+        "country_code": "GB",
+        "name": "Kent",
+        "code": "KEN"
+    },
+    {
+        "country_code": "GB",
+        "name": "Kingston upon Thames",
+        "code": "KTT"
+    },
+    {
+        "country_code": "GB",
+        "name": "Kirklees",
+        "code": "KIR"
+    },
+    {
+        "country_code": "GB",
+        "name": "Knowsley",
+        "code": "KWL"
+    },
+    {
+        "country_code": "GB",
+        "name": "Lambeth",
+        "code": "LBH"
+    },
+    {
+        "country_code": "GB",
+        "name": "Lancashire",
+        "code": "LAN"
+    },
+    {
+        "country_code": "GB",
+        "name": "Leeds",
+        "code": "LDS"
+    },
+    {
+        "country_code": "GB",
+        "name": "Leicester",
+        "code": "LCE"
+    },
+    {
+        "country_code": "GB",
+        "name": "Leicestershire",
+        "code": "LEC"
+    },
+    {
+        "country_code": "GB",
+        "name": "Lewisham",
+        "code": "LEW"
+    },
+    {
+        "country_code": "GB",
+        "name": "Lincolnshire",
+        "code": "LIN"
+    },
+    {
+        "country_code": "GB",
+        "name": "Lisburn and Castlereagh",
+        "code": "LBC"
+    },
+    {
+        "country_code": "GB",
+        "name": "Liverpool",
+        "code": "LIV"
+    },
+    {
+        "country_code": "GB",
+        "name": "London",
+        "code": "LND"
+    },
+    {
+        "country_code": "GB",
+        "name": "Luton",
+        "code": "LUT"
+    },
+    {
+        "country_code": "GB",
+        "name": "Manchester",
+        "code": "MAN"
+    },
+    {
+        "country_code": "GB",
+        "name": "Medway",
+        "code": "MDW"
+    },
+    {
+        "country_code": "GB",
+        "name": "Merthyr Tydfil",
+        "code": "MTY"
+    },
+    {
+        "country_code": "GB",
+        "name": "Merton",
+        "code": "MRT"
+    },
+    {
+        "country_code": "GB",
+        "name": "Mid and East Antrim",
+        "code": "MEA"
+    },
+    {
+        "country_code": "GB",
+        "name": "Mid Ulster",
+        "code": "MUL"
+    },
+    {
+        "country_code": "GB",
+        "name": "Middlesbrough",
+        "code": "MDB"
+    },
+    {
+        "country_code": "GB",
+        "name": "Midlothian",
+        "code": "MLN"
+    },
+    {
+        "country_code": "GB",
+        "name": "Milton Keynes",
+        "code": "MIK"
+    },
+    {
+        "country_code": "GB",
+        "name": "Monmouthshire",
+        "code": "MON"
+    },
+    {
+        "country_code": "GB",
+        "name": "Moray",
+        "code": "MRY"
+    },
+    {
+        "country_code": "GB",
+        "name": "Neath Port Talbot",
+        "code": "NTL"
+    },
+    {
+        "country_code": "GB",
+        "name": "Newcastle upon Tyne",
+        "code": "NET"
+    },
+    {
+        "country_code": "GB",
+        "name": "Newham",
+        "code": "NWM"
+    },
+    {
+        "country_code": "GB",
+        "name": "Newport",
+        "code": "NWP"
+    },
+    {
+        "country_code": "GB",
+        "name": "Newry, Mourne and Down",
+        "code": "NMD"
+    },
+    {
+        "country_code": "GB",
+        "name": "Norfolk",
+        "code": "NFK"
+    },
+    {
+        "country_code": "GB",
+        "name": "North Ayrshire",
+        "code": "NAY"
+    },
+    {
+        "country_code": "GB",
+        "name": "North East Lincolnshire",
+        "code": "NEL"
+    },
+    {
+        "country_code": "GB",
+        "name": "North Lanarkshire",
+        "code": "NLK"
+    },
+    {
+        "country_code": "GB",
+        "name": "North Lincolnshire",
+        "code": "NLN"
+    },
+    {
+        "country_code": "GB",
+        "name": "North Northamptonshire",
+        "code": "NNH"
+    },
+    {
+        "country_code": "GB",
+        "name": "North Somerset",
+        "code": "NSM"
+    },
+    {
+        "country_code": "GB",
+        "name": "North Tyneside",
+        "code": "NTY"
+    },
+    {
+        "country_code": "GB",
+        "name": "North Yorkshire",
+        "code": "NYK"
+    },
+    {
+        "country_code": "GB",
+        "name": "Northern Ireland",
+        "code": "NIR"
+    },
+    {
+        "country_code": "GB",
+        "name": "Northumberland",
+        "code": "NBL"
+    },
+    {
+        "country_code": "GB",
+        "name": "Nottingham",
+        "code": "NGM"
+    },
+    {
+        "country_code": "GB",
+        "name": "Nottinghamshire",
+        "code": "NTT"
+    },
+    {
+        "country_code": "GB",
+        "name": "Oldham",
+        "code": "OLD"
+    },
+    {
+        "country_code": "GB",
+        "name": "Orkney Islands",
+        "code": "ORK"
+    },
+    {
+        "country_code": "GB",
+        "name": "Outer Hebrides",
+        "code": "ELS"
+    },
+    {
+        "country_code": "GB",
+        "name": "Oxfordshire",
+        "code": "OXF"
+    },
+    {
+        "country_code": "GB",
+        "name": "Pembrokeshire",
+        "code": "PEM"
+    },
+    {
+        "country_code": "GB",
+        "name": "Perth and Kinross",
+        "code": "PKN"
+    },
+    {
+        "country_code": "GB",
+        "name": "Peterborough",
+        "code": "PTE"
+    },
+    {
+        "country_code": "GB",
+        "name": "Plymouth",
+        "code": "PLY"
+    },
+    {
+        "country_code": "GB",
+        "name": "Portsmouth",
+        "code": "POR"
+    },
+    {
+        "country_code": "GB",
+        "name": "Powys",
+        "code": "POW"
+    },
+    {
+        "country_code": "GB",
+        "name": "Reading",
+        "code": "RDG"
+    },
+    {
+        "country_code": "GB",
+        "name": "Redbridge",
+        "code": "RDB"
+    },
+    {
+        "country_code": "GB",
+        "name": "Redcar and Cleveland",
+        "code": "RCC"
+    },
+    {
+        "country_code": "GB",
+        "name": "Renfrewshire",
+        "code": "RFW"
+    },
+    {
+        "country_code": "GB",
+        "name": "Rhondda Cynon Taf",
+        "code": "RCT"
+    },
+    {
+        "country_code": "GB",
+        "name": "Richmond upon Thames",
+        "code": "RIC"
+    },
+    {
+        "country_code": "GB",
+        "name": "Rochdale",
+        "code": "RCH"
+    },
+    {
+        "country_code": "GB",
+        "name": "Rotherham",
+        "code": "ROT"
+    },
+    {
+        "country_code": "GB",
+        "name": "Rutland",
+        "code": "RUT"
+    },
+    {
+        "country_code": "GB",
+        "name": "Salford",
+        "code": "SLF"
+    },
+    {
+        "country_code": "GB",
+        "name": "Sandwell",
+        "code": "SAW"
+    },
+    {
+        "country_code": "GB",
+        "name": "Scotland",
+        "code": "SCT"
+    },
+    {
+        "country_code": "GB",
+        "name": "Scottish Borders",
+        "code": "SCB"
+    },
+    {
+        "country_code": "GB",
+        "name": "Sefton",
+        "code": "SFT"
+    },
+    {
+        "country_code": "GB",
+        "name": "Sheffield",
+        "code": "SHF"
+    },
+    {
+        "country_code": "GB",
+        "name": "Shetland Islands",
+        "code": "ZET"
+    },
+    {
+        "country_code": "GB",
+        "name": "Shropshire",
+        "code": "SHR"
+    },
+    {
+        "country_code": "GB",
+        "name": "Slough",
+        "code": "SLG"
+    },
+    {
+        "country_code": "GB",
+        "name": "Solihull",
+        "code": "SOL"
+    },
+    {
+        "country_code": "GB",
+        "name": "Somerset",
+        "code": "SOM"
+    },
+    {
+        "country_code": "GB",
+        "name": "South Ayrshire",
+        "code": "SAY"
+    },
+    {
+        "country_code": "GB",
+        "name": "South Gloucestershire",
+        "code": "SGC"
+    },
+    {
+        "country_code": "GB",
+        "name": "South Lanarkshire",
+        "code": "SLK"
+    },
+    {
+        "country_code": "GB",
+        "name": "South Tyneside",
+        "code": "STY"
+    },
+    {
+        "country_code": "GB",
+        "name": "Southend-on-Sea",
+        "code": "SOS"
+    },
+    {
+        "country_code": "GB",
+        "name": "Southwark",
+        "code": "SWK"
+    },
+    {
+        "country_code": "GB",
+        "name": "St Helens",
+        "code": "SHN"
+    },
+    {
+        "country_code": "GB",
+        "name": "Staffordshire",
+        "code": "STS"
+    },
+    {
+        "country_code": "GB",
+        "name": "Stirling",
+        "code": "STG"
+    },
+    {
+        "country_code": "GB",
+        "name": "Stockport",
+        "code": "SKP"
+    },
+    {
+        "country_code": "GB",
+        "name": "Stockton-on-Tees",
+        "code": "STT"
+    },
+    {
+        "country_code": "GB",
+        "name": "Stoke-on-Trent",
+        "code": "STE"
+    },
+    {
+        "country_code": "GB",
+        "name": "Suffolk",
+        "code": "SFK"
+    },
+    {
+        "country_code": "GB",
+        "name": "Sunderland",
+        "code": "SND"
+    },
+    {
+        "country_code": "GB",
+        "name": "Surrey",
+        "code": "SRY"
+    },
+    {
+        "country_code": "GB",
+        "name": "Sutton",
+        "code": "STN"
+    },
+    {
+        "country_code": "GB",
+        "name": "Swansea",
+        "code": "SWA"
+    },
+    {
+        "country_code": "GB",
+        "name": "Swindon",
+        "code": "SWD"
+    },
+    {
+        "country_code": "GB",
+        "name": "Tameside",
+        "code": "TAM"
+    },
+    {
+        "country_code": "GB",
+        "name": "Telford and Wrekin",
+        "code": "TFW"
+    },
+    {
+        "country_code": "GB",
+        "name": "Thurrock",
+        "code": "THR"
+    },
+    {
+        "country_code": "GB",
+        "name": "Torbay",
+        "code": "TOB"
+    },
+    {
+        "country_code": "GB",
+        "name": "Torfaen",
+        "code": "TOF"
+    },
+    {
+        "country_code": "GB",
+        "name": "Tower Hamlets",
+        "code": "TWH"
+    },
+    {
+        "country_code": "GB",
+        "name": "Trafford",
+        "code": "TRF"
+    },
+    {
+        "country_code": "GB",
+        "name": "Vale of Glamorgan",
+        "code": "VGL"
+    },
+    {
+        "country_code": "GB",
+        "name": "Wakefield",
+        "code": "WKF"
+    },
+    {
+        "country_code": "GB",
+        "name": "Wales",
+        "code": "WLS"
+    },
+    {
+        "country_code": "GB",
+        "name": "Walsall",
+        "code": "WLL"
+    },
+    {
+        "country_code": "GB",
+        "name": "Waltham Forest",
+        "code": "WFT"
+    },
+    {
+        "country_code": "GB",
+        "name": "Wandsworth",
+        "code": "WND"
+    },
+    {
+        "country_code": "GB",
+        "name": "Warrington",
+        "code": "WRT"
+    },
+    {
+        "country_code": "GB",
+        "name": "Warwickshire",
+        "code": "WAR"
+    },
+    {
+        "country_code": "GB",
+        "name": "West Berkshire",
+        "code": "WBK"
+    },
+    {
+        "country_code": "GB",
+        "name": "West Dunbartonshire",
+        "code": "WDU"
+    },
+    {
+        "country_code": "GB",
+        "name": "West Lothian",
+        "code": "WLN"
+    },
+    {
+        "country_code": "GB",
+        "name": "West Northamptonshire",
+        "code": "WNH"
+    },
+    {
+        "country_code": "GB",
+        "name": "West Sussex",
+        "code": "WSX"
+    },
+    {
+        "country_code": "GB",
+        "name": "Westminster",
+        "code": "WSM"
+    },
+    {
+        "country_code": "GB",
+        "name": "Wigan",
+        "code": "WGN"
+    },
+    {
+        "country_code": "GB",
+        "name": "Wiltshire",
+        "code": "WIL"
+    },
+    {
+        "country_code": "GB",
+        "name": "Windsor and Maidenhead",
+        "code": "WNM"
+    },
+    {
+        "country_code": "GB",
+        "name": "Wirral",
+        "code": "WRL"
+    },
+    {
+        "country_code": "GB",
+        "name": "Wokingham",
+        "code": "WOK"
+    },
+    {
+        "country_code": "GB",
+        "name": "Wolverhampton",
+        "code": "WLV"
+    },
+    {
+        "country_code": "GB",
+        "name": "Worcestershire",
+        "code": "WOR"
+    },
+    {
+        "country_code": "GB",
+        "name": "Wrexham",
+        "code": "WRX"
+    },
+    {
+        "country_code": "GB",
+        "name": "York",
+        "code": "YOR"
+    },
+    {
+        "country_code": "US",
+        "name": "Alabama",
+        "code": "AL"
+    },
+    {
+        "country_code": "US",
+        "name": "Alaska",
+        "code": "AK"
+    },
+    {
+        "country_code": "US",
+        "name": "American Samoa",
+        "code": "AS"
+    },
+    {
+        "country_code": "US",
+        "name": "Arizona",
+        "code": "AZ"
+    },
+    {
+        "country_code": "US",
+        "name": "Arkansas",
+        "code": "AR"
+    },
+    {
+        "country_code": "US",
+        "name": "Armed Forces Europe",
+        "code": "AE"
+    },
+    {
+        "country_code": "US",
+        "name": "Armed Forces of the Americas",
+        "code": "AA"
+    },
+    {
+        "country_code": "US",
+        "name": "Armed Forces Pacific",
+        "code": "AP"
+    },
+    {
+        "country_code": "US",
+        "name": "California",
+        "code": "CA"
+    },
+    {
+        "country_code": "US",
+        "name": "Colorado",
+        "code": "CO"
+    },
+    {
+        "country_code": "US",
+        "name": "Connecticut",
+        "code": "CT"
+    },
+    {
+        "country_code": "US",
+        "name": "Delaware",
+        "code": "DE"
+    },
+    {
+        "country_code": "US",
+        "name": "District of Columbia",
+        "code": "DC"
+    },
+    {
+        "country_code": "US",
+        "name": "Florida",
+        "code": "FL"
+    },
+    {
+        "country_code": "US",
+        "name": "Georgia",
+        "code": "GA"
+    },
+    {
+        "country_code": "US",
+        "name": "Guam",
+        "code": "GU"
+    },
+    {
+        "country_code": "US",
+        "name": "Hawaii",
+        "code": "HI"
+    },
+    {
+        "country_code": "US",
+        "name": "Idaho",
+        "code": "ID"
+    },
+    {
+        "country_code": "US",
+        "name": "Illinois",
+        "code": "IL"
+    },
+    {
+        "country_code": "US",
+        "name": "Indiana",
+        "code": "IN"
+    },
+    {
+        "country_code": "US",
+        "name": "Iowa",
+        "code": "IA"
+    },
+    {
+        "country_code": "US",
+        "name": "Kansas",
+        "code": "KS"
+    },
+    {
+        "country_code": "US",
+        "name": "Kentucky",
+        "code": "KY"
+    },
+    {
+        "country_code": "US",
+        "name": "Louisiana",
+        "code": "LA"
+    },
+    {
+        "country_code": "US",
+        "name": "Maine",
+        "code": "ME"
+    },
+    {
+        "country_code": "US",
+        "name": "Maryland",
+        "code": "MD"
+    },
+    {
+        "country_code": "US",
+        "name": "Massachusetts",
+        "code": "MA"
+    },
+    {
+        "country_code": "US",
+        "name": "Michigan",
+        "code": "MI"
+    },
+    {
+        "country_code": "US",
+        "name": "Minnesota",
+        "code": "MN"
+    },
+    {
+        "country_code": "US",
+        "name": "Mississippi",
+        "code": "MS"
+    },
+    {
+        "country_code": "US",
+        "name": "Missouri",
+        "code": "MO"
+    },
+    {
+        "country_code": "US",
+        "name": "Montana",
+        "code": "MT"
+    },
+    {
+        "country_code": "US",
+        "name": "Nebraska",
+        "code": "NE"
+    },
+    {
+        "country_code": "US",
+        "name": "Nevada",
+        "code": "NV"
+    },
+    {
+        "country_code": "US",
+        "name": "New Hampshire",
+        "code": "NH"
+    },
+    {
+        "country_code": "US",
+        "name": "New Jersey",
+        "code": "NJ"
+    },
+    {
+        "country_code": "US",
+        "name": "New Mexico",
+        "code": "NM"
+    },
+    {
+        "country_code": "US",
+        "name": "New York",
+        "code": "NY"
+    },
+    {
+        "country_code": "US",
+        "name": "North Carolina",
+        "code": "NC"
+    },
+    {
+        "country_code": "US",
+        "name": "North Dakota",
+        "code": "ND"
+    },
+    {
+        "country_code": "US",
+        "name": "Northern Mariana Islands",
+        "code": "MP"
+    },
+    {
+        "country_code": "US",
+        "name": "Ohio",
+        "code": "OH"
+    },
+    {
+        "country_code": "US",
+        "name": "Oklahoma",
+        "code": "OK"
+    },
+    {
+        "country_code": "US",
+        "name": "Oregon",
+        "code": "OR"
+    },
+    {
+        "country_code": "US",
+        "name": "Pennsylvania",
+        "code": "PA"
+    },
+    {
+        "country_code": "US",
+        "name": "Puerto Rico",
+        "code": "PR"
+    },
+    {
+        "country_code": "US",
+        "name": "Rhode Island",
+        "code": "RI"
+    },
+    {
+        "country_code": "US",
+        "name": "South Carolina",
+        "code": "SC"
+    },
+    {
+        "country_code": "US",
+        "name": "South Dakota",
+        "code": "SD"
+    },
+    {
+        "country_code": "US",
+        "name": "Tennessee",
+        "code": "TN"
+    },
+    {
+        "country_code": "US",
+        "name": "Texas",
+        "code": "TX"
+    },
+    {
+        "country_code": "US",
+        "name": "United States Minor Outlying Islands",
+        "code": "UM"
+    },
+    {
+        "country_code": "US",
+        "name": "United States Virgin Islands",
+        "code": "VI"
+    },
+    {
+        "country_code": "US",
+        "name": "Utah",
+        "code": "UT"
+    },
+    {
+        "country_code": "US",
+        "name": "Vermont",
+        "code": "VT"
+    },
+    {
+        "country_code": "US",
+        "name": "Virginia",
+        "code": "VA"
+    },
+    {
+        "country_code": "US",
+        "name": "Washington",
+        "code": "WA"
+    },
+    {
+        "country_code": "US",
+        "name": "West Virginia",
+        "code": "WV"
+    },
+    {
+        "country_code": "US",
+        "name": "Wisconsin",
+        "code": "WI"
+    },
+    {
+        "country_code": "US",
+        "name": "Wyoming",
+        "code": "WY"
+    }
+]

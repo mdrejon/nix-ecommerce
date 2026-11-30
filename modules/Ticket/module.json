@@ -1,0 +1,13 @@
+{
+  "name": "Ticket",
+  "alias": "ticket",
+  "description": "Support ticket system for customers, vendors, and admins with storefront chat widget",
+  "version": "1.0.0",
+  "priority": 50,
+  "type": "feature",
+  "required": false,
+  "requires": [],
+  "providers": [
+    "Modules\\Ticket\\Providers\\TicketServiceProvider"
+  ]
+}

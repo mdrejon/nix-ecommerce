@@ -1,0 +1,13 @@
+{
+  "name": "B2B",
+  "alias": "b2b",
+  "description": "Wholesale quantity tier pricing, B2B customer group pricing, and request-for-quote workflows",
+  "version": "1.0.0",
+  "priority": 50,
+  "type": "optional",
+  "required": false,
+  "requires": [],
+  "providers": [
+    "Modules\\B2B\\Providers\\B2bServiceProvider"
+  ]
+}

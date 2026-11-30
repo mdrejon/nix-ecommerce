@@ -1,0 +1,13 @@
+{
+  "name": "GeoLocale",
+  "alias": "geo-locale",
+  "description": "GeoLocale module",
+  "version": "1.0.0",
+  "priority": 15,
+  "type": "required",
+  "required": true,
+  "requires": [],
+  "providers": [
+    "Modules\\GeoLocale\\Providers\\GeoLocaleServiceProvider"
+  ]
+}

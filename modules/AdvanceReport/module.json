@@ -1,0 +1,16 @@
+{
+  "name": "AdvanceReport",
+  "alias": "advance-report",
+  "description": "11 advanced sales, profit/loss, payment, purchase, customer, and POS reports with daily stats",
+  "version": "1.0.0",
+  "priority": 50,
+  "type": "feature",
+  "required": false,
+  "requires": [
+    "Report",
+    "Inventory"
+  ],
+  "providers": [
+    "Modules\\AdvanceReport\\Providers\\AdvanceReportServiceProvider"
+  ]
+}

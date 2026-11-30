@@ -1,0 +1,13 @@
+{
+  "name": "Tax",
+  "alias": "tax",
+  "description": "Tax module",
+  "version": "1.0.0",
+  "priority": 50,
+  "type": "feature",
+  "required": false,
+  "requires": [],
+  "providers": [
+    "Modules\\Tax\\Providers\\TaxServiceProvider"
+  ]
+}

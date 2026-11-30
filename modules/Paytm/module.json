@@ -1,0 +1,13 @@
+{
+  "name": "Paytm",
+  "alias": "paytm",
+  "description": "Paytm Transaction API & Checksum payment gateway",
+  "version": "1.0.0",
+  "priority": 50,
+  "type": "payment",
+  "required": false,
+  "requires": [],
+  "providers": [
+    "Modules\\Paytm\\Providers\\PaytmServiceProvider"
+  ]
+}

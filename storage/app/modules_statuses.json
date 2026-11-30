@@ -1,0 +1,22 @@
+{
+    "AdvanceReport": true,
+    "Affiliate": true,
+    "B2B": true,
+    "Blog": true,
+    "BulkPayment": true,
+    "CashOnDelivery": true,
+    "Coinbase": true,
+    "Delivery": true,
+    "FormBuilder": true,
+    "Inventory": true,
+    "Paypal": true,
+    "Paytm": true,
+    "Pos": true,
+    "Recaptcha": true,
+    "Refund": true,
+    "Shipping": true,
+    "Stripe": true,
+    "Subscription": true,
+    "Tax": true,
+    "Ticket": true
+}

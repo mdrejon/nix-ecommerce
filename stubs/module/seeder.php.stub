@@ -1,0 +1,16 @@
+<?php
+
+namespace Modules\{{NAME}}\Database\Seeders;
+
+use Illuminate\Database\Seeder;
+
+class {{NAME}}DatabaseSeeder extends Seeder
+{
+    /**
+     * Run the module database seeds.
+     */
+    public function run(): void
+    {
+        //
+    }
+}

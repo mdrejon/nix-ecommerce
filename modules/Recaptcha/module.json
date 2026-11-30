@@ -1,0 +1,13 @@
+{
+  "name": "Recaptcha",
+  "slug": "recaptcha",
+  "type": "optional",
+  "version": "1.0.0",
+  "description": "Google reCAPTCHA v3 protection for login, registration, seller sign-up, and contact forms",
+  "requires": [],
+  "providers": [
+    "Modules\\Recaptcha\\Providers\\RecaptchaServiceProvider"
+  ],
+  "aliases": {},
+  "priority": 50
+}

@@ -1,0 +1,13 @@
+{
+  "name": "{{NAME}}",
+  "alias": "{{ALIAS}}",
+  "description": "{{NAME}} module",
+  "version": "1.0.0",
+  "priority": 50,
+  "type": "{{TYPE}}",
+  "required": {{REQUIRED}},
+  "requires": [],
+  "providers": [
+    "Modules\\{{NAME}}\\Providers\\{{NAME}}ServiceProvider"
+  ]
+}

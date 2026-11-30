@@ -1,0 +1,13 @@
+{
+  "name": "Subscription",
+  "slug": "subscription",
+  "type": "optional",
+  "version": "1.0.0",
+  "description": "Vendor subscription plans, gateway payments, product limits, commission overrides, and grace-period expiry",
+  "requires": [],
+  "providers": [
+    "Modules\\Subscription\\Providers\\SubscriptionServiceProvider"
+  ],
+  "aliases": {},
+  "priority": 50
+}

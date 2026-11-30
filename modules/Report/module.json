@@ -1,0 +1,13 @@
+{
+  "name": "Report",
+  "alias": "report",
+  "description": "Basic sales reports grouped by day, week, or month with CSV export",
+  "version": "1.0.0",
+  "priority": 30,
+  "type": "required",
+  "required": true,
+  "requires": [],
+  "providers": [
+    "Modules\\Report\\Providers\\ReportServiceProvider"
+  ]
+}

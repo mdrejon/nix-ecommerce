@@ -1,0 +1,13 @@
+{
+  "name": "Paypal",
+  "alias": "paypal",
+  "description": "PayPal Orders v2 REST payment gateway",
+  "version": "1.0.0",
+  "priority": 50,
+  "type": "payment",
+  "required": false,
+  "requires": [],
+  "providers": [
+    "Modules\\Paypal\\Providers\\PaypalServiceProvider"
+  ]
+}

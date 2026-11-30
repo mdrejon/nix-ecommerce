@@ -1,0 +1,15 @@
+{
+  "name": "Pos",
+  "alias": "pos",
+  "description": "Point of Sale terminal, cash sessions, barcode search, and receipt printing",
+  "version": "1.0.0",
+  "priority": 50,
+  "type": "optional",
+  "required": false,
+  "requires": [
+    "Inventory"
+  ],
+  "providers": [
+    "Modules\\Pos\\Providers\\PosServiceProvider"
+  ]
+}

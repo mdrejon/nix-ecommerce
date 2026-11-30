@@ -1,0 +1,13 @@
+{
+  "name": "Shipping",
+  "alias": "shipping",
+  "description": "Shipping module",
+  "version": "1.0.0",
+  "priority": 50,
+  "type": "feature",
+  "required": false,
+  "requires": [],
+  "providers": [
+    "Modules\\Shipping\\Providers\\ShippingServiceProvider"
+  ]
+}

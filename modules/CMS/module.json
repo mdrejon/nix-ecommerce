@@ -1,0 +1,13 @@
+{
+  "name": "CMS",
+  "alias": "c-m-s",
+  "description": "CMS module",
+  "version": "1.0.0",
+  "priority": 20,
+  "type": "required",
+  "required": true,
+  "requires": [],
+  "providers": [
+    "Modules\\CMS\\Providers\\CMSServiceProvider"
+  ]
+}

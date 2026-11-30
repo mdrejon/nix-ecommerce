@@ -1,0 +1,13 @@
+{
+  "name": "Affiliate",
+  "alias": "affiliate",
+  "description": "Affiliate sign-up, referral tracking links, click logs, order commissions, and payouts",
+  "version": "1.0.0",
+  "priority": 50,
+  "type": "optional",
+  "required": false,
+  "requires": [],
+  "providers": [
+    "Modules\\Affiliate\\Providers\\AffiliateServiceProvider"
+  ]
+}

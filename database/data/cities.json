@@ -1,0 +1,322 @@
+[
+    {
+        "country_code": "BD",
+        "state_name": "Barisal",
+        "name": "Barguna"
+    },
+    {
+        "country_code": "BD",
+        "state_name": "Barisal",
+        "name": "Barishal"
+    },
+    {
+        "country_code": "BD",
+        "state_name": "Barisal",
+        "name": "Bhola"
+    },
+    {
+        "country_code": "BD",
+        "state_name": "Barisal",
+        "name": "Jhalakathi"
+    },
+    {
+        "country_code": "BD",
+        "state_name": "Barisal",
+        "name": "Patuakhali"
+    },
+    {
+        "country_code": "BD",
+        "state_name": "Barisal",
+        "name": "Pirojpur"
+    },
+    {
+        "country_code": "BD",
+        "state_name": "Chittagong",
+        "name": "Bandarban"
+    },
+    {
+        "country_code": "BD",
+        "state_name": "Chittagong",
+        "name": "Brahmanbaria"
+    },
+    {
+        "country_code": "BD",
+        "state_name": "Chittagong",
+        "name": "Chandpur"
+    },
+    {
+        "country_code": "BD",
+        "state_name": "Chittagong",
+        "name": "Chattogram"
+    },
+    {
+        "country_code": "BD",
+        "state_name": "Chittagong",
+        "name": "Cox's Bazar"
+    },
+    {
+        "country_code": "BD",
+        "state_name": "Chittagong",
+        "name": "Cumilla"
+    },
+    {
+        "country_code": "BD",
+        "state_name": "Chittagong",
+        "name": "Feni"
+    },
+    {
+        "country_code": "BD",
+        "state_name": "Chittagong",
+        "name": "Khagrachhari"
+    },
+    {
+        "country_code": "BD",
+        "state_name": "Chittagong",
+        "name": "Lakshmipur"
+    },
+    {
+        "country_code": "BD",
+        "state_name": "Chittagong",
+        "name": "Noakhali"
+    },
+    {
+        "country_code": "BD",
+        "state_name": "Chittagong",
+        "name": "Rangamati"
+    },
+    {
+        "country_code": "BD",
+        "state_name": "Dhaka",
+        "name": "Dhaka"
+    },
+    {
+        "country_code": "BD",
+        "state_name": "Dhaka",
+        "name": "Faridpur"
+    },
+    {
+        "country_code": "BD",
+        "state_name": "Dhaka",
+        "name": "Gazipur"
+    },
+    {
+        "country_code": "BD",
+        "state_name": "Dhaka",
+        "name": "Gopalganj"
+    },
+    {
+        "country_code": "BD",
+        "state_name": "Dhaka",
+        "name": "Kishoreganj"
+    },
+    {
+        "country_code": "BD",
+        "state_name": "Dhaka",
+        "name": "Madaripur"
+    },
+    {
+        "country_code": "BD",
+        "state_name": "Dhaka",
+        "name": "Manikganj"
+    },
+    {
+        "country_code": "BD",
+        "state_name": "Dhaka",
+        "name": "Munshiganj"
+    },
+    {
+        "country_code": "BD",
+        "state_name": "Dhaka",
+        "name": "Narayanganj"
+    },
+    {
+        "country_code": "BD",
+        "state_name": "Dhaka",
+        "name": "Narsingdi"
+    },
+    {
+        "country_code": "BD",
+        "state_name": "Dhaka",
+        "name": "Rajbari"
+    },
+    {
+        "country_code": "BD",
+        "state_name": "Dhaka",
+        "name": "Shariatpur"
+    },
+    {
+        "country_code": "BD",
+        "state_name": "Dhaka",
+        "name": "Tangail"
+    },
+    {
+        "country_code": "BD",
+        "state_name": "Khulna",
+        "name": "Bagerhat"
+    },
+    {
+        "country_code": "BD",
+        "state_name": "Khulna",
+        "name": "Chuadanga"
+    },
+    {
+        "country_code": "BD",
+        "state_name": "Khulna",
+        "name": "Jashore"
+    },
+    {
+        "country_code": "BD",
+        "state_name": "Khulna",
+        "name": "Jhenaidah"
+    },
+    {
+        "country_code": "BD",
+        "state_name": "Khulna",
+        "name": "Khulna"
+    },
+    {
+        "country_code": "BD",
+        "state_name": "Khulna",
+        "name": "Kushtia"
+    },
+    {
+        "country_code": "BD",
+        "state_name": "Khulna",
+        "name": "Magura"
+    },
+    {
+        "country_code": "BD",
+        "state_name": "Khulna",
+        "name": "Meherpur"
+    },
+    {
+        "country_code": "BD",
+        "state_name": "Khulna",
+        "name": "Narail"
+    },
+    {
+        "country_code": "BD",
+        "state_name": "Khulna",
+        "name": "Satkhira"
+    },
+    {
+        "country_code": "BD",
+        "state_name": "Mymensingh",
+        "name": "Jamalpur"
+    },
+    {
+        "country_code": "BD",
+        "state_name": "Mymensingh",
+        "name": "Mymensingh"
+    },
+    {
+        "country_code": "BD",
+        "state_name": "Mymensingh",
+        "name": "Netrakona"
+    },
+    {
+        "country_code": "BD",
+        "state_name": "Mymensingh",
+        "name": "Sherpur"
+    },
+    {
+        "country_code": "BD",
+        "state_name": "Rajshahi",
+        "name": "Bogura"
+    },
+    {
+        "country_code": "BD",
+        "state_name": "Rajshahi",
+        "name": "Chapai Nawabganj"
+    },
+    {
+        "country_code": "BD",
+        "state_name": "Rajshahi",
+        "name": "Joypurhat"
+    },
+    {
+        "country_code": "BD",
+        "state_name": "Rajshahi",
+        "name": "Naogaon"
+    },
+    {
+        "country_code": "BD",
+        "state_name": "Rajshahi",
+        "name": "Natore"
+    },
+    {
+        "country_code": "BD",
+        "state_name": "Rajshahi",
+        "name": "Pabna"
+    },
+    {
+        "country_code": "BD",
+        "state_name": "Rajshahi",
+        "name": "Rajshahi"
+    },
+    {
+        "country_code": "BD",
+        "state_name": "Rajshahi",
+        "name": "Sirajganj"
+    },
+    {
+        "country_code": "BD",
+        "state_name": "Rangpur",
+        "name": "Dinajpur"
+    },
+    {
+        "country_code": "BD",
+        "state_name": "Rangpur",
+        "name": "Gaibandha"
+    },
+    {
+        "country_code": "BD",
+        "state_name": "Rangpur",
+        "name": "Kurigram"
+    },
+    {
+        "country_code": "BD",
+        "state_name": "Rangpur",
+        "name": "Lalmonirhat"
+    },
+    {
+        "country_code": "BD",
+        "state_name": "Rangpur",
+        "name": "Nilphamari"
+    },
+    {
+        "country_code": "BD",
+        "state_name": "Rangpur",
+        "name": "Panchagarh"
+    },
+    {
+        "country_code": "BD",
+        "state_name": "Rangpur",
+        "name": "Rangpur"
+    },
+    {
+        "country_code": "BD",
+        "state_name": "Rangpur",
+        "name": "Thakurgaon"
+    },
+    {
+        "country_code": "BD",
+        "state_name": "Sylhet",
+        "name": "Habiganj"
+    },
+    {
+        "country_code": "BD",
+        "state_name": "Sylhet",
+        "name": "Moulvibazar"
+    },
+    {
+        "country_code": "BD",
+        "state_name": "Sylhet",
+        "name": "Sunamganj"
+    },
+    {
+        "country_code": "BD",
+        "state_name": "Sylhet",
+        "name": "Sylhet"
+    }
+]

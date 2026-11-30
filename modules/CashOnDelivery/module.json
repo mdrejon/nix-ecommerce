@@ -1,0 +1,13 @@
+{
+  "name": "CashOnDelivery",
+  "alias": "cash-on-delivery",
+  "description": "Cash on delivery payment gateway",
+  "version": "1.0.0",
+  "priority": 50,
+  "type": "payment",
+  "required": false,
+  "requires": [],
+  "providers": [
+    "Modules\\CashOnDelivery\\Providers\\CashOnDeliveryServiceProvider"
+  ]
+}

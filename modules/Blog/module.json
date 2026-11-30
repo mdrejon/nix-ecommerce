@@ -1,0 +1,13 @@
+{
+  "name": "Blog",
+  "alias": "blog",
+  "description": "Blog posts, categories, storefront blog, and home page blog_list section",
+  "version": "1.0.0",
+  "priority": 50,
+  "type": "feature",
+  "required": false,
+  "requires": [],
+  "providers": [
+    "Modules\\Blog\\Providers\\BlogServiceProvider"
+  ]
+}

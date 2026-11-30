@@ -1,0 +1,13 @@
+{
+  "name": "FormBuilder",
+  "alias": "form-builder",
+  "description": "Dynamic form designer, contact forms, and vendor/customer KYC verification",
+  "version": "1.0.0",
+  "priority": 50,
+  "type": "feature",
+  "required": false,
+  "requires": [],
+  "providers": [
+    "Modules\\FormBuilder\\Providers\\FormBuilderServiceProvider"
+  ]
+}

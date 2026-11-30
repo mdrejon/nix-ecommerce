@@ -1,0 +1,13 @@
+{
+  "name": "MenuBuilder",
+  "alias": "menu-builder",
+  "description": "MenuBuilder module",
+  "version": "1.0.0",
+  "priority": 25,
+  "type": "required",
+  "required": true,
+  "requires": ["CMS"],
+  "providers": [
+    "Modules\\MenuBuilder\\Providers\\MenuBuilderServiceProvider"
+  ]
+}

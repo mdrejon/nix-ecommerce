@@ -1,0 +1,19 @@
+<?php
+
+namespace Modules\{{NAME}}\Providers;
+
+use App\Support\Menu\MenuRegistry;
+use App\Support\Modules\BaseModuleServiceProvider;
+
+class {{NAME}}ServiceProvider extends BaseModuleServiceProvider
+{
+    public function register(): void
+    {
+        //
+    }
+
+    public function menu(MenuRegistry $menu): void
+    {
+        //
+    }
+}

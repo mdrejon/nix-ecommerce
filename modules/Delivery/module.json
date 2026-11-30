@@ -1,0 +1,13 @@
+{
+  "name": "Delivery",
+  "alias": "delivery",
+  "description": "Delivery men management, sub-order assignments, delivery-man panel, COD collection, and earnings",
+  "version": "1.0.0",
+  "priority": 50,
+  "type": "feature",
+  "required": false,
+  "requires": [],
+  "providers": [
+    "Modules\\Delivery\\Providers\\DeliveryServiceProvider"
+  ]
+}

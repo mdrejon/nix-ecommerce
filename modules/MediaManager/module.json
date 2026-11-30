@@ -1,0 +1,13 @@
+{
+  "name": "MediaManager",
+  "alias": "mediamanager",
+  "description": "MediaManager module",
+  "version": "1.0.0",
+  "priority": 10,
+  "type": "required",
+  "required": true,
+  "requires": [],
+  "providers": [
+    "Modules\\MediaManager\\Providers\\MediaManagerServiceProvider"
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "name": "Inventory",
+  "alias": "inventory",
+  "description": "Multi-location inventory, stock movements, suppliers, purchase orders, and stock transfers",
+  "version": "1.0.0",
+  "priority": 50,
+  "type": "feature",
+  "required": false,
+  "requires": [],
+  "providers": [
+    "Modules\\Inventory\\Providers\\InventoryServiceProvider"
+  ]
+}
