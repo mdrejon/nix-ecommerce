@@ -122,7 +122,7 @@ class PosService
         $barcode = trim((string) $barcode);
 
         $products = Product::query()
-            ->with(['variations', 'thumbnail:id,disk,directory,filename'])
+            ->with(['variations', 'thumbnail:id,disk,directory,filename,conversions'])
             ->where('status', ProductStatus::Published->value)
             ->when($vendorId !== null, fn (Builder $q) => $q->where('vendor_id', $vendorId), fn (Builder $q) => $q->whereNull('vendor_id'))
             ->when($barcode !== '', function (Builder $q) use ($barcode): void {

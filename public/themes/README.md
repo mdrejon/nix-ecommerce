@@ -1,11 +1,11 @@
 # Legacy Theme Assets
 
-These directories are copied (never moved) from the static reference snapshots using `scripts/copy-legacy-assets.mjs`.
-**Do not edit files in `public/themes/` by hand; re-run the copy script instead:**
+These directories were copied from the static reference snapshots (`frontend/`, `backend/`) by
+`scripts/copy-legacy-assets.mjs` during F-00.
 
-```bash
-node scripts/copy-legacy-assets.mjs
-```
+> **Since F-40 (2026-11-30) the static folders are removed**, so the copy script can no longer run.
+> `public/themes/` is now the source of truth for legacy CSS, fonts and images — edit files here directly.
+> The originals remain in git history (`git show 7459694:<path>`).
 
 ## Origins
 - `public/themes/storefront/css` <- `frontend/public/css`

@@ -18,10 +18,10 @@ use App\Models\PaymentGateway;
 use App\Models\Product;
 use App\Models\ProductDownload;
 use App\Models\User;
+use App\Support\SchemaState;
 use Illuminate\Http\Request;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\DB;
-use Illuminate\Support\Facades\Schema;
 use Illuminate\Support\Str;
 use Illuminate\Validation\ValidationException;
 use InvalidArgumentException;
@@ -70,7 +70,7 @@ class PaymentManager
 
     public function configFor(string $code): ?PaymentGateway
     {
-        if (! Schema::hasTable('payment_gateways')) {
+        if (! SchemaState::hasTable('payment_gateways')) {
             return null;
         }
 
@@ -119,7 +119,7 @@ class PaymentManager
      */
     public function availableForCart(array $cartSummary, ?User $user = null): array
     {
-        if (! Schema::hasTable('payment_gateways')) {
+        if (! SchemaState::hasTable('payment_gateways')) {
             return [];
         }
 
@@ -181,7 +181,7 @@ class PaymentManager
      */
     public function availableForAmount(float $amount, ?User $user = null): array
     {
-        if (! Schema::hasTable('payment_gateways')) {
+        if (! SchemaState::hasTable('payment_gateways')) {
             return [];
         }
 
@@ -212,7 +212,7 @@ class PaymentManager
      */
     public function availableForOrder(Order $order): Collection
     {
-        if (! Schema::hasTable('payment_gateways')) {
+        if (! SchemaState::hasTable('payment_gateways')) {
             return collect();
         }
 
@@ -654,7 +654,7 @@ class PaymentManager
 
     protected function grantDownloadPermissions(Order $order): void
     {
-        if (! Schema::hasTable('download_permissions') || ! Schema::hasTable('product_downloads')) {
+        if (! SchemaState::hasTable('download_permissions') || ! SchemaState::hasTable('product_downloads')) {
             return;
         }
 

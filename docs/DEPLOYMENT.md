@@ -27,7 +27,9 @@ DB_USERNAME=nix_user
 DB_PASSWORD=STRONG_SECRET
 
 SESSION_DRIVER=database
-CACHE_STORE=database
+# Settings, menus, translations and category trees are read from cache on every request.
+# Use redis (best) or file; the database store turns each cache read into an extra SQL query.
+CACHE_STORE=redis
 QUEUE_CONNECTION=database
 
 SANCTUM_STATEFUL_DOMAINS=shop.example.com
@@ -110,6 +112,22 @@ Create a Windows Task Scheduler job running every 1 minute:
 - **Program:** `D:\laragon-new\laragon\bin\php\php-8.4\php.exe`
 - **Arguments:** `artisan schedule:run`
 - **Start in:** `D:\laragon-new\laragon\www\nix-ecommerce`
+
+---
+
+## 4b. Performance checklist (production)
+- `php artisan optimize` after every deploy (config, routes, views, events cached) and enable **OPcache**.
+- `CACHE_STORE=redis` (or `file`) — never `database` for a busy shop.
+- Static assets: `public/.htaccess` already enables gzip and long-lived `Cache-Control` on Apache
+  (`/build/assets/*` and fonts: 1 year immutable; `/themes/*` and `/storage/*`: 7 days). On **Nginx** add:
+```nginx
+gzip on;
+gzip_types text/css application/javascript application/json image/svg+xml text/plain text/xml;
+location /build/assets/ { expires 1y; add_header Cache-Control "public, immutable"; access_log off; }
+location ~* \.(woff2?|ttf|otf|eot)$ { expires 1y; add_header Cache-Control "public, immutable"; access_log off; }
+location ~ ^/(themes|storage)/ { expires 7d; add_header Cache-Control "public"; access_log off; try_files $uri =404; }
+```
+- Everything (fonts, icons, JS, CSS) is self-hosted — no third-party CDN requests are made by the pages.
 
 ---
 

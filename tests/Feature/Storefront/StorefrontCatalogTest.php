@@ -299,6 +299,12 @@ class StorefrontCatalogTest extends TestCase
                 ->where('product.slug', 'iphone-16-pro')
                 ->where('seo.json_ld.@type', 'Product')
                 ->has('breadcrumbs', 4)
+                // Recommendations are deferred; without hand-picked ones the same-category products are used.
+                ->missing('related')
+                ->loadDeferredProps('recommendations', fn (AssertableInertia $reload) => $reload
+                    ->where('related.0.slug', $this->budgetProduct->slug)
+                    ->has('upsells', 0)
+                )
             );
 
         // Reload in same session should not increment views a second time

@@ -34,6 +34,7 @@ use App\Models\SubOrder;
 use App\Models\User;
 use App\Services\Marketing\CouponService;
 use App\Services\Storefront\CartService;
+use App\Support\SchemaState;
 use App\Support\Settings\SettingsRepository;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Schema;
@@ -90,7 +91,7 @@ class CheckoutService
             foreach ($items as $item) {
                 /** @var CartItem $item */
                 $product = Product::query()
-                    ->with(['vendor', 'thumbnail:id,disk,directory,filename', 'categories'])
+                    ->with(['vendor', 'thumbnail:id,disk,directory,filename,conversions', 'categories'])
                     ->lockForUpdate()
                     ->find($item->product_id);
 
@@ -497,7 +498,7 @@ class CheckoutService
      */
     protected function evaluateCouponsLocked(Cart $cart, array $lockedLines, ?User $user): array
     {
-        if (! Schema::hasTable('cart_coupons') || ! Schema::hasTable('coupons')) {
+        if (! SchemaState::hasTable('cart_coupons') || ! SchemaState::hasTable('coupons')) {
             return ['line_discounts' => [], 'free_shipping_vendor_ids' => [], 'redemptions' => []];
         }
 

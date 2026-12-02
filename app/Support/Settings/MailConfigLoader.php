@@ -2,7 +2,7 @@
 
 namespace App\Support\Settings;
 
-use Illuminate\Support\Facades\Schema;
+use App\Support\SchemaState;
 use Throwable;
 
 class MailConfigLoader
@@ -15,7 +15,7 @@ class MailConfigLoader
     public function apply(): void
     {
         try {
-            if (! Schema::hasTable('settings')) {
+            if (! SchemaState::hasTable('settings')) {
                 return;
             }
         } catch (Throwable) {

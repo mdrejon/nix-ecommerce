@@ -8,9 +8,9 @@ use App\Models\Order;
 use App\Models\OrderItem;
 use App\Models\OrderStatus;
 use App\Models\SubOrder;
+use App\Support\SchemaState;
 use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\DB;
-use Illuminate\Support\Facades\Schema;
 use Modules\AdvanceReport\Models\DailySalesStat;
 
 class DailyStatsService
@@ -128,7 +128,7 @@ class DailyStatsService
                 ->first();
 
             $refunds = 0.0;
-            if (module_enabled('Refund') && Schema::hasTable('refunds')) {
+            if (module_enabled('Refund') && SchemaState::hasTable('refunds')) {
                 $refunds = round((float) DB::table('refunds')
                     ->join('orders', 'orders.id', '=', 'refunds.order_id')
                     ->where('refunds.vendor_id', (int) $vendorId)

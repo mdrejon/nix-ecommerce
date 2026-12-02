@@ -5,6 +5,7 @@ namespace Modules\AdvanceReport\Reports;
 use App\Enums\OrderChannel;
 use App\Models\Order;
 use App\Models\SubOrder;
+use App\Support\SchemaState;
 use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\Schema;
 
@@ -57,7 +58,7 @@ class PosStaffDailySalesTotalReport extends AbstractReportDefinition
     {
         [$start, $end] = $this->dateRange($filters);
         $excluded = $this->excludedOrderStatusIds();
-        $hasPosSessions = Schema::hasTable('pos_sessions') && Schema::hasColumn('orders', 'pos_session_id');
+        $hasPosSessions = SchemaState::hasTable('pos_sessions') && Schema::hasColumn('orders', 'pos_session_id');
 
         $buckets = [];
 

@@ -4,10 +4,10 @@ namespace App\Services\Storefront;
 
 use App\Models\Category;
 use App\Models\Product;
+use App\Support\SchemaState;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\DB;
-use Illuminate\Support\Facades\Schema;
 
 class CategoryTreeService
 {
@@ -25,7 +25,7 @@ class CategoryTreeService
      */
     public function tree(bool $menuOnly = false): array
     {
-        if (! Schema::hasTable('categories') || ! Schema::hasTable('products')) {
+        if (! SchemaState::hasTable('categories') || ! SchemaState::hasTable('products')) {
             return [];
         }
 
@@ -41,7 +41,7 @@ class CategoryTreeService
 
             $categories = Category::query()
                 ->active()
-                ->with(['icon:id,disk,directory,filename', 'image:id,disk,directory,filename', 'banner:id,disk,directory,filename'])
+                ->with(['icon:id,disk,directory,filename', 'image:id,disk,directory,filename,conversions', 'banner:id,disk,directory,filename'])
                 ->orderBy('sort_order')
                 ->orderBy('name')
                 ->get();

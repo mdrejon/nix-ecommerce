@@ -9,10 +9,10 @@ use App\Models\SubOrder;
 use App\Models\User;
 use App\Support\Menu\MenuRegistry;
 use App\Support\Modules\BaseModuleServiceProvider;
+use App\Support\SchemaState;
 use Illuminate\Database\Eloquent\Relations\HasOne;
 use Illuminate\Database\Eloquent\Relations\Relation;
 use Illuminate\Support\Facades\Route;
-use Illuminate\Support\Facades\Schema;
 use Modules\Delivery\Models\DeliveryAssignment;
 use Modules\Delivery\Models\DeliveryMan;
 use Modules\Delivery\Services\DeliveryService;
@@ -50,7 +50,7 @@ class DeliveryServiceProvider extends BaseModuleServiceProvider
     public function onEnable(): void
     {
         try {
-            if (Schema::hasTable('roles')) {
+            if (SchemaState::hasTable('roles')) {
                 Role::firstOrCreate(
                     ['name' => 'delivery-man', 'guard_name' => 'web'],
                     ['display_name' => 'Delivery Man', 'panel' => Panel::Delivery, 'is_system' => true],

@@ -7,9 +7,9 @@ use App\Services\Marketing\PopupResolver;
 use App\Services\Storefront\CategoryTreeService;
 use App\Support\Settings\SharedSettingsBuilder;
 use Illuminate\Http\Request;
+use Inertia\Inertia;
 use Inertia\Middleware;
 use Modules\MenuBuilder\Services\MenuCache;
-use Tighten\Ziggy\Ziggy;
 
 class HandleStorefrontRequests extends Middleware
 {
@@ -41,6 +41,13 @@ class HandleStorefrontRequests extends Middleware
     public function share(Request $request): array
     {
         $user = $request->user();
+        $localeCode = $this->sharedSettings->resolveLocale($request)['code'];
+
+        // Heavy, rarely-changing props are sent once and then kept by the client across visits
+        // (re-sent when the locale changes or after 10 minutes).
+        $onceFor = fn (string $key, callable $resolver) => Inertia::once($resolver)
+            ->as("{$key}.{$localeCode}")
+            ->until(now()->addMinutes(10));
 
         return [
             ...parent::share($request),
@@ -64,10 +71,8 @@ class HandleStorefrontRequests extends Middleware
             'settings' => fn (): array => $this->sharedSettings->storefrontProps($request),
             'locale' => fn (): string => $this->sharedSettings->resolveLocale($request)['code'],
             'direction' => fn (): string => $this->sharedSettings->resolveLocale($request)['direction'],
-            'translations' => fn (): array => $this->translations->forLocale(
-                $this->sharedSettings->resolveLocale($request)['code']
-            ),
-            'menus' => fn (): array => class_exists(MenuCache::class)
+            'translations' => $onceFor('translations', fn (): array => $this->translations->forLocale($localeCode)),
+            'menus' => $onceFor('menus', fn (): array => class_exists(MenuCache::class)
                 ? app(MenuCache::class)->allForStorefront()
                 : [
                     'header' => [],
@@ -76,8 +81,8 @@ class HandleStorefrontRequests extends Middleware
                     'footer_2' => [],
                     'footer_3' => [],
                     'mobile' => [],
-                ],
-            'categories_nav' => fn (): array => app(CategoryTreeService::class)->tree(menuOnly: true),
+                ]),
+            'categories_nav' => $onceFor('categories_nav', fn (): array => app(CategoryTreeService::class)->tree(menuOnly: true)),
             'popup' => fn (): ?array => app(PopupResolver::class)->forRequest($request),
             'impersonating' => fn (): bool => $request->hasSession() && $request->session()->has('impersonator_id'),
             'flash' => [
@@ -86,8 +91,8 @@ class HandleStorefrontRequests extends Middleware
                 'warning' => fn (): mixed => $request->session()->get('warning'),
                 'info' => fn (): mixed => $request->session()->get('info'),
             ],
+            // Route list comes from @routes('<group>') in the root view; only the current URL is shared here.
             'ziggy' => fn (): array => [
-                ...(new Ziggy)->toArray(),
                 'location' => $request->url(),
             ],
         ];

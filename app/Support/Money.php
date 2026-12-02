@@ -4,7 +4,6 @@ namespace App\Support;
 
 use App\Enums\SymbolPosition;
 use Illuminate\Support\Facades\DB;
-use Illuminate\Support\Facades\Schema;
 
 class Money
 {
@@ -78,7 +77,7 @@ class Money
             ];
         }
 
-        if (Schema::hasTable('currencies')) {
+        if (SchemaState::hasTable('currencies')) {
             $query = DB::table('currencies');
             $row = is_string($currency) && $currency !== ''
                 ? $query->where('code', strtoupper($currency))->first()

@@ -7,6 +7,8 @@
 
         <title inertia>{{ config('app.name', 'NIX eCommerce') }}</title>
 
+        <link rel="preload" href="{{ asset('themes/panel/assets/fonts/opensans/opensans-latin-2.woff2') }}" as="font" type="font/woff2" crossorigin>
+        <link rel="stylesheet" href="{{ asset('themes/panel/assets/fonts/opensans/open-sans.css') }}">
         <link rel="stylesheet" href="{{ asset('themes/panel/datta-able/plugins/bootstrap-v5/css/bootstrap.min.css') }}">
         <link rel="stylesheet" href="{{ asset('themes/panel/datta-able/fonts/datta/datta-icon.min.css') }}">
         <link rel="stylesheet" href="{{ asset('themes/panel/datta-able/fonts/feather/css/feather.min.css') }}">
@@ -26,7 +28,7 @@
             <link rel="stylesheet" href="{{ asset('themes/panel/dist/css/vendor-responsiveness.min.css') }}">
         @endif
 
-        @routes
+        @routes('panel')
         @vite('resources/js/panel/app.js')
         @inertiaHead
     </head>

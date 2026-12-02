@@ -27,7 +27,7 @@ class CompareController extends Controller
                 ->published()
                 ->whereIn('id', $ids)
                 ->with([
-                    'thumbnail:id,disk,directory,filename',
+                    'thumbnail:id,disk,directory,filename,conversions',
                     'brand:id,name,slug',
                     'vendor:id,name,slug',
                     'productAttributes.attribute',

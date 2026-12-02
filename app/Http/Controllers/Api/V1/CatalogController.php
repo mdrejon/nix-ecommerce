@@ -50,9 +50,9 @@ class CatalogController extends Controller
             ->published()
             ->where('slug', $slug)
             ->with([
-                'thumbnail:id,disk,directory,filename,alt',
+                'thumbnail:id,disk,directory,filename,conversions,alt',
                 'metaImage:id,disk,directory,filename',
-                'media:id,disk,directory,filename,alt',
+                'media:id,disk,directory,filename,conversions,alt',
                 'brand.logo:id,disk,directory,filename',
                 'unit',
                 'vendor.logo:id,disk,directory,filename',
@@ -61,8 +61,8 @@ class CatalogController extends Controller
                 'productAttributes.attribute',
                 'attributeValues',
                 'variations.attributeValues',
-                'variations.image:id,disk,directory,filename',
-                'groupItems.childProduct.thumbnail:id,disk,directory,filename',
+                'variations.image:id,disk,directory,filename,conversions',
+                'groupItems.childProduct.thumbnail:id,disk,directory,filename,conversions',
                 'groupItems.childProduct.vendor:id,name,slug',
                 'customFieldValues.customField',
             ])

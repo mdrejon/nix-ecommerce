@@ -4,7 +4,9 @@ export function translate(key, replace = {}) {
     const translations = usePage().props?.translations ?? {};
     let text = translations[key] ?? key;
 
-    for (const [k, v] of Object.entries(replace)) {
+    // Longest keys first so `:to` never clobbers `:total`.
+    const entries = Object.entries(replace).sort(([a], [b]) => b.length - a.length);
+    for (const [k, v] of entries) {
         text = text.replaceAll(`:${k}`, String(v ?? ''));
     }
 

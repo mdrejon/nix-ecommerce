@@ -80,7 +80,7 @@ class AttributeController extends Controller
     {
         abort_unless($request->user()?->can('products.edit'), 403);
 
-        $attribute->load(['values.image:id,disk,directory,filename', 'categories:id,name']);
+        $attribute->load(['values.image:id,disk,directory,filename,conversions', 'categories:id,name']);
 
         return Inertia::render('Admin/Attributes/Form', [
             'item' => new AttributeResource($attribute),

@@ -7,9 +7,9 @@ use App\Enums\VendorStatus;
 use App\Models\Category;
 use App\Models\Product;
 use App\Models\Vendor;
+use App\Support\SchemaState;
 use Carbon\CarbonInterface;
 use Illuminate\Support\Facades\DB;
-use Illuminate\Support\Facades\Schema;
 
 class SitemapGenerator
 {
@@ -34,7 +34,7 @@ class SitemapGenerator
             'priority' => '0.8',
         ];
 
-        if (Schema::hasTable('categories')) {
+        if (SchemaState::hasTable('categories')) {
             Category::query()
                 ->active()
                 ->select(['id', 'slug', 'updated_at'])
@@ -51,7 +51,7 @@ class SitemapGenerator
                 });
         }
 
-        if (Schema::hasTable('products')) {
+        if (SchemaState::hasTable('products')) {
             Product::query()
                 ->published()
                 ->where('status', ProductStatus::Published)
@@ -69,7 +69,7 @@ class SitemapGenerator
                 });
         }
 
-        if (Schema::hasTable('vendors')) {
+        if (SchemaState::hasTable('vendors')) {
             Vendor::query()
                 ->where('status', VendorStatus::Active)
                 ->whereNotNull('slug')
@@ -87,7 +87,7 @@ class SitemapGenerator
                 });
         }
 
-        if (Schema::hasTable('pages')) {
+        if (SchemaState::hasTable('pages')) {
             DB::table('pages')
                 ->where('is_active', true)
                 ->whereNull('vendor_id')
@@ -104,7 +104,7 @@ class SitemapGenerator
                 });
         }
 
-        if (function_exists('module_enabled') && module_enabled('Blog') && Schema::hasTable('blog_posts')) {
+        if (function_exists('module_enabled') && module_enabled('Blog') && SchemaState::hasTable('blog_posts')) {
             DB::table('blog_posts')
                 ->where('status', 'published')
                 ->where(function ($q): void {

@@ -17,7 +17,8 @@ the **Storefront** (`resources/js/storefront`, design from `frontend/`) and the 
 (`resources/js/panel`, Admin + Vendor, design from `backend/admin` and `backend/vendor`).
 Optional features (Blog, Ticket, Inventory, Refund, payment gateways …) are **modules** in
 `modules/<Name>/`, each with its own migrations, routes, Vue pages and CSS that loads only on its pages.
-The static HTML folders `frontend/` and `backend/` are read-only design references.
+The original static HTML design folders `frontend/` and `backend/` were removed in F-40 (2026-11-30);
+read them from git history if needed: `git show 7459694:<path>`.
 
 ## Order of work
 Backend and frontend run as two tracks. A frontend task starts only when its backend dependencies are `DONE`.

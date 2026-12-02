@@ -42,4 +42,21 @@ class MenuRegistryTest extends TestCase
         $this->assertCount(1, $built[0]['children']);
         $this->assertSame('a', $built[0]['children'][0]['key']);
     }
+
+    public function test_only_the_matching_sibling_is_marked_active(): void
+    {
+        Route::get('/_test/users', fn () => 'list')->name('test.users.index');
+        Route::get('/_test/users/create', fn () => 'create')->name('test.users.create');
+        app('router')->getRoutes()->refreshNameLookups();
+
+        $menu = new MenuRegistry;
+        $menu->add('admin', ['key' => 'create', 'label' => 'Add User', 'route' => 'test.users.create', 'order' => 1]);
+        $menu->add('admin', ['key' => 'list', 'label' => 'All Users', 'route' => 'test.users.index', 'active' => ['test.users.index', 'test.users.edit'], 'order' => 2]);
+
+        $this->get('/_test/users/create');
+        $built = collect($menu->build('admin'))->pluck('active', 'key');
+
+        $this->assertTrue($built['create']);
+        $this->assertFalse($built['list']);
+    }
 }

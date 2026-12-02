@@ -7,6 +7,7 @@ use Database\Seeders\RolesAndPermissionsSeeder;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\File;
 use Illuminate\Support\Facades\Storage;
 use Inertia\Testing\AssertableInertia as Assert;
 use Modules\MediaManager\Models\Media;
@@ -132,22 +133,25 @@ class MediaManagerTest extends TestCase
 
     public function test_demo_media_importer_imports_and_deduplicates(): void
     {
-        $files = glob(base_path('frontend/public/uploads/*/*.*'));
-        if ($files === false || $files === []) {
-            $this->markTestSkipped('No static demo uploads found.');
+        $relative = 'phpunit-'.uniqid().'/demo-banner.jpg';
+        $source = DemoMediaImporter::sourceRoot().'/'.$relative;
+        File::ensureDirectoryExists(dirname($source));
+        $image = UploadedFile::fake()->image('demo-banner.jpg', 40, 40);
+        File::copy($image->getPathname(), $source);
+
+        try {
+            /** @var DemoMediaImporter $importer */
+            $importer = app(DemoMediaImporter::class);
+
+            $first = $importer->import($relative);
+            $second = $importer->import('uploads/'.$relative);
+
+            $this->assertNotNull($first);
+            $this->assertSame($first->id, $second->id);
+            Storage::disk('public')->assertExists($first->relativePath());
+            $this->assertNull($importer->import('missing/file.jpg'));
+        } finally {
+            File::deleteDirectory(dirname($source));
         }
-
-        $uploadsRoot = rtrim(str_replace('\\', '/', base_path('frontend/public/uploads')), '/').'/';
-        $relative = ltrim(str_replace($uploadsRoot, '', str_replace('\\', '/', $files[0])), '/');
-
-        /** @var DemoMediaImporter $importer */
-        $importer = app(DemoMediaImporter::class);
-
-        $first = $importer->import($relative);
-        $second = $importer->import($relative);
-
-        $this->assertNotNull($first);
-        $this->assertSame($first->id, $second->id);
-        Storage::disk('public')->assertExists($first->relativePath());
     }
 }

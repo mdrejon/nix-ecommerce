@@ -12,10 +12,10 @@ use App\Models\PaymentGateway;
 use App\Services\Payments\PaymentManager;
 use App\Services\Sales\CheckoutService;
 use App\Services\Storefront\CartService;
+use App\Support\SchemaState;
 use App\Support\Settings\SettingsRepository;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
-use Illuminate\Support\Facades\Schema;
 use Illuminate\Support\Str;
 use Inertia\Inertia;
 use Inertia\Response;
@@ -46,7 +46,7 @@ class CheckoutController extends Controller
         }
 
         $user = $request->user();
-        $addresses = $user !== null && Schema::hasTable('addresses')
+        $addresses = $user !== null && SchemaState::hasTable('addresses')
             ? Address::query()->where('user_id', $user->id)->orderByDesc('is_default_shipping')->get()
             : collect();
 
@@ -77,7 +77,7 @@ class CheckoutController extends Controller
             'cart' => $summary,
             'addresses' => $addresses,
             'address_settings' => $this->settings->group('address'),
-            'countries' => Schema::hasTable('countries')
+            'countries' => SchemaState::hasTable('countries')
                 ? Country::query()->where('is_active', true)->orderBy('name')->get(['id', 'name', 'iso2'])
                 : [],
             'shipping_quotes' => $shippingQuotes,
@@ -124,7 +124,7 @@ class CheckoutController extends Controller
         if (
             $gatewayCode !== ''
             && $this->paymentManager->has($gatewayCode)
-            && Schema::hasTable('payment_gateways')
+            && SchemaState::hasTable('payment_gateways')
             && PaymentGateway::query()->exists()
         ) {
             $result = $this->paymentManager->initiate($order, $gatewayCode);

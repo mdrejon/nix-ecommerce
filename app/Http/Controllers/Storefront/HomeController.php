@@ -4,9 +4,9 @@ namespace App\Http\Controllers\Storefront;
 
 use App\Enums\PageType;
 use App\Http\Controllers\Controller;
+use App\Support\SchemaState;
 use App\Support\Settings\SettingsRepository;
 use Illuminate\Http\Request;
-use Illuminate\Support\Facades\Schema;
 use Inertia\Inertia;
 use Inertia\Response;
 use Modules\CMS\Models\Page;
@@ -19,7 +19,7 @@ class HomeController extends Controller
         $page = null;
         $sections = [];
 
-        if (Schema::hasTable('pages') && Schema::hasTable('page_sections')) {
+        if (SchemaState::hasTable('pages') && SchemaState::hasTable('page_sections')) {
             $page = Page::query()
                 ->whereNull('vendor_id')
                 ->where('type', PageType::Home)

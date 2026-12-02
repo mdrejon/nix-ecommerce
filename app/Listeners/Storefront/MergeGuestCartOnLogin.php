@@ -5,8 +5,8 @@ namespace App\Listeners\Storefront;
 use App\Models\Cart;
 use App\Models\User;
 use App\Services\Storefront\CartService;
+use App\Support\SchemaState;
 use Illuminate\Auth\Events\Login;
-use Illuminate\Support\Facades\Schema;
 
 class MergeGuestCartOnLogin
 {
@@ -14,7 +14,7 @@ class MergeGuestCartOnLogin
 
     public function handle(Login $event): void
     {
-        if (! ($event->user instanceof User) || ! Schema::hasTable('carts')) {
+        if (! ($event->user instanceof User) || ! SchemaState::hasTable('carts')) {
             return;
         }
 

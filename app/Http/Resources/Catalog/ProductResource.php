@@ -17,8 +17,9 @@ class ProductResource extends JsonResource
      */
     public function toArray(Request $request): array
     {
+        // Uses the eager-loaded relation when present (list pages load `vendor:id,name`) to avoid N+1 queries.
         $vendor = $this->vendor_id
-            ? DB::table('vendors')->select('id', 'name')->find($this->vendor_id)
+            ? ($this->relationLoaded('vendor') ? $this->vendor : DB::table('vendors')->select('id', 'name')->find($this->vendor_id))
             : null;
 
         return [

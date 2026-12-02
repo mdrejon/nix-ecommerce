@@ -9,10 +9,10 @@ use App\Models\Product;
 use App\Models\Role;
 use App\Support\Menu\MenuRegistry;
 use App\Support\Modules\BaseModuleServiceProvider;
+use App\Support\SchemaState;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\Relations\Relation;
 use Illuminate\Support\Facades\Event;
-use Illuminate\Support\Facades\Schema;
 use Modules\B2B\Listeners\SyncProductTiersOnProductSaved;
 use Modules\B2B\Models\ProductPriceTier;
 use Modules\B2B\Models\QuoteRequest;
@@ -45,7 +45,7 @@ class B2bServiceProvider extends BaseModuleServiceProvider
     public function onEnable(): void
     {
         try {
-            if (Schema::hasTable('roles')) {
+            if (SchemaState::hasTable('roles')) {
                 Role::firstOrCreate(
                     ['name' => 'b2b-customer', 'guard_name' => 'web'],
                     ['display_name' => 'B2B Customer', 'panel' => Panel::Storefront, 'is_system' => false],

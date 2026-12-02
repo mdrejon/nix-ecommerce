@@ -8,9 +8,9 @@ use App\Models\Order;
 use App\Models\OrderItem;
 use App\Models\OrderStatus;
 use App\Models\SubOrder;
+use App\Support\SchemaState;
 use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\DB;
-use Illuminate\Support\Facades\Schema;
 use Symfony\Component\HttpFoundation\StreamedResponse;
 
 class SalesReportService
@@ -94,7 +94,7 @@ class SalesReportService
                     $buckets[$period]['items'] += (int) $item->qty;
                 }
 
-                if (module_enabled('Refund') && Schema::hasTable('refunds')) {
+                if (module_enabled('Refund') && SchemaState::hasTable('refunds')) {
                     $refundRows = DB::table('refunds')
                         ->join('orders', 'orders.id', '=', 'refunds.order_id')
                         ->where('refunds.vendor_id', $vendorId)

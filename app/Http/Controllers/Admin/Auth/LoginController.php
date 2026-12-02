@@ -5,6 +5,7 @@ namespace App\Http\Controllers\Admin\Auth;
 use App\Enums\UserStatus;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Admin\Access\AdminLoginRequest;
+use App\Http\Responses\LoginResponse;
 use App\Models\User;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
@@ -56,7 +57,7 @@ class LoginController extends Controller
             'last_login_ip' => $request->ip(),
         ])->save();
 
-        return redirect()->intended(route('admin.dashboard'));
+        return LoginResponse::redirectFor($request, $user);
     }
 
     public function destroy(Request $request): RedirectResponse

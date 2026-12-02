@@ -6,11 +6,11 @@ use App\Enums\MenuItemType;
 use App\Models\Brand;
 use App\Models\Category;
 use App\Models\Product;
+use App\Support\SchemaState;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\Route;
-use Illuminate\Support\Facades\Schema;
 use Modules\CMS\Models\Page;
 use Modules\MenuBuilder\Models\Menu;
 use Modules\MenuBuilder\Models\MenuItem;
@@ -40,13 +40,20 @@ class MenuCache
     public function allForStorefront(?string $locale = null): array
     {
         $resolvedLocale = $locale ?? app()->getLocale();
-        $result = [];
+        $version = $this->version();
 
-        foreach (self::LOCATIONS as $location) {
-            $result[$location] = $this->forLocation($location, $resolvedLocale);
-        }
+        // One cache entry for all locations (one cache read per request instead of seven).
+        return Cache::memo()->rememberForever(
+            "menu_builder:v{$version}:all:{$resolvedLocale}",
+            function () use ($resolvedLocale): array {
+                $result = [];
+                foreach (self::LOCATIONS as $location) {
+                    $result[$location] = $this->forLocation($location, $resolvedLocale);
+                }
 
-        return $result;
+                return $result;
+            },
+        );
     }
 
     /**
@@ -54,14 +61,14 @@ class MenuCache
      */
     public function forLocation(string $location, ?string $locale = null): array
     {
-        if (! Schema::hasTable('menus') || ! Schema::hasTable('menu_items')) {
+        if (! SchemaState::hasTable('menus') || ! SchemaState::hasTable('menu_items')) {
             return [];
         }
 
         $resolvedLocale = $locale ?? app()->getLocale();
         $version = $this->version();
 
-        return Cache::rememberForever(
+        return Cache::memo()->rememberForever(
             "menu_builder:v{$version}:{$location}:{$resolvedLocale}",
             function () use ($location, $resolvedLocale): array {
                 $menu = Menu::query()->where('location', $location)->first();
@@ -83,12 +90,12 @@ class MenuCache
 
     public function forgetAll(): void
     {
-        Cache::forever(self::VERSION_KEY, $this->version() + 1);
+        Cache::memo()->forever(self::VERSION_KEY, $this->version() + 1);
     }
 
     protected function version(): int
     {
-        return (int) Cache::get(self::VERSION_KEY, 1);
+        return (int) Cache::memo()->get(self::VERSION_KEY, 1);
     }
 
     /**

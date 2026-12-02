@@ -28,6 +28,7 @@ class MenuRegistry
             'route' => null,
             'active' => null,
             'permission' => null,
+            'role' => null,
             'order' => 100,
             'parent' => null,
             'badge' => null,
@@ -51,6 +52,10 @@ class MenuRegistry
                 continue;
             }
 
+            if (is_string($item['role']) && $item['role'] !== '' && ! $user?->hasRole($item['role'])) {
+                continue;
+            }
+
             $route = $item['route'];
 
             if (is_string($route) && $route !== '' && ! Route::has($route)) {
@@ -59,9 +64,8 @@ class MenuRegistry
 
             $url = is_string($route) && $route !== '' ? route($route) : null;
             $activePattern = $item['active'] ?? $route;
-            $isActive = is_string($activePattern) && $activePattern !== ''
-                ? request()->routeIs($activePattern)
-                : false;
+            $patterns = array_values(array_filter((array) $activePattern, fn ($pattern): bool => is_string($pattern) && $pattern !== ''));
+            $isActive = $patterns !== [] && request()->routeIs(...$patterns);
 
             $allowed[] = [
                 'key' => (string) $item['key'],

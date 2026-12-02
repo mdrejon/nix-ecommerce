@@ -6,10 +6,10 @@ use App\Http\Controllers\Controller;
 use App\Services\Access\ActivityLogger;
 use App\Support\Modules\ModuleManager;
 use App\Support\Permissions;
+use App\Support\SchemaState;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Artisan;
-use Illuminate\Support\Facades\Schema;
 use Inertia\Inertia;
 use Inertia\Response;
 use Throwable;
@@ -58,11 +58,11 @@ class AddonController extends Controller
         try {
             $this->modules->enable($found['name']);
 
-            if (Schema::hasTable('migrations')) {
+            if (SchemaState::hasTable('migrations')) {
                 Artisan::call('migrate', ['--force' => true]);
             }
 
-            if (Schema::hasTable('permissions')) {
+            if (SchemaState::hasTable('permissions')) {
                 Permissions::syncToDatabase('web');
             }
         } catch (Throwable $e) {

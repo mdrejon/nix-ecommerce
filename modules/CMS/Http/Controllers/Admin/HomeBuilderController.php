@@ -6,10 +6,10 @@ use App\Enums\PageType;
 use App\Http\Controllers\Controller;
 use App\Models\Brand;
 use App\Services\Catalog\CategoryTreeCache;
+use App\Support\SchemaState;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
-use Illuminate\Support\Facades\Schema;
 use Inertia\Inertia;
 use Inertia\Response;
 use Modules\CMS\Http\Resources\PageResource;
@@ -46,7 +46,7 @@ class HomeBuilderController extends Controller
             'options' => [
                 'categories' => $this->categoryTree->flatOptions(),
                 'brands' => Brand::query()->active()->orderBy('name')->get(['id', 'name']),
-                'sliders' => Schema::hasTable('sliders') ? DB::table('sliders')->where('is_active', true)->get(['id', 'name', 'slug']) : [],
+                'sliders' => SchemaState::hasTable('sliders') ? DB::table('sliders')->where('is_active', true)->get(['id', 'name', 'slug']) : [],
                 'products_search_url' => route('admin.ajax.products'),
             ],
         ]);

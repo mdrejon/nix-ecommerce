@@ -4,6 +4,7 @@ import http from '@shared/utils/http';
 import { formatDate } from '@shared/utils/format';
 import { useTrans } from '@shared/composables/useTrans';
 import Rating from './Rating.vue';
+import Skeleton from '@storefront/Components/UI/Skeleton.vue';
 
 const props = defineProps({
     productSlug: { type: String, required: true },
@@ -99,9 +100,7 @@ function filterByStar(star) {
         </div>
 
         <!-- Review List -->
-        <div v-if="loading && reviews.length === 0" class="tw-py-8 tw-text-center tw-text-xs tw-text-gray-500">
-            {{ t('Loading reviews...') }}
-        </div>
+        <Skeleton v-if="loading && reviews.length === 0" variant="review" :count="3" class="tw-py-4" />
 
         <div v-else-if="reviews.length === 0" class="tw-py-8 tw-text-center tw-text-xs tw-text-gray-500">
             {{ t('No reviews yet.') }}

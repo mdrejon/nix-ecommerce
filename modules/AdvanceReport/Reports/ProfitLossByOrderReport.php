@@ -5,9 +5,9 @@ namespace Modules\AdvanceReport\Reports;
 use App\Enums\RefundStatus;
 use App\Models\Order;
 use App\Models\SubOrder;
+use App\Support\SchemaState;
 use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\DB;
-use Illuminate\Support\Facades\Schema;
 
 class ProfitLossByOrderReport extends AbstractReportDefinition
 {
@@ -74,7 +74,7 @@ class ProfitLossByOrderReport extends AbstractReportDefinition
                 ->get();
 
             $refundsBySub = [];
-            if ($subs->isNotEmpty() && module_enabled('Refund') && Schema::hasTable('refunds')) {
+            if ($subs->isNotEmpty() && module_enabled('Refund') && SchemaState::hasTable('refunds')) {
                 $refundsBySub = DB::table('refunds')
                     ->whereIn('sub_order_id', $subs->pluck('id')->all())
                     ->where('status', RefundStatus::Refunded->value)

@@ -5,6 +5,7 @@ import { useMoney } from '@shared/composables/useMoney';
 import { useCartStore } from '@storefront/stores/cart';
 import { useUiStore } from '@storefront/stores/ui';
 import CartLine from './CartLine.vue';
+import Skeleton from '@storefront/Components/UI/Skeleton.vue';
 
 const { t } = useTrans();
 const { format: formatMoney } = useMoney();
@@ -33,9 +34,7 @@ const ui = useUiStore();
                 </div>
 
                 <div class="tw-flex-1 tw-overflow-y-auto tw-px-5">
-                    <div v-if="cart.loading && !cart.loaded" class="tw-py-12 tw-text-center tw-text-sm tw-text-gray-500">
-                        {{ t('Loading cart...') }}
-                    </div>
+                    <Skeleton v-if="cart.loading && !cart.loaded" variant="row" :count="3" class="tw-py-5" />
 
                     <div v-else-if="cart.flatItems.length === 0" class="tw-py-16 tw-text-center tw-space-y-4">
                         <div class="tw-w-14 tw-h-14 tw-mx-auto tw-rounded-full tw-bg-gray-100 tw-flex tw-items-center tw-justify-center tw-text-gray-400">

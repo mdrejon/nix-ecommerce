@@ -15,10 +15,10 @@ use App\Models\Product;
 use App\Models\ProductVariation;
 use App\Models\User;
 use App\Services\Marketing\CouponService;
+use App\Support\SchemaState;
 use App\Support\Settings\SettingsRepository;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
-use Illuminate\Support\Facades\Schema;
 use Illuminate\Validation\ValidationException;
 
 class CartService
@@ -29,7 +29,7 @@ class CartService
 
     public function current(?Request $request = null, bool $createIfMissing = false): ?Cart
     {
-        if (! Schema::hasTable('carts') || ! Schema::hasTable('cart_items')) {
+        if (! SchemaState::hasTable('carts') || ! SchemaState::hasTable('cart_items')) {
             return null;
         }
 
@@ -170,7 +170,7 @@ class CartService
 
         DB::transaction(function () use ($targetCart): void {
             $targetCart->items()->delete();
-            if (Schema::hasTable('cart_coupons')) {
+            if (SchemaState::hasTable('cart_coupons')) {
                 DB::table('cart_coupons')->where('cart_id', $targetCart->id)->delete();
             }
             $targetCart->update(['last_activity_at' => now()]);
@@ -269,8 +269,8 @@ class CartService
 
         $items = $targetCart->items()
             ->with([
-                'product.thumbnail:id,disk,directory,filename',
-                'product.media:id,disk,directory,filename',
+                'product.thumbnail:id,disk,directory,filename,conversions',
+                'product.media:id,disk,directory,filename,conversions',
                 'product.vendor:id,name,slug,status,deleted_at',
                 'variation.attributeValues.attribute',
                 'vendor:id,name,slug,status,deleted_at',
@@ -348,7 +348,7 @@ class CartService
             'count' => $totalCount,
         ];
 
-        if (Schema::hasTable('cart_coupons') && Schema::hasTable('coupons')) {
+        if (SchemaState::hasTable('cart_coupons') && SchemaState::hasTable('coupons')) {
             return app(CouponService::class)->evaluateCartSummary($targetCart, $summary, $req->user());
         }
 

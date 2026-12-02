@@ -6,9 +6,9 @@ use App\Models\Brand;
 use App\Models\Category;
 use App\Models\Product;
 use App\Models\Vendor;
+use App\Support\SchemaState;
 use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\DB;
-use Illuminate\Support\Facades\Schema;
 use Illuminate\Validation\ValidationException;
 use Modules\CMS\Http\Resources\SliderResource;
 use Modules\CMS\Models\Page;
@@ -143,7 +143,7 @@ class HomePageService
      */
     protected function resolveSlider(array $settings): array
     {
-        if ((empty($settings['slider_id']) && empty($settings['slider_slug'])) || ! Schema::hasTable('sliders')) {
+        if ((empty($settings['slider_id']) && empty($settings['slider_slug'])) || ! SchemaState::hasTable('sliders')) {
             return ['slides' => []];
         }
 
@@ -171,7 +171,7 @@ class HomePageService
 
         $categories = Category::query()
             ->active()
-            ->with('image:id,disk,directory,filename')
+            ->with('image:id,disk,directory,filename,conversions')
             ->when($ids !== [], fn ($q) => $q->whereIn('id', $ids), fn ($q) => $q->whereNull('parent_id'))
             ->orderBy('sort_order')
             ->limit((int) ($settings['limit'] ?? 12))
@@ -198,7 +198,7 @@ class HomePageService
 
         $query = Product::query()
             ->published()
-            ->with(['thumbnail:id,disk,directory,filename', 'vendor:id,name,slug'])
+            ->with(['thumbnail:id,disk,directory,filename,conversions', 'vendor:id,name,slug'])
             ->when($vendorId !== null, fn ($q) => $q->where('vendor_id', $vendorId));
 
         if ($source === 'featured') {

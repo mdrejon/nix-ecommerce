@@ -39,8 +39,9 @@ class ProductCardResource extends JsonResource
             'name' => $this->name,
             'slug' => $this->slug,
             'url' => route('products.show', $this->slug),
-            'thumb_url' => $this->thumbnail?->url,
-            'hover_url' => $hoverMedia?->url,
+            // Cards are at most ~300 px wide: use the 600 px conversion instead of the full-size original.
+            'thumb_url' => $this->thumbnail?->medium_url,
+            'hover_url' => $hoverMedia?->medium_url,
             'regular_price' => (float) $this->regular_price,
             'sale_price' => $this->sale_price !== null ? (float) $this->sale_price : null,
             'effective_price' => (float) $this->effective_price,

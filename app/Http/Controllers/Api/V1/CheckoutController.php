@@ -10,8 +10,8 @@ use App\Models\PaymentGateway;
 use App\Services\Payments\PaymentManager;
 use App\Services\Sales\CheckoutService;
 use App\Services\Storefront\CartService;
+use App\Support\SchemaState;
 use Illuminate\Http\JsonResponse;
-use Illuminate\Support\Facades\Schema;
 use Illuminate\Validation\ValidationException;
 
 class CheckoutController extends Controller
@@ -70,7 +70,7 @@ class CheckoutController extends Controller
 
         if (
             $this->paymentManager->has($method)
-            && Schema::hasTable('payment_gateways')
+            && SchemaState::hasTable('payment_gateways')
             && PaymentGateway::query()->where('code', $method)->where('is_active', true)->exists()
         ) {
             $this->paymentManager->initiate($order, $method);

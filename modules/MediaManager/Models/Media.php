@@ -3,12 +3,12 @@
 namespace Modules\MediaManager\Models;
 
 use App\Models\User;
+use App\Support\SchemaState;
 use Illuminate\Database\Eloquent\Casts\Attribute;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\SoftDeletes;
 use Illuminate\Support\Facades\DB;
-use Illuminate\Support\Facades\Schema;
 use Illuminate\Support\Facades\Storage;
 
 class Media extends Model
@@ -130,7 +130,7 @@ class Media extends Model
         }
 
         foreach (self::referenceColumns() as $table => $columns) {
-            if (! Schema::hasTable($table)) {
+            if (! SchemaState::hasTable($table)) {
                 continue;
             }
 

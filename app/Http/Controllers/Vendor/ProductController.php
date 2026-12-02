@@ -22,12 +22,12 @@ use App\Models\Unit;
 use App\Services\Catalog\CategoryTreeCache;
 use App\Services\Catalog\ProductService;
 use App\Support\Modules\ModuleManager;
+use App\Support\SchemaState;
 use App\Support\Tables\TableQuery;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Arr;
 use Illuminate\Support\Facades\DB;
-use Illuminate\Support\Facades\Schema;
 use Illuminate\Validation\ValidationException;
 use Inertia\Inertia;
 use Inertia\Response;
@@ -45,7 +45,7 @@ class ProductController extends Controller
         $vendor = $request->user()?->currentVendor();
 
         $items = TableQuery::for(
-            Product::query()->forVendor((int) $vendor->id)->with('thumbnail:id,disk,directory,filename'),
+            Product::query()->forVendor((int) $vendor->id)->with('thumbnail:id,disk,directory,filename,conversions'),
             $request,
         )
             ->search(['name', 'sku', 'code', 'barcode'])
@@ -204,10 +204,10 @@ class ProductController extends Controller
             'brands' => Brand::query()->active()->orderBy('name')->get(['id', 'name']),
             'units' => Unit::query()->active()->orderBy('name')->get(['id', 'name', 'abbr']),
             'attributes' => Attribute::query()->active()->with('values:id,attribute_id,value,color_code')->orderBy('sort_order')->get(['id', 'name', 'type']),
-            'tax_classes' => app(ModuleManager::class)->isEnabled('Tax') && Schema::hasTable('tax_classes')
+            'tax_classes' => app(ModuleManager::class)->isEnabled('Tax') && SchemaState::hasTable('tax_classes')
                 ? DB::table('tax_classes')->orderBy('name')->get(['id', 'name'])
                 : [],
-            'shipping_classes' => app(ModuleManager::class)->isEnabled('Shipping') && Schema::hasTable('shipping_classes')
+            'shipping_classes' => app(ModuleManager::class)->isEnabled('Shipping') && SchemaState::hasTable('shipping_classes')
                 ? DB::table('shipping_classes')->orderBy('name')->get(['id', 'name'])
                 : [],
             'statuses' => ProductStatus::options(),

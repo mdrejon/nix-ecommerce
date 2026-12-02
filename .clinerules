@@ -12,7 +12,7 @@ Quick summary (the full rules are in that file):
 3. Set the task to `IN_PROGRESS` in the tracker before coding; follow the task's steps and acceptance criteria.
 4. Verify (`php artisan test`, `vendor/bin/pint --dirty`, `npm run build`).
 5. Mark `DONE` only when everything passes, tick the acceptance boxes, and append an entry to `docs/PROGRESS_LOG.md`.
-6. Never edit `frontend/` or `backend/` (static design references). Never change the locked decisions in
+6. The static design folders `frontend/` and `backend/` were removed in F-40 (view them with `git show 7459694:<path>`). Never change the locked decisions in
    `agents/AGENT_INSTRUCTIONS.md` §5 without the user's approval.
 7. Reply to the user in Bangla unless asked otherwise; code and docs stay in English.
 <!-- NIX-PROJECT-RULES:END -->

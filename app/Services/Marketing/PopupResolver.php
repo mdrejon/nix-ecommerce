@@ -4,11 +4,11 @@ namespace App\Services\Marketing;
 
 use App\Http\Resources\Marketing\PopupResource;
 use App\Models\Popup;
+use App\Support\SchemaState;
 use Illuminate\Http\Request;
 use Illuminate\Support\Carbon;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\Cache;
-use Illuminate\Support\Facades\Schema;
 
 class PopupResolver
 {
@@ -30,7 +30,7 @@ class PopupResolver
             return null;
         }
 
-        if (! Schema::hasTable('popups')) {
+        if (! SchemaState::hasTable('popups')) {
             return null;
         }
 

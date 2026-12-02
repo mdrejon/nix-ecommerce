@@ -49,9 +49,10 @@ and its own CSS/JS, which are loaded only on that module's pages.
 | `docs/PROGRESS_LOG.md` | Append-only history of every work session (what was done, files, notes for the next agent). |
 | `docs/DOCS_INSTRUCTION.md` | **Documentation agent** (on standby): how to generate user guides, user flows, use cases and backend flows in English + Bangla from the code. Use it **only** when the user asks for documentation. |
 
-`frontend/` and `backend/` (the static HTML folders) are **READ-ONLY design references**.
-Never edit, move or delete anything inside them unless the task explicitly says so (only the
-final cleanup task does).
+`frontend/` and `backend/` (the static HTML design folders) were **removed in F-40 (2026-11-30)**
+on the user's instruction; all pages are now Vue. To look at an original design file, read it from
+git history: `git show 7459694:backend/admin/products.html` (or `git checkout 7459694 -- frontend`
+into a scratch copy). Do not re-add them to the working tree.
 
 ## 3. Mandatory workflow — every session, every agent
 
@@ -176,7 +177,7 @@ To propose a change, add a "Decision change request" note in PROGRESS_LOG and as
 - No secrets in code. Gateway/SMS/SMTP credentials are stored encrypted in the DB/`.env`.
 - Do not install a new composer/npm package unless the task lists it. If you truly need one,
   write why in PROGRESS_LOG.
-- Do not modify `vendor/`, `node_modules/`, `frontend/`, `backend/`.
+- Do not modify `vendor/`, `node_modules/`. (`frontend/` and `backend/` no longer exist — see §2.)
 
 ## 7. Environment notes (Windows + Laragon)
 

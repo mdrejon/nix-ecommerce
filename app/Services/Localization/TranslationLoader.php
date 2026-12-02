@@ -3,9 +3,9 @@
 namespace App\Services\Localization;
 
 use App\Models\Translation;
+use App\Support\SchemaState;
 use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\File;
-use Illuminate\Support\Facades\Schema;
 
 class TranslationLoader
 {
@@ -27,7 +27,7 @@ class TranslationLoader
                 }
             }
 
-            if (! Schema::hasTable('translations')) {
+            if (! SchemaState::hasTable('translations')) {
                 return $base;
             }
 

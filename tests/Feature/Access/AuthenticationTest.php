@@ -12,6 +12,7 @@ use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Event;
 use Illuminate\Support\Facades\Hash;
+use Illuminate\Support\Facades\Route;
 use Inertia\Testing\AssertableInertia as Assert;
 use Tests\TestCase;
 
@@ -132,6 +133,66 @@ class AuthenticationTest extends TestCase
 
         $this->post('/admin/logout')->assertRedirect('/admin/login');
         $this->assertGuest();
+    }
+
+    public function test_login_ignores_a_remembered_url_from_a_panel_the_user_cannot_open(): void
+    {
+        $admin = User::factory()->create(['email' => 'boss@example.com', 'password' => Hash::make('Secret@123'), 'status' => UserStatus::Active]);
+        $admin->assignRole('super-admin');
+        $customer = User::factory()->create(['email' => 'buyer@example.com', 'password' => Hash::make('Secret@123'), 'status' => UserStatus::Active]);
+        $customer->assignRole('customer');
+
+        // A guest hits the vendor panel first, then signs in as admin: go to the admin dashboard, not a 403.
+        $this->get('/vendor/dashboard')->assertRedirect();
+        $this->post(route('admin.login.store'), ['email' => 'boss@example.com', 'password' => 'Secret@123'])
+            ->assertRedirect(route('admin.dashboard'));
+        $this->post(route('admin.logout'));
+
+        // A remembered admin URL is still honoured.
+        $this->get('/admin/products')->assertRedirect();
+        $this->post(route('admin.login.store'), ['email' => 'boss@example.com', 'password' => 'Secret@123'])
+            ->assertRedirect(url('/admin/products'));
+        $this->post(route('admin.logout'));
+
+        // A customer who once opened /admin lands on their account.
+        $this->get('/admin/dashboard');
+        $this->post('/login', ['email' => 'buyer@example.com', 'password' => 'Secret@123'])
+            ->assertRedirect(route('account.dashboard'));
+    }
+
+    public function test_panel_users_signing_in_on_the_storefront_go_straight_to_their_dashboard(): void
+    {
+        $admin = User::factory()->create(['email' => 'boss@example.com', 'password' => Hash::make('Secret@123'), 'status' => UserStatus::Active]);
+        $admin->assignRole('super-admin');
+        $customer = User::factory()->create(['email' => 'buyer@example.com', 'password' => Hash::make('Secret@123'), 'status' => UserStatus::Active]);
+        $customer->assignRole('customer');
+
+        // A storefront page remembered before login is ignored for back-office users...
+        $this->get('/account/orders')->assertRedirect();
+        $this->post('/login', ['email' => 'boss@example.com', 'password' => 'Secret@123'])
+            ->assertRedirect(route('admin.dashboard'));
+
+        // ...and a signed-in admin opening the login page again lands on the admin dashboard.
+        $this->get('/login')->assertRedirect(route('admin.dashboard'));
+        $this->post('/logout');
+
+        // Customers still go back to the page they wanted.
+        $this->get('/account/orders')->assertRedirect();
+        $this->post('/login', ['email' => 'buyer@example.com', 'password' => 'Secret@123'])
+            ->assertRedirect(url('/account/orders'));
+    }
+
+    public function test_delivery_man_login_redirects_to_delivery_panel(): void
+    {
+        if (! Route::has('delivery.index')) {
+            $this->markTestSkipped('Delivery module is disabled.');
+        }
+
+        $rider = User::factory()->create(['email' => 'rider@example.com', 'password' => Hash::make('Secret@123'), 'status' => UserStatus::Active]);
+        $rider->assignRole('delivery-man');
+
+        $this->post('/login', ['email' => 'rider@example.com', 'password' => 'Secret@123'])
+            ->assertRedirect(route('delivery.index'));
     }
 
     public function test_customer_registration_creates_user_with_customer_role(): void

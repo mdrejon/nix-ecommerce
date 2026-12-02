@@ -3,9 +3,9 @@
 namespace Modules\Tax\Services;
 
 use App\Contracts\TaxCalculator;
+use App\Support\SchemaState;
 use App\Support\Settings\SettingsRepository;
 use Illuminate\Support\Collection;
-use Illuminate\Support\Facades\Schema;
 use Modules\Tax\Models\TaxClass;
 use Modules\Tax\Models\TaxRate;
 
@@ -196,8 +196,8 @@ class RateTaxCalculator implements TaxCalculator
 
     protected function isTaxEnabled(): bool
     {
-        return Schema::hasTable('tax_classes')
-            && Schema::hasTable('tax_rates')
+        return SchemaState::hasTable('tax_classes')
+            && SchemaState::hasTable('tax_rates')
             && (bool) $this->settings->get('tax.enabled', false);
     }
 

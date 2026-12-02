@@ -22,8 +22,8 @@ class WishlistController extends Controller
             ->published()
             ->whereIn('products.id', Wishlist::query()->where('user_id', $user->id)->select('product_id'))
             ->with([
-                'thumbnail:id,disk,directory,filename',
-                'media:id,disk,directory,filename',
+                'thumbnail:id,disk,directory,filename,conversions',
+                'media:id,disk,directory,filename,conversions',
                 'vendor:id,name,slug',
             ])
             ->latest('products.id')

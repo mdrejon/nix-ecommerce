@@ -9,7 +9,7 @@ use Modules\CMS\Models\PageSection;
 use Modules\CMS\Services\HomePageService;
 
 /**
- * Seeds informational CMS pages and the 10 home layouts from static frontend/index.html and frontend/page/home-2..9.html.
+ * Seeds informational CMS pages and the 10 home layouts (modelled on the retired static design: index.html, page/home-2..9.html).
  */
 class CmsPageSeeder extends Seeder
 {

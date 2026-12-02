@@ -49,7 +49,7 @@ class PosServiceProvider extends BaseModuleServiceProvider
         $menu->add('admin', [
             'key' => 'pos',
             'label' => 'POS',
-            'icon' => 'fas fa-cash-register',
+            'icon' => 'fas fa-calculator',
             'route' => 'admin.pos.index',
             'active' => 'admin.pos.*',
             'permission' => 'pos.access',
@@ -59,7 +59,7 @@ class PosServiceProvider extends BaseModuleServiceProvider
         $menu->add('vendor', [
             'key' => 'pos',
             'label' => 'POS',
-            'icon' => 'fas fa-cash-register',
+            'icon' => 'fas fa-calculator',
             'route' => 'vendor.pos.index',
             'active' => 'vendor.pos.*',
             'permission' => 'vendor.pos.access',

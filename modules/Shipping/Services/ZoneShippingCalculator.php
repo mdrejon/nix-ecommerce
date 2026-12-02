@@ -4,9 +4,9 @@ namespace Modules\Shipping\Services;
 
 use App\Contracts\ShippingCalculator;
 use App\Services\Shipping\NullShippingCalculator;
+use App\Support\SchemaState;
 use App\Support\Settings\SettingsRepository;
 use Illuminate\Support\Collection;
-use Illuminate\Support\Facades\Schema;
 use Modules\Shipping\Enums\FreeShippingRequirement;
 use Modules\Shipping\Enums\ShippingCostType;
 use Modules\Shipping\Enums\ShippingMethodType;
@@ -25,7 +25,7 @@ class ZoneShippingCalculator implements ShippingCalculator
      */
     public function methodsFor(array $vendorGroup, array $address, array $context = []): Collection
     {
-        if (! Schema::hasTable('shipping_zones') || ! Schema::hasTable('shipping_methods')) {
+        if (! SchemaState::hasTable('shipping_zones') || ! SchemaState::hasTable('shipping_methods')) {
             return app(NullShippingCalculator::class)->methodsFor($vendorGroup, $address, $context);
         }
 

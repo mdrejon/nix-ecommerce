@@ -17,9 +17,9 @@ use App\Models\User;
 use App\Models\Vendor;
 use App\Models\Wallet;
 use App\Models\Withdrawal;
+use App\Support\SchemaState;
 use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\DB;
-use Illuminate\Support\Facades\Schema;
 
 class CoreDashboardWidgets
 {
@@ -230,7 +230,7 @@ class CoreDashboardWidgets
             'panel' => 'admin',
             'data' => function (): array {
                 $pendingRefunds = 0;
-                if (module_enabled('Refund') && Schema::hasTable('refunds')) {
+                if (module_enabled('Refund') && SchemaState::hasTable('refunds')) {
                     $pendingRefunds = (int) DB::table('refunds')->where('status', 'pending')->count();
                 }
 

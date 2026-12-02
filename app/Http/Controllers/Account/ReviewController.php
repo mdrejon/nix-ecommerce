@@ -32,7 +32,7 @@ class ReviewController extends Controller
 
         $myReviews = Review::query()
             ->where('user_id', $user->id)
-            ->with(['product:id,name,slug', 'orderItem:id,order_id,product_name,sku', 'media:id,disk,directory,filename'])
+            ->with(['product:id,name,slug', 'orderItem:id,order_id,product_name,sku', 'media:id,disk,directory,filename,conversions'])
             ->latest('id')
             ->paginate(15);
 

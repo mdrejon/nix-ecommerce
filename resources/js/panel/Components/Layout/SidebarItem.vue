@@ -12,6 +12,11 @@ const props = defineProps({
         type: Boolean,
         default: false,
     },
+    /** 0 = top-level item; >0 = item inside a `.pcoded-submenu` (rendered like the Datta Able markup). */
+    depth: {
+        type: Number,
+        default: 0,
+    },
 });
 
 const { t } = useTrans();
@@ -38,7 +43,17 @@ function toggle() {
 </script>
 
 <template>
+    <li v-if="depth > 0 && !hasChildren" :class="{ active: item.active }">
+        <Link v-if="item.url" :href="item.url" class="d-flex align-items-center" :aria-current="item.active ? 'page' : undefined">
+            <span class="pcoded-micon"><i :class="item.icon || ''" aria-hidden="true" /></span>{{ t(item.label) }}
+        </Link>
+        <span v-else class="d-flex align-items-center text-muted">
+            <span class="pcoded-micon"><i aria-hidden="true" /></span>{{ t(item.label) }}
+        </span>
+    </li>
+
     <li
+        v-else
         class="nav-item"
         :class="{
             'pcoded-hasmenu': hasChildren,
@@ -85,6 +100,7 @@ function toggle() {
                 :key="child.key || child.label"
                 :item="child"
                 :collapsed="collapsed"
+                :depth="depth + 1"
             />
         </ul>
     </li>

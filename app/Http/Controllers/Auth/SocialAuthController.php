@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Auth;
 
 use App\Enums\UserStatus;
 use App\Http\Controllers\Controller;
+use App\Http\Responses\LoginResponse;
 use App\Models\SocialAccount;
 use App\Models\User;
 use App\Support\Settings\SsoConfigLoader;
@@ -109,6 +110,10 @@ class SocialAuthController extends Controller
             'last_login_at' => now(),
             'last_login_ip' => $request->ip(),
         ])->saveQuietly();
+
+        if (LoginResponse::hasPanel($user)) {
+            return LoginResponse::redirectFor($request, $user);
+        }
 
         return redirect()->intended('/');
     }

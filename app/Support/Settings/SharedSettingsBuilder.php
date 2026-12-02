@@ -4,9 +4,9 @@ namespace App\Support\Settings;
 
 use App\Models\Currency;
 use App\Models\Language;
+use App\Support\SchemaState;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Cache;
-use Illuminate\Support\Facades\Schema;
 use Modules\MediaManager\Models\Media;
 
 class SharedSettingsBuilder
@@ -82,11 +82,11 @@ class SharedSettingsBuilder
      */
     public function activeCurrencies(): array
     {
-        if (! Schema::hasTable('currencies')) {
+        if (! SchemaState::hasTable('currencies')) {
             return [];
         }
 
-        return Cache::rememberForever('active_currencies', function (): array {
+        return Cache::memo()->rememberForever('active_currencies', function (): array {
             $thousand = (string) ($this->settings->get('preference.thousand_separator') ?? ',');
 
             return Currency::query()
@@ -116,11 +116,11 @@ class SharedSettingsBuilder
      */
     public function activeLanguages(): array
     {
-        if (! Schema::hasTable('languages')) {
+        if (! SchemaState::hasTable('languages')) {
             return [];
         }
 
-        return Cache::rememberForever('active_languages', function (): array {
+        return Cache::memo()->rememberForever('active_languages', function (): array {
             return Language::query()
                 ->where('is_active', true)
                 ->orderByDesc('is_default')
@@ -141,7 +141,7 @@ class SharedSettingsBuilder
 
     public function mediaUrl(mixed $mediaId): ?string
     {
-        if (! $mediaId || ! Schema::hasTable('media')) {
+        if (! $mediaId || ! SchemaState::hasTable('media')) {
             return null;
         }
 
@@ -238,7 +238,7 @@ class SharedSettingsBuilder
 
     public static function forgetCurrencyAndLanguageCaches(): void
     {
-        Cache::forget('active_currencies');
-        Cache::forget('active_languages');
+        Cache::memo()->forget('active_currencies');
+        Cache::memo()->forget('active_languages');
     }
 }

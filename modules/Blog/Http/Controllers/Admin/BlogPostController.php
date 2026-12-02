@@ -24,7 +24,7 @@ class BlogPostController extends Controller
         abort_unless($request->user()?->can('cms.view'), 403);
 
         $posts = BlogPost::query()
-            ->with(['category', 'image:id,disk,directory,filename', 'author:id,name'])
+            ->with(['category', 'image:id,disk,directory,filename,conversions', 'author:id,name'])
             ->when($request->filled('status'), fn ($q) => $q->where('status', $request->string('status')->toString()))
             ->when($request->filled('category_id'), fn ($q) => $q->where('blog_category_id', (int) $request->input('category_id')))
             ->when($request->filled('search'), function ($query) use ($request): void {
@@ -77,7 +77,7 @@ class BlogPostController extends Controller
     {
         abort_unless($request->user()?->can('cms.edit'), 403);
 
-        $post->load(['category', 'image:id,disk,directory,filename', 'author:id,name']);
+        $post->load(['category', 'image:id,disk,directory,filename,conversions', 'author:id,name']);
 
         return Inertia::render('Blog::Admin/Posts/Form', [
             'post' => BlogPostResource::make($post)->resolve($request),

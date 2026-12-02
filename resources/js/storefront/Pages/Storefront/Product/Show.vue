@@ -1,6 +1,6 @@
 <script setup>
 import { computed, onMounted, ref } from 'vue';
-import { Link, router, usePage } from '@inertiajs/vue3';
+import { Deferred, Link, router, usePage } from '@inertiajs/vue3';
 import SeoHead from '@storefront/Components/SeoHead.vue';
 import http from '@shared/utils/http';
 import { useTrans } from '@shared/composables/useTrans';
@@ -17,11 +17,12 @@ import QuantityInput from '@storefront/Components/Product/QuantityInput.vue';
 import ProductCarousel from '@storefront/Components/Product/ProductCarousel.vue';
 import ProductReviews from '@storefront/Components/Product/ProductReviews.vue';
 import WholesalePanel from '@storefront/Components/Product/WholesalePanel.vue';
+import Skeleton from '@storefront/Components/UI/Skeleton.vue';
 
 const props = defineProps({
     product: { type: Object, required: true },
-    related: { type: Array, default: () => [] },
-    upsells: { type: Array, default: () => [] },
+    related: { type: Array, default: undefined },
+    upsells: { type: Array, default: undefined },
     reviews: { type: Object, default: () => ({ summary: {}, data: [] }) },
     breadcrumbs: { type: Array, default: () => [] },
     seo: { type: Object, default: () => ({}) },
@@ -409,8 +410,16 @@ onMounted(trackRecentlyViewed);
             </Tabs>
         </div>
 
-        <ProductCarousel v-if="upsells.length" :title="t('You May Also Like')" :products="upsells" />
-        <ProductCarousel v-if="related.length" :title="t('Related Products')" :products="related" />
+        <Deferred :data="['related', 'upsells']">
+            <template #fallback>
+                <section class="tw-space-y-4" :aria-label="t('Related Products')">
+                    <div class="tw-h-5 tw-w-48 tw-bg-gray-200 tw-rounded tw-animate-pulse" />
+                    <Skeleton variant="card" :count="4" grid="tw-grid-cols-2 md:tw-grid-cols-4" />
+                </section>
+            </template>
+            <ProductCarousel v-if="upsells?.length" :title="t('You May Also Like')" :products="upsells" />
+            <ProductCarousel v-if="related?.length" :title="t('Related Products')" :products="related" />
+        </Deferred>
         <ProductCarousel v-if="recentlyViewed.length" :title="t('Recently Viewed')" :products="recentlyViewed" />
     </div>
 </template>

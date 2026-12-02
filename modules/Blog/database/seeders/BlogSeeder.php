@@ -10,6 +10,28 @@ use Modules\Blog\Models\BlogPost;
 
 class BlogSeeder extends Seeder
 {
+    /**
+     * Demo articles (slug => title) taken from the retired static design (`frontend/blog/details/*.html`).
+     *
+     * @var array<string, string>
+     */
+    protected const DEMO_POSTS = [
+        '10-tips-to-maintain-a-healthy-balanced-diet' => '10 Tips to Maintain a Healthy & Balanced Diet',
+        '3-self-defense-tips-that-make-you-a-stronger-woman' => '3 Self-Defense Tips That Make You A Stronger Woman',
+        '5-best-body-scrubs-in-bangladesh-to-brighten-your-skine9lq' => '5 Best Body Scrubs in Bangladesh to Brighten Your Skin',
+        '8-natural-skin-care-tips-how-to-take-care-of-skin-with-natural-in-91ee06c8' => '8 Natural Skin Care Tips: How to Take Care of Skin with Natural Ingredients',
+        'a-bold-but-classic-loft-living-room' => 'A Bold But Classic Loft Living Room',
+        'best-coffee-for-weight-loss-in-bangladesh' => 'Best Coffee for Weight Loss in Bangladesh',
+        'best-sunscreens-for-oily-acne-prone-skin-in-bdk5g4' => 'Best Sunscreens for Oily & Acne Prone Skin in BD',
+        'cras-ultricies-ligula-sed-magna-dictum-porta' => 'Cras ultricies ligula sed magna dictum porta.',
+        'donec-sollicitudin-molestie-malesuada-donec-sollicitudin-molestie-malesuada' => 'Donec sollicitudin molestie malesuada. Donec sollicitudin molestie malesuada.',
+        'easy-home-decorating-tips-for-eid' => 'Easy Home Decorating Tips For Eid!',
+        'how-to-choose-the-best-womens-watchb4wg' => 'How to Choose the Best Women’s Watch?',
+        'nulla-porttitor-accumsan-tincidunt-donec-rutrum-congue-leo-eget-malesuada' => 'Nulla porttitor accumsan tincidunt. Donec rutrum congue leo eget malesuada.',
+        'pared-down-european-style-in-a-living-dining-space' => 'Pared Down European Style in a Living & Dining Space',
+        'this-soho-apartment-filled-with-antiques-feels-incredibly-fresh' => 'This Soho Apartment Filled with Antiques Feels Incredibly Fresh',
+    ];
+
     public function run(): void
     {
         $categories = [
@@ -31,15 +53,10 @@ class BlogSeeder extends Seeder
             );
         }
 
-        $articlesDir = base_path('frontend/blog/details');
-        $files = is_dir($articlesDir) ? glob($articlesDir.DIRECTORY_SEPARATOR.'*.html') : [];
-
         $categorySlugs = array_keys($categoryModels);
         $index = 0;
 
-        foreach ($files ?: [] as $filePath) {
-            $slug = pathinfo($filePath, PATHINFO_FILENAME);
-            $title = $this->extractTitle($filePath) ?: Str::title(str_replace('-', ' ', $slug));
+        foreach (self::DEMO_POSTS as $slug => $title) {
             $catSlug = $categorySlugs[$index % count($categorySlugs)];
 
             BlogPost::query()->firstOrCreate(
@@ -57,21 +74,5 @@ class BlogSeeder extends Seeder
 
             $index++;
         }
-    }
-
-    protected function extractTitle(string $path): ?string
-    {
-        $snippet = @file_get_contents($path, false, null, 0, 8192);
-        if (! is_string($snippet)) {
-            return null;
-        }
-
-        if (preg_match('/<title>(.*?)<\/title>/is', $snippet, $matches)) {
-            $clean = trim(html_entity_decode(strip_tags($matches[1]), ENT_QUOTES, 'UTF-8'));
-
-            return Str::before($clean, ' - ') ?: $clean;
-        }
-
-        return null;
     }
 }

@@ -12,7 +12,8 @@ report (or, if the task allows it, build against the documented Page contract wi
 props given in the task and mark the task `IN_PROGRESS` with "waiting for B-xx").
 
 ## Converting a static HTML page to Vue — the procedure
-1. Open the static file listed in the task (e.g. `backend/admin/products.html`).
+1. Open the static file listed in the task from git history (the folders were removed in F-40), e.g.
+   `git show 7459694:backend/admin/products.html`.
 2. Locate the page body:
    - Panel pages: content inside `<div class="pcoded-inner-content">` → `<div class="main-body">`
      → `<div class="page-wrapper">`. Sidebar (`nav.pcoded-navbar`) and header
@@ -31,7 +32,7 @@ props given in the task and mark the task `IN_PROGRESS` with "waiting for B-xx")
    listed in `docs/FRONTEND_DEVELOPMENT.md` §5 (DataTable, Select, RichEditor, DatePicker...).
 7. Repeated blocks (cards, rows, widgets, modals) → separate components in the right folder.
 8. Images: use `asset()`-style helpers (`useAsset('themes/storefront/...')`) for theme images
-   and `media.url` from props for uploaded images. Never link into `frontend/` or `backend/`.
+   and `media.url` from props for uploaded images. Never reference the removed `frontend/` or `backend/` folders.
 9. Module pages import their own CSS at the top of the page component
    (`import '@modules/Blog/resources/css/blog.css'`) so it loads only on that page.
 
@@ -46,7 +47,7 @@ props given in the task and mark the task `IN_PROGRESS` with "waiting for B-xx")
 - [ ] Tracker + PROGRESS_LOG updated.
 
 ## Golden rules
-1. Never edit files in `frontend/` or `backend/` (reference only).
+1. `frontend/` and `backend/` were removed in F-40; read originals via `git show 7459694:<path>` and never re-add them.
 2. Do not invent new visual designs when a static HTML equivalent exists — match it.
    For screens with no static HTML (checkout, customer account), compose from existing
    storefront components and classes; document the screen in PROGRESS_LOG.

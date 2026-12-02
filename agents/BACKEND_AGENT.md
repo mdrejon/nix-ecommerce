@@ -18,8 +18,8 @@ only if a controller test needs the page file to exist. Real UI is the frontend 
       DATABASE_STRUCTURE §5 with exactly those names**; denormalized columns kept in sync per §8.3;
       transactions/locks per §8.1; delete behaviour per §8.2.
 - [ ] Settings keys only from DATABASE_STRUCTURE §10; JSON columns follow §11 shapes.
-- [ ] Factory + seeder for each new model (demo data uses images from
-      `frontend/public/uploads` copied by `B-07`'s seeder helper).
+- [ ] Factory + seeder for each new model (demo images go in `database/seeders/demo/uploads` and are
+      imported with `Modules\MediaManager\Services\DemoMediaImporter`).
 - [ ] FormRequest validation for every write endpoint; Policy for every resource.
 - [ ] Controllers return `Inertia::render('<Page>', [...])` using API Resources exactly as the
       task's **Page contract** says (prop names are a contract with the frontend agent).

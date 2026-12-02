@@ -37,6 +37,7 @@ use App\Http\Controllers\Admin\Settings\SettingsController;
 use App\Http\Controllers\Admin\Settings\SsoSettingsController;
 use App\Http\Controllers\Admin\Settings\TranslationController;
 use App\Http\Controllers\Admin\Tools\AddonController;
+use App\Http\Controllers\Admin\Tools\MaintenanceController;
 use App\Http\Controllers\Admin\Tools\SystemController;
 use App\Http\Controllers\Admin\Tools\UserImportController;
 use App\Http\Controllers\Admin\Vendors\VendorController;
@@ -322,3 +323,8 @@ Route::get('/system-info', [SystemController::class, 'info'])->name('system-info
 Route::post('/tools/cache-clear', [SystemController::class, 'clearCache'])->name('tools.cache-clear');
 Route::get('/system-update', [SystemController::class, 'updateView'])->name('system-update');
 Route::get('/version/check', [SystemController::class, 'versionCheck'])->name('version.check');
+
+// Migration & Settings (super admin only): clear caches, run new migrations
+Route::get('/tools/maintenance', [MaintenanceController::class, 'index'])->name('tools.maintenance');
+Route::post('/tools/maintenance/cache', [MaintenanceController::class, 'clearCache'])->name('tools.maintenance.cache');
+Route::post('/tools/maintenance/migrate', [MaintenanceController::class, 'migrate'])->name('tools.maintenance.migrate');

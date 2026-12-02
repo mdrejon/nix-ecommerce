@@ -36,7 +36,7 @@ class AdminMenu
             'parent' => 'personnel',
             'label' => 'All Users',
             'route' => 'admin.users.index',
-            'active' => 'admin.users.*',
+            'active' => ['admin.users.index', 'admin.users.edit', 'admin.users.ledger'],
             'permission' => 'users.view',
             'order' => 20,
         ]);
@@ -572,6 +572,15 @@ class AdminMenu
             'active' => 'admin.system-update',
             'permission' => 'tools.view',
             'order' => 130,
+        ]);
+        $menu->add('admin', [
+            'key' => 'configurations.maintenance',
+            'parent' => 'configurations',
+            'label' => 'Migration & Settings',
+            'route' => 'admin.tools.maintenance',
+            'active' => 'admin.tools.maintenance*',
+            'role' => 'super-admin',
+            'order' => 140,
         ]);
 
         // Addon Manager

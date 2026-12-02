@@ -10,12 +10,12 @@ use App\Models\ProductVariation;
 use App\Models\Vendor;
 use App\Support\Menu\MenuRegistry;
 use App\Support\Modules\BaseModuleServiceProvider;
+use App\Support\SchemaState;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\Relations\Relation;
 use Illuminate\Support\Facades\Artisan;
 use Illuminate\Support\Facades\Event;
 use Illuminate\Support\Facades\Gate;
-use Illuminate\Support\Facades\Schema;
 use Modules\Inventory\Console\Commands\InventoryBootstrapCommand;
 use Modules\Inventory\Listeners\DeductStockOnPaymentSucceeded;
 use Modules\Inventory\Models\InventoryLocation;
@@ -82,7 +82,7 @@ class InventoryServiceProvider extends BaseModuleServiceProvider
     public function onEnable(): void
     {
         try {
-            if (Schema::hasTable('inventory_locations') && Schema::hasTable('product_stocks')) {
+            if (SchemaState::hasTable('inventory_locations') && SchemaState::hasTable('product_stocks')) {
                 Artisan::call('inventory:bootstrap');
             }
         } catch (Throwable) {
@@ -271,7 +271,7 @@ class InventoryServiceProvider extends BaseModuleServiceProvider
                 return;
             }
 
-            if (! Schema::hasTable('inventory_locations') || ! Schema::hasTable('product_stocks')) {
+            if (! SchemaState::hasTable('inventory_locations') || ! SchemaState::hasTable('product_stocks')) {
                 return;
             }
 
@@ -298,7 +298,7 @@ class InventoryServiceProvider extends BaseModuleServiceProvider
         });
 
         ProductVariation::created(function (ProductVariation $variation): void {
-            if (! Schema::hasTable('inventory_locations') || ! Schema::hasTable('product_stocks')) {
+            if (! SchemaState::hasTable('inventory_locations') || ! SchemaState::hasTable('product_stocks')) {
                 return;
             }
 
@@ -330,7 +330,7 @@ class InventoryServiceProvider extends BaseModuleServiceProvider
         });
 
         Vendor::created(function (Vendor $vendor): void {
-            if (! Schema::hasTable('inventory_locations')) {
+            if (! SchemaState::hasTable('inventory_locations')) {
                 return;
             }
 

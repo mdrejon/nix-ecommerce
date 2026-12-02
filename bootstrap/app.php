@@ -8,6 +8,7 @@ use App\Http\Middleware\HandlePanelRequests;
 use App\Http\Middleware\HandleStorefrontRequests;
 use App\Http\Middleware\SecurityHeadersMiddleware;
 use App\Http\Middleware\SetLocaleAndCurrency;
+use App\Http\Responses\LoginResponse;
 use Illuminate\Foundation\Application;
 use Illuminate\Foundation\Configuration\Exceptions;
 use Illuminate\Foundation\Configuration\Middleware;
@@ -67,6 +68,9 @@ return Application::configure(basePath: dirname(__DIR__))
             AddLinkHeadersForPreloadedAssets::class,
             SecurityHeadersMiddleware::class,
         ]);
+
+        // Signed-in users who open a guest page (e.g. /login) go to their own dashboard.
+        $middleware->redirectUsersTo(fn (Request $request): string => LoginResponse::homeFor($request->user()));
 
         $middleware->validateCsrfTokens(except: [
             'payment/*/callback',

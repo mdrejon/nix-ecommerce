@@ -24,7 +24,7 @@ class CategoryTreeCache
 
         return Cache::rememberForever($key, function () use ($activeOnly): array {
             $query = Category::query()
-                ->with(['icon:id,disk,directory,filename', 'image:id,disk,directory,filename'])
+                ->with(['icon:id,disk,directory,filename', 'image:id,disk,directory,filename,conversions'])
                 ->orderBy('sort_order')
                 ->orderBy('name');
 

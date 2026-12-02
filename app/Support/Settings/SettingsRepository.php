@@ -3,10 +3,10 @@
 namespace App\Support\Settings;
 
 use App\Models\Setting;
+use App\Support\SchemaState;
 use Illuminate\Contracts\Encryption\DecryptException;
 use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\Crypt;
-use Illuminate\Support\Facades\Schema;
 use InvalidArgumentException;
 use Throwable;
 
@@ -31,14 +31,14 @@ class SettingsRepository
     public function group(string $group, ?int $vendorId = null, ?int $userId = null): array
     {
         try {
-            if (! Schema::hasTable('settings')) {
+            if (! SchemaState::hasTable('settings')) {
                 return [];
             }
         } catch (Throwable) {
             return [];
         }
 
-        return Cache::rememberForever($this->cacheKey($group, $vendorId, $userId), function () use ($group, $vendorId, $userId): array {
+        return Cache::memo()->rememberForever($this->cacheKey($group, $vendorId, $userId), function () use ($group, $vendorId, $userId): array {
             $query = Setting::query()->where('group', $group);
             $vendorId === null ? $query->whereNull('vendor_id') : $query->where('vendor_id', $vendorId);
             $userId === null ? $query->whereNull('user_id') : $query->where('user_id', $userId);
@@ -100,7 +100,7 @@ class SettingsRepository
      */
     public function forgetGroup(string $group, ?int $vendorId = null, ?int $userId = null): void
     {
-        Cache::forget($this->cacheKey($group, $vendorId, $userId));
+        Cache::memo()->forget($this->cacheKey($group, $vendorId, $userId));
     }
 
     /**

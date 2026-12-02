@@ -2,3 +2,11 @@
 @tailwind utilities;
 
 /* Storefront custom styles */
+
+/*
+ * Legacy tailwind-custom.min.css sets `select { z-index: 999 }`. Inside flex rows that lifts every
+ * <select> above modals and drawers (z-50), e.g. the Sort / Show selects over the Quick View modal.
+ */
+select {
+    z-index: auto;
+}

@@ -12,6 +12,10 @@ import FilterSidebar from '@storefront/Components/Filters/FilterSidebar.vue';
 import ActiveFilters from '@storefront/Components/Filters/ActiveFilters.vue';
 import SortBar from '@storefront/Components/Filters/SortBar.vue';
 import SeoHead from '@storefront/Components/SeoHead.vue';
+import Skeleton from '@storefront/Components/UI/Skeleton.vue';
+import { usePageLoading } from '@shared/composables/usePageLoading';
+
+const { loading: pageLoading } = usePageLoading();
 
 const props = defineProps({
     vendor: { type: Object, required: true },
@@ -223,7 +227,14 @@ function resetAll() {
                     @clear-all="resetAll"
                 />
 
-                <div v-if="items.length === 0" class="tw-bg-white tw-border tw-border-gray-200 tw-rounded-lg tw-p-12 tw-text-center tw-text-xs tw-text-gray-500">
+                <Skeleton
+                    v-if="pageLoading"
+                    :variant="viewMode === 'list' ? 'row' : 'card'"
+                    :count="viewMode === 'list' ? 6 : 8"
+                    grid="tw-grid-cols-2 sm:tw-grid-cols-3 xl:tw-grid-cols-4"
+                />
+
+                <div v-else-if="items.length === 0" class="tw-bg-white tw-border tw-border-gray-200 tw-rounded-lg tw-p-12 tw-text-center tw-text-xs tw-text-gray-500">
                     {{ t('No products available in this store yet.') }}
                 </div>
 

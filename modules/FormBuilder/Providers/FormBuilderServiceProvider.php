@@ -25,7 +25,7 @@ class FormBuilderServiceProvider extends BaseModuleServiceProvider
         $menu->add('admin', [
             'key' => 'forms',
             'label' => 'Forms',
-            'icon' => 'fas fa-wpforms',
+            'icon' => 'fab fa-wpforms',
             'order' => 125,
         ]);
 

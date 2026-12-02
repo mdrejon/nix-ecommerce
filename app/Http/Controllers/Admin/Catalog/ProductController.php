@@ -22,13 +22,13 @@ use App\Notifications\Catalog\ProductApprovalNotification;
 use App\Services\Catalog\CategoryTreeCache;
 use App\Services\Catalog\ProductService;
 use App\Support\Modules\ModuleManager;
+use App\Support\SchemaState;
 use App\Support\Tables\TableQuery;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Notification;
-use Illuminate\Support\Facades\Schema;
 use Illuminate\Validation\Rule;
 use Inertia\Inertia;
 use Inertia\Response;
@@ -45,7 +45,7 @@ class ProductController extends Controller
     {
         abort_unless($request->user()?->can('products.view'), 403);
 
-        $items = TableQuery::for(Product::query()->with('thumbnail:id,disk,directory,filename'), $request)
+        $items = TableQuery::for(Product::query()->with(['thumbnail:id,disk,directory,filename,conversions', 'vendor:id,name']), $request)
             ->search(['name', 'sku', 'code', 'barcode'])
             ->filters([
                 'status' => 'status',
@@ -69,7 +69,7 @@ class ProductController extends Controller
                 'types' => ProductType::options(),
                 'categories' => $this->categoryTree->tree(activeOnly: false),
                 'brands' => Brand::query()->active()->orderBy('name')->get(['id', 'name']),
-                'vendors' => Schema::hasTable('vendors')
+                'vendors' => SchemaState::hasTable('vendors')
                     ? DB::table('vendors')->whereNull('deleted_at')->orderBy('name')->get(['id', 'name'])
                     : [],
             ],
@@ -144,7 +144,7 @@ class ProductController extends Controller
         $vendor = $request->is('vendor/*') ? $request->user()?->currentVendor() : null;
 
         $products = Product::query()
-            ->with('thumbnail:id,disk,directory,filename')
+            ->with('thumbnail:id,disk,directory,filename,conversions')
             ->when($vendor !== null, fn ($q) => $q->where('vendor_id', $vendor->id))
             ->when($term !== '', fn ($q) => $q->where(function ($sub) use ($term): void {
                 $sub->where('name', 'like', "%{$term}%")
@@ -241,7 +241,7 @@ class ProductController extends Controller
         $items = TableQuery::for(
             Product::query()
                 ->where('status', ProductStatus::PendingReview)
-                ->with('thumbnail:id,disk,directory,filename'),
+                ->with(['thumbnail:id,disk,directory,filename,conversions', 'vendor:id,name']),
             $request,
         )
             ->search(['name', 'sku', 'code'])
@@ -301,10 +301,10 @@ class ProductController extends Controller
             'brands' => Brand::query()->active()->orderBy('name')->get(['id', 'name']),
             'units' => Unit::query()->active()->orderBy('name')->get(['id', 'name', 'abbr']),
             'attributes' => Attribute::query()->active()->with('values:id,attribute_id,value,color_code')->orderBy('sort_order')->get(['id', 'name', 'type']),
-            'tax_classes' => app(ModuleManager::class)->isEnabled('Tax') && Schema::hasTable('tax_classes')
+            'tax_classes' => app(ModuleManager::class)->isEnabled('Tax') && SchemaState::hasTable('tax_classes')
                 ? DB::table('tax_classes')->orderBy('name')->get(['id', 'name'])
                 : [],
-            'shipping_classes' => app(ModuleManager::class)->isEnabled('Shipping') && Schema::hasTable('shipping_classes')
+            'shipping_classes' => app(ModuleManager::class)->isEnabled('Shipping') && SchemaState::hasTable('shipping_classes')
                 ? DB::table('shipping_classes')->orderBy('name')->get(['id', 'name'])
                 : [],
             'statuses' => ProductStatus::options(),
@@ -315,7 +315,7 @@ class ProductController extends Controller
             'custom_fields' => CustomFieldResource::collection(
                 CustomField::query()->active()->forEntity(CustomFieldEntity::Product)->get(),
             ),
-            'vendors' => Schema::hasTable('vendors') ? DB::table('vendors')->whereNull('deleted_at')->orderBy('name')->get(['id', 'name']) : [],
+            'vendors' => SchemaState::hasTable('vendors') ? DB::table('vendors')->whereNull('deleted_at')->orderBy('name')->get(['id', 'name']) : [],
         ];
     }
 }

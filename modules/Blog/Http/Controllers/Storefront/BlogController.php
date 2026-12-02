@@ -39,7 +39,7 @@ class BlogController extends Controller
         $post = BlogPost::query()
             ->published()
             ->where('slug', $slug)
-            ->with(['category', 'image:id,disk,directory,filename', 'author:id,name'])
+            ->with(['category', 'image:id,disk,directory,filename,conversions', 'author:id,name'])
             ->firstOrFail();
 
         $post->increment('views');
@@ -49,7 +49,7 @@ class BlogController extends Controller
             ->published()
             ->where('id', '!=', $post->id)
             ->when($post->blog_category_id !== null, fn ($q) => $q->where('blog_category_id', $post->blog_category_id))
-            ->with(['category', 'image:id,disk,directory,filename'])
+            ->with(['category', 'image:id,disk,directory,filename,conversions'])
             ->orderByDesc('published_at')
             ->limit(4)
             ->get();
@@ -92,7 +92,7 @@ class BlogController extends Controller
 
         $posts = BlogPost::query()
             ->published()
-            ->with(['category', 'image:id,disk,directory,filename', 'author:id,name'])
+            ->with(['category', 'image:id,disk,directory,filename,conversions', 'author:id,name'])
             ->when($activeCategory !== null, fn ($q) => $q->where('blog_category_id', $activeCategory->id))
             ->when($year > 0, fn ($q) => $q->whereYear('published_at', $year))
             ->when($search !== '', function ($query) use ($search): void {
@@ -110,7 +110,7 @@ class BlogController extends Controller
 
         $recent = BlogPost::query()
             ->published()
-            ->with(['image:id,disk,directory,filename'])
+            ->with(['image:id,disk,directory,filename,conversions'])
             ->orderByDesc('published_at')
             ->limit(5)
             ->get();

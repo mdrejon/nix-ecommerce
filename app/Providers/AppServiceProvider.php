@@ -50,6 +50,7 @@ use App\Services\Vendor\NullSubscriptionGuard;
 use App\Support\Menu\AdminMenu;
 use App\Support\Menu\MenuRegistry;
 use App\Support\Menu\VendorMenu;
+use App\Support\SchemaState;
 use App\Support\Settings\MailConfigLoader;
 use App\Support\Settings\SettingsRepository;
 use App\Support\Settings\SharedSettingsBuilder;
@@ -60,6 +61,8 @@ use Illuminate\Auth\Events\Logout;
 use Illuminate\Cache\RateLimiting\Limit;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\Relation;
+use Illuminate\Database\Events\MigrationsEnded;
+use Illuminate\Database\Events\MigrationsStarted;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Event;
 use Illuminate\Support\Facades\Gate;
@@ -136,6 +139,7 @@ class AppServiceProvider extends ServiceProvider
         $this->app->make(MailConfigLoader::class)->apply();
         $this->registerAuthActivityListeners();
 
+        Event::listen([MigrationsStarted::class, MigrationsEnded::class], fn () => SchemaState::flush());
         Event::listen(OrderPlaced::class, AttachVendorCustomersOnOrderPlaced::class);
         Event::listen(OrderPlaced::class, LogOrderPlacedActivity::class);
         Event::listen(OrderStatusChanged::class, CreditVendorPendingEarningOnDelivery::class);

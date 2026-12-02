@@ -74,7 +74,7 @@ Status values: `TODO` · `IN_PROGRESS` · `DONE` · `BLOCKED` · `SKIPPED`
 | **Phase 6 — Optional & polish** |||||
 | F-38 | Optional module UIs (POS, Affiliate, B2B, Subscription, delivery-man panel) | B-42, B-44 … B-47 | DONE | 2026-11-30 (claude-code) |
 | F-39 | Polish: i18n/RTL, responsive QA, SEO head, performance, accessibility | all pages | IN_PROGRESS | 2026-11-30 (claude-code) |
-| F-40 | Final cleanup: archive `frontend/` & `backend/` static folders (ask user first) | F-39 | TODO | |
+| F-40 | Final cleanup: archive `frontend/` & `backend/` static folders (ask user first) | F-39 | DONE | 2026-11-30 (claude-code) |
 
 ---
 
@@ -920,4 +920,6 @@ vendor "My plan" + pricing table), delivery-man panel (`Delivery::Delivery/*`, m
 ### F-40 Final cleanup
 **Depends:** F-39. **Ask the user first.** Move `frontend/` and `backend/` into `design-reference/` (or delete if the user
 says so), make sure nothing in `public/`, `resources/`, `modules/` references them, update docs paths.
-- [ ] `grep -r "frontend/\|backend/" resources modules app routes` returns nothing relevant; build + tests green.
+- [x] `grep -r "frontend/\|backend/" resources modules app routes` returns nothing relevant; build + tests green.
+  _Done 2026-11-30 on the user's explicit instruction ("delete both, they are in master") — folders deleted, not
+  archived; the remaining F-39 items (Lighthouse run, `UiKit.vue` removal) do not depend on them._

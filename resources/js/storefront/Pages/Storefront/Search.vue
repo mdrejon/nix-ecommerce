@@ -10,6 +10,10 @@ import FilterSidebar from '@storefront/Components/Filters/FilterSidebar.vue';
 import ActiveFilters from '@storefront/Components/Filters/ActiveFilters.vue';
 import SortBar from '@storefront/Components/Filters/SortBar.vue';
 import SeoHead from '@storefront/Components/SeoHead.vue';
+import Skeleton from '@storefront/Components/UI/Skeleton.vue';
+import { usePageLoading } from '@shared/composables/usePageLoading';
+
+const { loading: pageLoading } = usePageLoading();
 
 const props = defineProps({
     products: { type: Object, required: true },
@@ -139,8 +143,15 @@ function resetAll() {
                     @clear-all="resetAll"
                 />
 
+                <Skeleton
+                    v-if="pageLoading"
+                    :variant="viewMode === 'list' ? 'row' : 'card'"
+                    :count="viewMode === 'list' ? 6 : 8"
+                    grid="tw-grid-cols-2 sm:tw-grid-cols-3 xl:tw-grid-cols-4"
+                />
+
                 <div
-                    v-if="items.length === 0"
+                    v-else-if="items.length === 0"
                     class="tw-bg-white tw-border tw-border-gray-200 tw-rounded-lg tw-p-12 tw-text-center tw-space-y-3"
                 >
                     <div class="tw-w-14 tw-h-14 tw-mx-auto tw-rounded-full tw-bg-gray-100 tw-flex tw-items-center tw-justify-center tw-text-gray-400">

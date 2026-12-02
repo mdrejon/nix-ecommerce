@@ -4,6 +4,7 @@ import { Link } from '@inertiajs/vue3';
 import Pagination from '@shared/components/Pagination.vue';
 import EmptyState from '@shared/components/EmptyState.vue';
 import { useTrans } from '@shared/composables/useTrans';
+import { usePageLoading } from '@shared/composables/usePageLoading';
 import BulkActions from './BulkActions.vue';
 import TableFilters from './TableFilters.vue';
 
@@ -64,6 +65,7 @@ const props = defineProps({
 
 const emit = defineEmits(['bulk', 'update:filters', 'resetFilters']);
 const { t } = useTrans();
+const { loading: tableLoading } = usePageLoading();
 
 const showAdvancedFilters = ref(false);
 const selectedIds = ref([]);
@@ -167,7 +169,19 @@ function handleBulk(actionKey, ids) {
                                 </template>
                             </TableFilters>
 
-                            <div class="table-responsive yajra-data-table-main">
+                            <div
+                                class="table-responsive yajra-data-table-main position-relative"
+                                :aria-busy="tableLoading"
+                            >
+                                <div
+                                    v-if="tableLoading"
+                                    class="position-absolute top-0 start-0 w-100 h-100 d-flex align-items-start justify-content-center pt-5"
+                                    style="background: rgba(255, 255, 255, 0.65); z-index: 2"
+                                >
+                                    <div class="spinner-border text-primary" role="status">
+                                        <span class="visually-hidden">{{ t('Loading...') }}</span>
+                                    </div>
+                                </div>
                                 <table class="table table-bordered dt-responsive mb-0" width="100%" cellspacing="0">
                                     <thead>
                                         <tr>

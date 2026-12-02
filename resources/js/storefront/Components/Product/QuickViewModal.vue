@@ -11,6 +11,7 @@ import Price from './Price.vue';
 import Rating from './Rating.vue';
 import VariationSelector from './VariationSelector.vue';
 import QuantityInput from './QuantityInput.vue';
+import Skeleton from '@storefront/Components/UI/Skeleton.vue';
 
 const { t } = useTrans();
 const cart = useCartStore();
@@ -91,9 +92,7 @@ async function handleAddToCart() {
 
 <template>
     <Modal v-model:show="isOpen" size="xl">
-        <div v-if="loading" class="tw-py-16 tw-text-center tw-text-sm tw-text-gray-500">
-            {{ t('Loading product...') }}
-        </div>
+        <Skeleton v-if="loading" variant="product" />
 
         <div v-else-if="product" class="tw-grid tw-grid-cols-1 md:tw-grid-cols-12 tw-gap-6">
             <div class="md:tw-col-span-5">

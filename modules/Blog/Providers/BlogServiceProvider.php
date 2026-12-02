@@ -4,8 +4,8 @@ namespace Modules\Blog\Providers;
 
 use App\Support\Menu\MenuRegistry;
 use App\Support\Modules\BaseModuleServiceProvider;
+use App\Support\SchemaState;
 use Illuminate\Database\Eloquent\Relations\Relation;
-use Illuminate\Support\Facades\Schema;
 use Modules\Blog\Models\BlogCategory;
 use Modules\Blog\Models\BlogPost;
 
@@ -26,7 +26,7 @@ class BlogServiceProvider extends BaseModuleServiceProvider
         $menu->add('admin', [
             'key' => 'blogs',
             'label' => 'Blogs',
-            'icon' => 'fas fa-blog',
+            'icon' => 'fas fa-rss',
             'order' => 115,
         ]);
 
@@ -77,13 +77,13 @@ class BlogServiceProvider extends BaseModuleServiceProvider
                     ['name' => 'featured_only', 'type' => 'boolean', 'label' => 'Featured Only', 'default' => false],
                 ],
                 'resolver' => function (array $settings): array {
-                    if (! Schema::hasTable('blog_posts')) {
+                    if (! SchemaState::hasTable('blog_posts')) {
                         return ['posts' => []];
                     }
 
                     $posts = BlogPost::query()
                         ->published()
-                        ->with(['category', 'image:id,disk,directory,filename', 'author:id,name'])
+                        ->with(['category', 'image:id,disk,directory,filename,conversions', 'author:id,name'])
                         ->when((bool) ($settings['featured_only'] ?? false), fn ($q) => $q->where('is_featured', true))
                         ->orderByDesc('published_at')
                         ->limit(max(1, (int) ($settings['limit'] ?? 4)))

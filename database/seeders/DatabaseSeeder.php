@@ -31,6 +31,7 @@ class DatabaseSeeder extends Seeder
             SliderSeeder::class,
             CmsPageSeeder::class,
             MenuSeeder::class,
+            DemoCatalogSeeder::class,
         ]);
     }
 }

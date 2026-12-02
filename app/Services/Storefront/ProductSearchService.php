@@ -40,8 +40,8 @@ class ProductSearchService
 
         $paginator = $filteredQuery
             ->with([
-                'thumbnail:id,disk,directory,filename',
-                'media:id,disk,directory,filename',
+                'thumbnail:id,disk,directory,filename,conversions',
+                'media:id,disk,directory,filename,conversions',
                 'vendor:id,name,slug',
             ])
             ->paginate($perPage)

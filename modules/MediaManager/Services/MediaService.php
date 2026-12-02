@@ -2,9 +2,9 @@
 
 namespace Modules\MediaManager\Services;
 
+use App\Support\SchemaState;
 use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\DB;
-use Illuminate\Support\Facades\Schema;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
 use Illuminate\Validation\ValidationException;
@@ -112,7 +112,7 @@ class MediaService
         DB::table('mediables')->where('media_id', $media->id)->delete();
 
         foreach (Media::referenceColumns() as $table => $columns) {
-            if (! Schema::hasTable($table)) {
+            if (! SchemaState::hasTable($table)) {
                 continue;
             }
 

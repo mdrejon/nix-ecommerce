@@ -7,7 +7,6 @@ use App\Support\Menu\MenuRegistry;
 use App\Support\Settings\SharedSettingsBuilder;
 use Illuminate\Http\Request;
 use Inertia\Middleware;
-use Tighten\Ziggy\Ziggy;
 
 class HandlePanelRequests extends Middleware
 {
@@ -81,8 +80,8 @@ class HandlePanelRequests extends Middleware
             'translations' => fn (): array => $this->translations->forLocale(
                 $this->sharedSettings->resolveLocale($request)['code']
             ),
+            // Route list comes from @routes('<group>') in the root view; only the current URL is shared here.
             'ziggy' => fn (): array => [
-                ...(new Ziggy)->toArray(),
                 'location' => $request->url(),
             ],
         ];

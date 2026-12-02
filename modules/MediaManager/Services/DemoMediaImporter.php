@@ -11,16 +11,21 @@ use Modules\MediaManager\Models\Media;
 class DemoMediaImporter
 {
     /**
-     * Copy a static demo asset from frontend/public/uploads into storage and return a deduplicated Media row.
+     * Folder that holds demo assets to import (relative paths are resolved against it).
+     */
+    public static function sourceRoot(): string
+    {
+        return database_path('seeders/demo/uploads');
+    }
+
+    /**
+     * Copy a demo asset from database/seeders/demo/uploads into storage and return a deduplicated Media row.
      */
     public function import(string $relativePath, ?int $vendorId = null, string $disk = 'public'): ?Media
     {
         $normalized = ltrim(str_replace('\\', '/', $relativePath), '/');
-        if (str_contains($normalized, 'frontend/public/uploads/')) {
-            $normalized = substr($normalized, strpos($normalized, 'frontend/public/uploads/') + strlen('frontend/public/uploads/'));
-        }
         $cleanPath = ltrim(str_starts_with($normalized, 'uploads/') ? substr($normalized, strlen('uploads/')) : $normalized, '/');
-        $source = base_path('frontend/public/uploads/'.str_replace('/', DIRECTORY_SEPARATOR, $cleanPath));
+        $source = self::sourceRoot().DIRECTORY_SEPARATOR.str_replace('/', DIRECTORY_SEPARATOR, $cleanPath);
 
         if (! is_file($source)) {
             return null;

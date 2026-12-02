@@ -25,7 +25,7 @@ class TicketServiceProvider extends BaseModuleServiceProvider
         $menu->add('admin', [
             'key' => 'tickets',
             'label' => 'Support Tickets',
-            'icon' => 'fas fa-headset',
+            'icon' => 'fas fa-life-ring',
             'order' => 120,
         ]);
 
@@ -52,7 +52,7 @@ class TicketServiceProvider extends BaseModuleServiceProvider
         $menu->add('vendor', [
             'key' => 'tickets',
             'label' => 'Tickets',
-            'icon' => 'fas fa-headset',
+            'icon' => 'fas fa-life-ring',
             'route' => 'vendor.tickets.index',
             'active' => 'vendor.tickets.*',
             'order' => 148,

@@ -6,6 +6,7 @@ import { useTrans } from '@shared/composables/useTrans';
 import { useToast } from '@shared/composables/useToast';
 import { useLegacyStyles } from '@shared/composables/useLegacyStyles';
 import { formatDateTime } from '@shared/utils/format';
+import Skeleton from '@storefront/Components/UI/Skeleton.vue';
 
 useLegacyStyles(['themes/storefront/modules/ticket/css/chat-widget.min.css']);
 
@@ -105,9 +106,7 @@ async function sendMessage() {
 
             <template v-else>
                 <div class="tw-flex-1 tw-overflow-y-auto tw-p-4 tw-space-y-3 tw-bg-gray-50 tw-min-h-[220px]">
-                    <div v-if="loading" class="tw-text-center tw-py-8 tw-text-xs tw-text-gray-400">
-                        {{ t('Loading messages...') }}
-                    </div>
+                    <Skeleton v-if="loading" variant="lines" :count="4" />
 
                     <div v-else-if="!ticket || !ticket.replies?.length" class="tw-text-center tw-py-8 tw-text-xs tw-text-gray-500">
                         {{ t('How can we help you today?') }}

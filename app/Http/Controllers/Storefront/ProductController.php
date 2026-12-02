@@ -11,6 +11,8 @@ use App\Models\Product;
 use App\Models\Review;
 use App\Services\Reviews\ProductRatingAggregator;
 use App\Support\Settings\SettingsRepository;
+use Illuminate\Database\Eloquent\Builder;
+use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
@@ -24,9 +26,9 @@ class ProductController extends Controller
         $product = $this->resolveVisibleProduct($request, $slug, allowPreview: true);
 
         $product->load([
-            'thumbnail:id,disk,directory,filename,alt',
+            'thumbnail:id,disk,directory,filename,conversions,alt',
             'metaImage:id,disk,directory,filename',
-            'media:id,disk,directory,filename,alt',
+            'media:id,disk,directory,filename,conversions,alt',
             'brand.logo:id,disk,directory,filename',
             'unit',
             'vendor.logo:id,disk,directory,filename',
@@ -35,12 +37,10 @@ class ProductController extends Controller
             'productAttributes.attribute',
             'attributeValues',
             'variations.attributeValues',
-            'variations.image:id,disk,directory,filename',
-            'groupItems.childProduct.thumbnail:id,disk,directory,filename',
+            'variations.image:id,disk,directory,filename,conversions',
+            'groupItems.childProduct.thumbnail:id,disk,directory,filename,conversions',
             'groupItems.childProduct.vendor:id,name,slug',
             'customFieldValues.customField',
-            'relatedProducts' => fn ($q) => $q->published()->with(['thumbnail:id,disk,directory,filename', 'vendor:id,name,slug'])->limit(12),
-            'upsells' => fn ($q) => $q->published()->with(['thumbnail:id,disk,directory,filename', 'vendor:id,name,slug'])->limit(12),
         ]);
 
         if (module_enabled('B2B')) {
@@ -96,8 +96,9 @@ class ProductController extends Controller
 
         return Inertia::render('Storefront/Product/Show', [
             'product' => $productPayload,
-            'related' => ProductCardResource::collection($product->relatedProducts)->resolve($request),
-            'upsells' => ProductCardResource::collection($product->upsells)->resolve($request),
+            // Below-the-fold recommendations load right after the page renders (skeleton shown meanwhile).
+            'related' => Inertia::defer(fn (): array => $this->relatedCards($product, $request), 'recommendations'),
+            'upsells' => Inertia::defer(fn (): array => $this->cardsFor($product->upsells(), $request), 'recommendations'),
             'reviews' => [
                 'summary' => $reviewAggregator->productSummary($product),
                 'data' => ReviewResource::collection($initialReviews)->resolve($request),
@@ -146,15 +147,15 @@ class ProductController extends Controller
     {
         $product = $this->resolveVisibleProduct($request, $slug, allowPreview: false);
         $product->load([
-            'thumbnail:id,disk,directory,filename,alt',
-            'media:id,disk,directory,filename,alt',
+            'thumbnail:id,disk,directory,filename,conversions,alt',
+            'media:id,disk,directory,filename,conversions,alt',
             'brand.logo:id,disk,directory,filename',
             'vendor:id,name,slug',
             'categories',
             'productAttributes.attribute',
             'attributeValues',
             'variations.attributeValues',
-            'variations.image:id,disk,directory,filename',
+            'variations.image:id,disk,directory,filename,conversions',
         ]);
 
         return response()->json([
@@ -178,7 +179,7 @@ class ProductController extends Controller
             ->published()
             ->whereIn('id', $ids)
             ->with([
-                'thumbnail:id,disk,directory,filename',
+                'thumbnail:id,disk,directory,filename,conversions',
                 'brand:id,name,slug',
                 'vendor:id,name,slug',
                 'productAttributes.attribute',
@@ -189,6 +190,47 @@ class ProductController extends Controller
         return response()->json([
             'products' => ProductPageResource::collection($products)->resolve($request),
         ]);
+    }
+
+    /**
+     * @return list<array<string, mixed>>
+     */
+    protected function cardsFor(BelongsToMany|Builder $query, Request $request, int $limit = 12): array
+    {
+        $products = $query->published()
+            ->with(['thumbnail:id,disk,directory,filename,conversions', 'vendor:id,name,slug'])
+            ->limit($limit)
+            ->get();
+
+        return ProductCardResource::collection($products)->resolve($request);
+    }
+
+    /**
+     * Hand-picked related products, or other products from the same categories when none are set.
+     *
+     * @return list<array<string, mixed>>
+     */
+    protected function relatedCards(Product $product, Request $request): array
+    {
+        $picked = $this->cardsFor($product->relatedProducts(), $request);
+        if ($picked !== []) {
+            return $picked;
+        }
+
+        $categoryIds = $product->categories->pluck('id')->all();
+        if ($categoryIds === []) {
+            return [];
+        }
+
+        return $this->cardsFor(
+            Product::query()
+                ->whereKeyNot($product->id)
+                ->whereHas('categories', fn (Builder $query) => $query->whereIn('categories.id', $categoryIds))
+                ->orderByDesc('is_featured')
+                ->latest('id'),
+            $request,
+            8,
+        );
     }
 
     protected function resolveVisibleProduct(Request $request, string $slug, bool $allowPreview): Product
