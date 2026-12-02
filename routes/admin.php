@@ -328,3 +328,4 @@ Route::get('/version/check', [SystemController::class, 'versionCheck'])->name('v
 Route::get('/tools/maintenance', [MaintenanceController::class, 'index'])->name('tools.maintenance');
 Route::post('/tools/maintenance/cache', [MaintenanceController::class, 'clearCache'])->name('tools.maintenance.cache');
 Route::post('/tools/maintenance/migrate', [MaintenanceController::class, 'migrate'])->name('tools.maintenance.migrate');
+Route::post('/tools/maintenance/demo-images', [MaintenanceController::class, 'demoImages'])->name('tools.maintenance.demo-images');

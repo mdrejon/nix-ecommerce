@@ -73,7 +73,7 @@ const activeSocials = computed(() => {
 
 <template>
     <footer class="tw-bg-[#2c2c2c] tw-text-gray-300 tw-mt-12">
-        <div class="mx-4 lg:mx-4 xl:mx-32 2xl:mx-64 3xl:mx-92 px-0 md:px-4 lg:px-0 tw-py-12">
+        <div class="store-container tw-py-12">
             <div class="tw-grid tw-grid-cols-1 md:tw-grid-cols-2 lg:tw-grid-cols-12 tw-gap-8">
                 <!-- Brand & Contact -->
                 <div class="lg:tw-col-span-4 tw-space-y-4">
@@ -140,7 +140,7 @@ const activeSocials = computed(() => {
         </div>
 
         <div class="tw-border-t tw-border-white/10">
-            <div class="mx-4 lg:mx-4 xl:mx-32 2xl:mx-64 3xl:mx-92 px-0 md:px-4 lg:px-0 tw-py-4 tw-flex tw-flex-col sm:tw-flex-row tw-items-center tw-justify-between tw-gap-2 tw-text-xs tw-text-gray-400">
+            <div class="store-container tw-py-4 tw-flex tw-flex-col sm:tw-flex-row tw-items-center tw-justify-between tw-gap-2 tw-text-xs tw-text-gray-400">
                 <p>&copy; {{ new Date().getFullYear() }} {{ siteName }}. {{ t('All rights reserved.') }}</p>
             </div>
         </div>

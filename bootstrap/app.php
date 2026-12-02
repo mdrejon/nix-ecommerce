@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\Admin\Auth\LoginController as AdminLoginController;
+use App\Http\Controllers\PublicStorageController;
 use App\Http\Middleware\EnsureAccountVerified;
 use App\Http\Middleware\EnsurePanelAccess;
 use App\Http\Middleware\EnsurePublicApiEnabled;
@@ -24,6 +25,11 @@ return Application::configure(basePath: dirname(__DIR__))
         commands: __DIR__.'/../routes/console.php',
         health: '/up',
         then: function (): void {
+            // Fallback for uploaded media when public/storage is not symlinked (no session, no cookies).
+            Route::get('storage/{path}', PublicStorageController::class)
+                ->where('path', '.*')
+                ->name('storage.public');
+
             Route::middleware(['web', 'storefront'])
                 ->group(base_path('routes/web.php'));
 

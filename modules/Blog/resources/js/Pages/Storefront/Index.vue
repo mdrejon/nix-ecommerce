@@ -45,7 +45,7 @@ function applyFilters() {
 <template>
     <SeoHead :title="active_category ? `${active_category.name} — ${t('Blog')}` : t('Blog')" :description="t('News, guides and stories from our marketplace.')" />
 
-    <div class="mx-4 lg:mx-4 xl:mx-32 2xl:mx-64 3xl:mx-92 px-0 md:px-4 lg:px-0 tw-py-6 tw-space-y-6">
+    <div class="store-container tw-py-6 tw-space-y-6">
         <Breadcrumb
             :items="
                 active_category
@@ -69,7 +69,7 @@ function applyFilters() {
                     >
                         <Link :href="post.url || route('blog.show', post.slug)" class="tw-aspect-[16/10] tw-bg-gray-100 tw-overflow-hidden">
                             <img
-                                :src="post.image_url || '/themes/storefront/assets/img/placeholder.png'"
+                                :src="post.image_url || '/themes/storefront/assets/img/placeholder.svg'"
                                 :alt="post.title"
                                 loading="lazy"
                                 class="tw-w-full tw-h-full tw-object-cover hover:tw-scale-105 tw-transition-transform"
@@ -171,7 +171,7 @@ function applyFilters() {
                             class="tw-flex tw-items-center tw-gap-3 tw-group"
                         >
                             <img
-                                :src="r.image_url || '/themes/storefront/assets/img/placeholder.png'"
+                                :src="r.image_url || '/themes/storefront/assets/img/placeholder.svg'"
                                 :alt="r.title"
                                 class="tw-w-14 tw-h-14 tw-rounded tw-object-cover tw-shrink-0"
                             />

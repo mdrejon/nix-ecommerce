@@ -16,12 +16,12 @@ const columnsClass = computed(() => {
     if (cols <= 4) {
         return 'tw-grid-cols-2 sm:tw-grid-cols-4';
     }
-    return 'tw-grid-cols-2 sm:tw-grid-cols-3 md:tw-grid-cols-4 lg:tw-grid-cols-6';
+    return 'tw-grid-cols-3 md:tw-grid-cols-4 lg:tw-grid-cols-6';
 });
 </script>
 
 <template>
-    <section v-if="categories.length" class="mx-4 lg:mx-4 xl:mx-32 2xl:mx-64 3xl:mx-92 px-0 md:px-4 lg:px-0 tw-py-6">
+    <section v-if="categories.length" class="store-container tw-py-6">
         <div class="tw-flex tw-items-center tw-justify-between tw-mb-4">
             <h2 class="tw-text-lg sm:tw-text-xl tw-font-bold tw-text-gray-900">
                 {{ title || t('Shop by Category') }}
@@ -40,7 +40,7 @@ const columnsClass = computed(() => {
                 v-for="cat in categories"
                 :key="cat.id"
                 :href="route('search.products', { categories: cat.slug })"
-                class="tw-group tw-bg-white tw-border tw-border-gray-200 tw-rounded-lg tw-p-4 tw-flex tw-flex-col tw-items-center tw-text-center tw-gap-3 hover:tw-border-[#fcca19] hover:tw-shadow-sm tw-transition"
+                class="tw-group tw-bg-white tw-border tw-border-gray-200 tw-rounded-lg tw-p-3 sm:tw-p-4 tw-flex tw-flex-col tw-items-center tw-text-center tw-gap-3 hover:tw-border-[#fcca19] hover:tw-shadow-sm tw-transition"
             >
                 <div class="tw-w-16 tw-h-16 tw-rounded-full tw-bg-gray-50 tw-overflow-hidden tw-flex tw-items-center tw-justify-center">
                     <img

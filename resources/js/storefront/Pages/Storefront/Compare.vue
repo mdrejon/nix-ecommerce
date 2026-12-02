@@ -54,7 +54,7 @@ async function clearAll() {
 <template>
     <SeoHead :title="t('Compare Products')" noindex />
 
-    <div class="mx-4 lg:mx-4 xl:mx-32 2xl:mx-64 3xl:mx-92 px-0 md:px-4 lg:px-0 tw-py-6 tw-space-y-6">
+    <div class="store-container tw-py-6 tw-space-y-6">
         <Breadcrumb :items="[{ label: t('Home'), url: route('home') }, { label: t('Compare') }]" />
 
         <div class="tw-flex tw-items-center tw-justify-between">
@@ -103,7 +103,7 @@ async function clearAll() {
                             <div class="tw-space-y-3">
                                 <div class="tw-relative tw-aspect-square tw-w-36 tw-mx-auto tw-rounded tw-bg-gray-50 tw-overflow-hidden">
                                     <img
-                                        :src="product.thumb_url || '/themes/storefront/assets/img/placeholder.png'"
+                                        :src="product.thumb_url || '/themes/storefront/assets/img/placeholder.svg'"
                                         :alt="product.name"
                                         class="tw-w-full tw-h-full tw-object-cover"
                                         loading="lazy"

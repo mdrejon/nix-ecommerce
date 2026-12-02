@@ -2,6 +2,7 @@
 
 namespace Modules\CMS\Services;
 
+use App\Http\Resources\Storefront\ProductCardResource;
 use App\Models\Brand;
 use App\Models\Category;
 use App\Models\Product;
@@ -171,7 +172,7 @@ class HomePageService
 
         $categories = Category::query()
             ->active()
-            ->with('image:id,disk,directory,filename,conversions')
+            ->with(['image:id,disk,directory,filename,conversions', 'icon:id,disk,directory,filename,conversions'])
             ->when($ids !== [], fn ($q) => $q->whereIn('id', $ids), fn ($q) => $q->whereNull('parent_id'))
             ->orderBy('sort_order')
             ->limit((int) ($settings['limit'] ?? 12))
@@ -182,7 +183,7 @@ class HomePageService
                 'id' => $cat->id,
                 'name' => $cat->name,
                 'slug' => $cat->slug,
-                'image_url' => $cat->image?->url,
+                'image_url' => $cat->image?->url ?? $cat->icon?->url,
             ])->values()->all(),
         ];
     }
@@ -220,21 +221,9 @@ class HomePageService
 
         $products = $query->latest('id')->limit($limit)->get();
 
+        // Same shape as every other product card (stock state, badges, 600 px image, URLs).
         return [
-            'products' => $products->map(fn (Product $p): array => [
-                'id' => $p->id,
-                'name' => $p->name,
-                'slug' => $p->slug,
-                'thumb_url' => $p->thumbnail?->thumb_url,
-                'regular_price' => (float) $p->regular_price,
-                'sale_price' => $p->sale_price !== null ? (float) $p->sale_price : null,
-                'effective_price' => $p->effective_price,
-                'min_price' => (float) $p->min_price,
-                'max_price' => (float) $p->max_price,
-                'discount_percent' => $p->discount_percent,
-                'rating_avg' => (float) $p->rating_avg,
-                'vendor' => $p->vendor ? ['name' => $p->vendor->name, 'slug' => $p->vendor->slug] : null,
-            ])->values()->all(),
+            'products' => ProductCardResource::collection($products)->resolve(request()),
         ];
     }
 
@@ -269,8 +258,12 @@ class HomePageService
         return [
             'items' => array_map(fn (array $item): array => [
                 'title' => $item['title'] ?? null,
+                'subtitle' => $item['subtitle'] ?? null,
+                'button' => $item['button'] ?? null,
                 'link' => $item['link'] ?? null,
-                'image_url' => isset($item['image_id']) ? $mediaMap->get((int) $item['image_id'])?->url : null,
+                // Uploaded media wins; the page builder's repeater stores a plain `image_url`.
+                'image_url' => (! empty($item['image_id']) ? $mediaMap->get((int) $item['image_id'])?->url : null)
+                    ?: (($item['image_url'] ?? null) ?: null),
             ], $items),
         ];
     }

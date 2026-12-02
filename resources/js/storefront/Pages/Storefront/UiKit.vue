@@ -23,7 +23,7 @@ const sampleProduct = {
     name: 'Ergonomic Gaming Chair & Desk Setup',
     slug: 'ergonomic-gaming-chair',
     url: '#',
-    thumb_url: '/themes/storefront/assets/img/placeholder.png',
+    thumb_url: '/themes/storefront/assets/img/placeholder.svg',
     regular_price: 2500,
     sale_price: 1990,
     effective_price: 1990,
@@ -63,7 +63,7 @@ const sampleMatrix = {
 </script>
 
 <template>
-    <div class="mx-4 lg:mx-4 xl:mx-32 2xl:mx-64 3xl:mx-92 tw-py-8 tw-space-y-8">
+    <div class="store-container tw-py-8 tw-space-y-8">
         <Breadcrumb :items="[{ label: 'Home', url: '/' }, { label: 'UI Kit' }]" />
 
         <div class="tw-flex tw-flex-wrap tw-items-center tw-gap-4">

@@ -16,7 +16,7 @@ const { t } = useTrans();
 <template>
     <SeoHead :title="`${vendor.name} — ${t('Profile')}`" :description="vendor.short_description || vendor.description || ''" :image="vendor.logo_url || ''" />
 
-    <div class="mx-4 lg:mx-4 xl:mx-32 2xl:mx-64 3xl:mx-92 px-0 md:px-4 lg:px-0 tw-py-6 tw-space-y-6">
+    <div class="store-container tw-py-6 tw-space-y-6">
         <Breadcrumb :items="[{ label: t('Home'), url: route('home') }, { label: vendor.name, url: vendor.url }, { label: t('Profile') }]" />
 
         <div class="tw-bg-white tw-border tw-border-gray-200 tw-rounded-xl tw-overflow-hidden">

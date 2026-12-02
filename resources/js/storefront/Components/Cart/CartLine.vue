@@ -27,7 +27,7 @@ const { t } = useTrans();
             :class="compact ? 'tw-w-16 tw-h-16' : 'tw-w-20 tw-h-20 sm:tw-w-24 sm:tw-h-24'"
         >
             <img
-                :src="item.product.thumb_url || '/themes/storefront/assets/img/placeholder.png'"
+                :src="item.product.thumb_url || '/themes/storefront/assets/img/placeholder.svg'"
                 :alt="item.product.name"
                 class="tw-w-full tw-h-full tw-object-cover"
                 loading="lazy"

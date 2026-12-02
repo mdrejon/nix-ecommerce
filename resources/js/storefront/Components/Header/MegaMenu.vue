@@ -47,7 +47,7 @@ function isExternal(item) {
 
 <template>
     <div class="tw-bg-white tw-border-b tw-border-gray-200 tw-hidden md:tw-block">
-        <div class="mx-4 lg:mx-4 xl:mx-32 2xl:mx-64 3xl:mx-92 px-0 md:px-4 lg:px-0">
+        <div class="store-container">
             <div class="tw-flex tw-items-center tw-gap-6 tw-h-12">
                 <!-- Category Dropdown Trigger -->
                 <div ref="categoryRef" class="tw-relative tw-w-64 tw-shrink-0">

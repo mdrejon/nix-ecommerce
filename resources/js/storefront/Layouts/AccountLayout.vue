@@ -57,7 +57,7 @@ function logout() {
 </script>
 
 <template>
-    <div class="nix-account-layout mx-4 lg:mx-4 xl:mx-32 2xl:mx-64 3xl:mx-92 px-0 md:px-4 lg:px-0 tw-py-8">
+    <div class="nix-account-layout store-container tw-py-8">
         <Head>
             <meta head-key="robots" name="robots" content="noindex, nofollow" />
         </Head>

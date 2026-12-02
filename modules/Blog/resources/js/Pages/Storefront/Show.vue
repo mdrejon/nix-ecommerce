@@ -26,7 +26,7 @@ const { t } = useTrans();
         :canonical="seo?.canonical || ''"
     />
 
-    <div class="mx-4 lg:mx-4 xl:mx-32 2xl:mx-64 3xl:mx-92 px-0 md:px-4 lg:px-0 tw-py-6 tw-space-y-6">
+    <div class="store-container tw-py-6 tw-space-y-6">
         <Breadcrumb :items="[{ label: t('Home'), url: route('home') }, { label: t('Blog'), url: route('blog.index') }, { label: post.title }]" />
 
         <article class="tw-bg-white tw-border tw-border-gray-200 tw-rounded-xl tw-overflow-hidden">
@@ -83,7 +83,7 @@ const { t } = useTrans();
                     class="tw-bg-white tw-border tw-border-gray-200 tw-rounded-lg tw-overflow-hidden hover:tw-shadow-sm tw-transition"
                 >
                     <img
-                        :src="rel.image_url || '/themes/storefront/assets/img/placeholder.png'"
+                        :src="rel.image_url || '/themes/storefront/assets/img/placeholder.svg'"
                         :alt="rel.title"
                         class="tw-w-full tw-h-36 tw-object-cover"
                     />

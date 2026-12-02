@@ -56,7 +56,7 @@ const metaDesc = computed(
         </template>
 
         <!-- Clean empty-database fallback showcase when no CMS sections exist yet -->
-        <div v-else class="mx-4 lg:mx-4 xl:mx-32 2xl:mx-64 3xl:mx-92 px-0 md:px-4 lg:px-0 tw-py-12 tw-space-y-8">
+        <div v-else class="store-container tw-py-12 tw-space-y-8">
             <div class="tw-bg-gray-900 tw-text-white tw-rounded-xl tw-p-8 sm:tw-p-12 tw-flex tw-flex-col md:tw-flex-row tw-items-center tw-justify-between tw-gap-6">
                 <div class="tw-space-y-3">
                     <h1 class="tw-text-2xl sm:tw-text-4xl tw-font-bold">

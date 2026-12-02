@@ -30,7 +30,7 @@ function blogIndexUrl() {
 </script>
 
 <template>
-    <section v-if="posts.length" class="mx-4 lg:mx-4 xl:mx-32 2xl:mx-64 3xl:mx-92 px-0 md:px-4 lg:px-0 tw-py-6">
+    <section v-if="posts.length" class="store-container tw-py-6">
         <div class="tw-flex tw-items-center tw-justify-between tw-mb-4">
             <h2 class="tw-text-lg sm:tw-text-xl tw-font-bold tw-text-gray-900">
                 {{ title || t('Latest from our Blog') }}
@@ -49,7 +49,7 @@ function blogIndexUrl() {
             >
                 <div class="tw-aspect-[16/10] tw-bg-gray-100 tw-overflow-hidden">
                     <img
-                        :src="post.image_url || '/themes/storefront/assets/img/placeholder.png'"
+                        :src="post.image_url || '/themes/storefront/assets/img/placeholder.svg'"
                         :alt="post.title"
                         loading="lazy"
                         class="tw-w-full tw-h-full tw-object-cover group-hover:tw-scale-105 tw-transition-transform"

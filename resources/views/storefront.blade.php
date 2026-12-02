@@ -16,6 +16,8 @@
             $seoDescription = \Illuminate\Support\Str::limit(trim(preg_replace('/\s+/', ' ', strip_tags((string) ($seo['description'] ?? $siteSeo['description'] ?? '')))), 160);
             $seoCanonical = $seo['canonical'] ?? url()->current();
             $seoImage = $seo['og_image'] ?? ($pageProps['settings']['logos']['light_url'] ?? null);
+            // Media URLs are root-relative (/storage/...); social crawlers need an absolute URL.
+            $seoImage = $seoImage ? url($seoImage) : null;
             $jsonLd = array_values(array_filter([$seo['json_ld'] ?? null, $seo['breadcrumb_json_ld'] ?? null]));
         @endphp
         <title inertia>{{ $fullTitle }}</title>

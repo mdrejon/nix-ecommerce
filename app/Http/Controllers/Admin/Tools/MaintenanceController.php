@@ -5,6 +5,7 @@ namespace App\Http\Controllers\Admin\Tools;
 use App\Http\Controllers\Controller;
 use App\Models\User;
 use App\Services\Access\ActivityLogger;
+use Database\Seeders\DemoStorefrontMediaSeeder;
 use Illuminate\Database\Migrations\Migrator;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
@@ -14,7 +15,7 @@ use Inertia\Response;
 use Throwable;
 
 /**
- * "Migration & Settings" page: super admins can clear every cache and run new database migrations
+ * "Migration & Settings" page: super admins can clear every cache, run new database migrations and fill missing demo images
  * from the browser (useful on shared hosting without SSH).
  */
 class MaintenanceController extends Controller
@@ -79,6 +80,29 @@ class MaintenanceController extends Controller
         return back()
             ->with('success', __('Database migrations completed.'))
             ->with('maintenance_output', $output);
+    }
+
+    /**
+     * Fill empty storefront image slots (hero slides, banners, category icons, demo shop logos)
+     * with the bundled demo images. Never replaces images set in the admin panel.
+     */
+    public function demoImages(Request $request): RedirectResponse
+    {
+        $user = $this->authorizeSuperAdmin($request);
+
+        try {
+            Artisan::call('db:seed', ['--class' => DemoStorefrontMediaSeeder::class, '--force' => true]);
+        } catch (Throwable $exception) {
+            report($exception);
+
+            return back()->with('error', __('Could not add demo images: :message', ['message' => $exception->getMessage()]));
+        }
+
+        $this->activity->log('demo_images_seeded', null, [], (int) $user->id);
+
+        return back()
+            ->with('success', __('Demo images added to every empty image slot.'))
+            ->with('maintenance_output', trim(Artisan::output()));
     }
 
     protected function authorizeSuperAdmin(Request $request): User

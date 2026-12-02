@@ -15,7 +15,7 @@ const props = defineProps({
 const { t } = useTrans();
 const { confirm } = useConfirm();
 
-/** Which action is running: 'cache' | 'migrate' | null */
+/** Which action is running: 'cache' | 'migrate' | 'demo' | null */
 const running = ref(null);
 
 function post(routeName, action) {
@@ -48,6 +48,19 @@ async function runMigrations() {
 
     if (ok) {
         post('admin.tools.maintenance.migrate', 'migrate');
+    }
+}
+
+async function fillDemoImages() {
+    const ok = await confirm({
+        title: t('Add demo images?'),
+        text: t('Empty hero sliders, banners, category icons and demo shop logos get the bundled demo images. Images you uploaded are kept.'),
+        confirmText: t('Add Demo Images'),
+        danger: false,
+    });
+
+    if (ok) {
+        post('admin.tools.maintenance.demo-images', 'demo');
     }
 }
 </script>
@@ -116,6 +129,20 @@ async function runMigrations() {
                         <span v-if="running === 'migrate'" class="spinner-border spinner-border-sm me-1" role="status" aria-hidden="true" />
                         <i v-else class="fas fa-database me-1" />
                         {{ t('Run New Migrations') }}
+                    </button>
+                </Card>
+            </div>
+
+            <div class="col-lg-6">
+                <Card :title="t('Demo Images')" :subtitle="t('Fill empty storefront image slots with the bundled demo images.')">
+                    <p class="small text-muted mb-3">
+                        {{ t('Hero sliders, promo banners, category icons and demo shop logos/covers. Only empty slots are filled — images you uploaded are never replaced.') }}
+                    </p>
+
+                    <button type="button" class="btn btn-outline-primary" :disabled="running !== null" @click="fillDemoImages">
+                        <span v-if="running === 'demo'" class="spinner-border spinner-border-sm me-1" role="status" aria-hidden="true" />
+                        <i v-else class="fas fa-images me-1" />
+                        {{ t('Add Demo Images') }}
                     </button>
                 </Card>
             </div>

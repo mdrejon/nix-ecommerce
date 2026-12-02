@@ -6,7 +6,10 @@ use App\Models\User;
 use Database\Seeders\RolesAndPermissionsSeeder;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\Artisan;
+use Illuminate\Support\Facades\Bus;
+use Illuminate\Support\Facades\Storage;
 use Inertia\Testing\AssertableInertia as Assert;
+use Modules\CMS\Models\Slider;
 use Tests\TestCase;
 
 class MaintenanceTest extends TestCase
@@ -48,6 +51,22 @@ class MaintenanceTest extends TestCase
         $this->actingAs($admin)->get(route('admin.tools.maintenance'))->assertForbidden();
         $this->actingAs($admin)->post(route('admin.tools.maintenance.cache'))->assertForbidden();
         $this->actingAs($admin)->post(route('admin.tools.maintenance.migrate'))->assertForbidden();
+        $this->actingAs($admin)->post(route('admin.tools.maintenance.demo-images'))->assertForbidden();
+    }
+
+    public function test_super_admin_can_fill_empty_storefront_image_slots(): void
+    {
+        Storage::fake('public');
+        Bus::fake(); // skip thumbnail generation
+        $slider = Slider::query()->create(['name' => 'Home Page Slider', 'slug' => 'home-page', 'is_active' => true]);
+
+        $this->actingAs($this->superAdmin)
+            ->post(route('admin.tools.maintenance.demo-images'))
+            ->assertRedirect()
+            ->assertSessionHas('success');
+
+        $this->assertSame(4, $slider->slides()->count());
+        $this->assertDatabaseHas('activity_logs', ['action' => 'demo_images_seeded', 'user_id' => $this->superAdmin->id]);
     }
 
     public function test_super_admin_can_clear_caches_and_run_migrations(): void

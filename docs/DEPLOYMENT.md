@@ -49,7 +49,7 @@ composer install --no-dev --optimize-autoloader
 # 2. Generate key (first deploy only)
 php artisan key:generate --force
 
-# 3. Link public storage
+# 3. Link public storage (optional — Laravel serves /storage/* itself when the link is missing)
 php artisan storage:link
 
 # 4. Run core + module migrations
@@ -74,6 +74,16 @@ php artisan seo:sitemap
 chown -R www-data:www-data storage bootstrap/cache public/build
 chmod -R 775 storage bootstrap/cache
 ```
+
+### 3b. Shared hosting (cPanel / LiteSpeed) — document root is the project folder
+Best: in cPanel → **Domains**, set the domain's document root to `<project>/public`. If the host does not allow that:
+
+1. Upload the whole project (including the root `.htaccess` and root `index.php`). The root `.htaccess` sends every request into `public/`, so `.env`, `artisan`, `vendor/`, `storage/logs` are never reachable from the web.
+2. Keep `public/index.php` **unchanged** — do not move or edit it. Delete any copies of `build/`, `themes/`, `favicon.ico`, `robots.txt` you made in the project root; they are not used.
+3. `.env`: `APP_URL` must include the scheme, e.g. `APP_URL=http://shop.example.com` (or `https://`). Media URLs no longer depend on it (they are root-relative `/storage/...`), but emails, sitemaps and queued jobs do.
+4. `php artisan storage:link` is optional: when `public/storage` is missing, the route `storage.public` serves uploads from `storage/app/public` (cached 7 days).
+5. Missing demo images (empty sliders, banners, category icons, shop logos): **Admin → Configurations → Migration & Settings → Add Demo Images**, or `php artisan nix:demo-catalog`. Only empty slots are filled.
+6. After uploading new code: **Migration & Settings → Clear All Caches**.
 
 ---
 

@@ -35,7 +35,7 @@ watch(
         <FlashToasts />
 
         <header class="tw-bg-white tw-border-b tw-border-gray-200">
-            <div class="mx-4 lg:mx-4 xl:mx-32 2xl:mx-64 3xl:mx-92 px-0 md:px-4 lg:px-0 tw-h-16 tw-flex tw-items-center tw-justify-between">
+            <div class="store-container tw-h-16 tw-flex tw-items-center tw-justify-between">
                 <Link :href="route('home')" class="tw-inline-block">
                     <img :src="logoUrl" :alt="siteName" class="tw-h-9 tw-w-auto tw-object-contain" />
                 </Link>

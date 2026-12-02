@@ -29,7 +29,7 @@ const filteredCategories = computed(() => {
 <template>
     <SeoHead :title="t('All Categories')" :description="t('Explore every product category in our marketplace.')" />
 
-    <div class="mx-4 lg:mx-4 xl:mx-32 2xl:mx-64 3xl:mx-92 px-0 md:px-4 lg:px-0 tw-py-6 tw-space-y-6">
+    <div class="store-container tw-py-6 tw-space-y-6">
         <Breadcrumb :items="[{ label: t('Home'), url: route('home') }, { label: t('Categories') }]" />
 
         <div class="tw-flex tw-flex-col sm:tw-flex-row sm:tw-items-center tw-justify-between tw-gap-4">

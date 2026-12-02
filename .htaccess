@@ -1,0 +1,42 @@
+# -----------------------------------------------------------------------------
+# Shared hosting (cPanel / LiteSpeed / Apache) where the domain's document root
+# is this project folder instead of /public.
+#
+# Every request is handed to public/, exactly like a normal Laravel install:
+#   /                     -> public/index.php
+#   /build/..., /themes/  -> public/build/..., public/themes/...
+#   /storage/uploads/...  -> public/storage (symlink) or, when the symlink is
+#                            missing, Laravel's storage.public route serves it
+#                            from storage/app/public.
+# So .env, artisan, composer.json, vendor/, storage/logs ... are never reachable.
+#
+# Best option if your host allows it: point the domain's document root to
+# /public in cPanel (Domains -> Manage) — then this file is not used at all.
+# -----------------------------------------------------------------------------
+
+Options -Indexes
+
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+
+    # Keep the Authorization header (API tokens) when rewriting.
+    RewriteCond %{HTTP:Authorization} .
+    RewriteRule .* - [E=HTTP_AUTHORIZATION:%{HTTP:Authorization}]
+
+    # Let the host's ACME client (SSL certificates) use /.well-known.
+    RewriteRule ^\.well-known/ - [L]
+
+    RewriteCond %{REQUEST_URI} !^/public/
+    RewriteRule ^(.*)$ public/$1 [L]
+</IfModule>
+
+# Defence in depth: never serve dotfiles (.env, .git, ...) or project files directly.
+<FilesMatch "^\.|^(artisan|composer\.(json|lock)|package(-lock)?\.json|phpunit\.xml|.*\.md)$">
+    <IfModule mod_authz_core.c>
+        Require all denied
+    </IfModule>
+    <IfModule !mod_authz_core.c>
+        Order allow,deny
+        Deny from all
+    </IfModule>
+</FilesMatch>

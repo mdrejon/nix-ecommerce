@@ -18,11 +18,12 @@ const breakpoints = {
     0: { slidesPerView: 2, spaceBetween: 12 },
     640: { slidesPerView: 4, spaceBetween: 16 },
     1024: { slidesPerView: 6, spaceBetween: 18 },
+    1536: { slidesPerView: 8, spaceBetween: 20 },
 };
 </script>
 
 <template>
-    <section v-if="brands.length" class="mx-4 lg:mx-4 xl:mx-32 2xl:mx-64 3xl:mx-92 px-0 md:px-4 lg:px-0 tw-py-6">
+    <section v-if="brands.length" class="store-container tw-py-6">
         <h2 class="tw-text-lg sm:tw-text-xl tw-font-bold tw-text-gray-900 tw-mb-4">
             {{ title || t('Popular Brands') }}
         </h2>
@@ -44,8 +45,11 @@ const breakpoints = {
                         loading="lazy"
                         class="tw-max-h-14 tw-max-w-full tw-object-contain"
                     />
-                    <span v-else class="tw-text-xs tw-font-semibold tw-text-gray-700">
-                        {{ brand.name }}
+                    <span v-else class="tw-flex tw-items-center tw-gap-2.5 tw-min-w-0">
+                        <span class="tw-w-10 tw-h-10 tw-shrink-0 tw-rounded-full tw-bg-[#fcca19]/20 tw-text-gray-900 tw-font-extrabold tw-text-sm tw-flex tw-items-center tw-justify-center">
+                            {{ brand.name.slice(0, 2).toUpperCase() }}
+                        </span>
+                        <span class="tw-text-sm tw-font-bold tw-text-gray-800 tw-truncate">{{ brand.name }}</span>
                     </span>
                 </Link>
             </SwiperSlide>

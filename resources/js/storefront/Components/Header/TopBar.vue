@@ -44,7 +44,7 @@ function switchLocale(code) {
 
 <template>
     <div class="primary-bg-color tw-bg-[#fcca19] tw-text-gray-900 tw-border-b tw-border-black/5">
-        <div class="mx-4 lg:mx-4 xl:mx-32 2xl:mx-64 3xl:mx-92 px-0 md:px-4 lg:px-0">
+        <div class="store-container">
             <div class="tw-flex tw-items-center tw-justify-between tw-h-9 tw-text-xs">
                 <div class="tw-flex tw-items-center tw-gap-4">
                     <Link

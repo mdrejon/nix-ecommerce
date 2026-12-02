@@ -8,6 +8,7 @@ import { createPinia } from 'pinia';
 import { ZiggyVue } from 'ziggy-js';
 import { i18n } from '@shared/plugins/i18n';
 import { money } from '@shared/plugins/money';
+import { imageFallback } from '@shared/plugins/imageFallback';
 import { makeResolver } from '@shared/resolvePage';
 import StoreLayout from './Layouts/StoreLayout.vue';
 import AccountLayout from './Layouts/AccountLayout.vue';
@@ -46,6 +47,7 @@ createInertiaApp({
             .use(ZiggyVue)
             .use(i18n)
             .use(money)
+            .use(imageFallback)
             .mount(el);
     },
     progress: {

@@ -14,7 +14,7 @@ const { t } = useTrans();
 <template>
     <SeoHead :title="seo?.title || page.title" :description="seo?.description || ''" :image="seo?.og_image || ''" :canonical="seo?.canonical || ''" />
 
-    <div class="mx-4 lg:mx-4 xl:mx-32 2xl:mx-64 3xl:mx-92 px-0 md:px-4 lg:px-0 tw-py-6 tw-space-y-6">
+    <div class="store-container tw-py-6 tw-space-y-6">
         <Breadcrumb :items="[{ label: t('Home'), url: route('home') }, { label: page.title }]" />
 
         <article class="tw-bg-white tw-border tw-border-gray-200 tw-rounded-xl tw-p-6 sm:tw-p-10 tw-space-y-5">

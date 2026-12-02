@@ -40,7 +40,7 @@ const displayImage = computed(() => {
     if (hovered.value && props.product.hover_url) {
         return props.product.hover_url;
     }
-    return props.product.thumb_url || '/themes/storefront/assets/img/placeholder.png';
+    return props.product.thumb_url || '/themes/storefront/assets/img/placeholder.svg';
 });
 
 async function toggleWishlist() {

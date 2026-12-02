@@ -30,7 +30,7 @@ function submit() {
 <template>
     <SeoHead :title="t('Track Order')" :description="t('Track the delivery status of your order.')" />
 
-    <div class="mx-4 lg:mx-4 xl:mx-32 2xl:mx-64 3xl:mx-92 px-0 md:px-4 lg:px-0 tw-py-6 tw-space-y-6">
+    <div class="store-container tw-py-6 tw-space-y-6">
         <Breadcrumb :items="[{ label: t('Home'), url: route('home') }, { label: t('Track Order') }]" />
 
         <div class="tw-max-w-2xl tw-mx-auto tw-space-y-6">

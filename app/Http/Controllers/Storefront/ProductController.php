@@ -128,7 +128,7 @@ class ProductController extends Controller
                     'name' => $product->name,
                     'sku' => $product->sku,
                     'description' => strip_tags((string) ($product->short_description ?: $product->description)),
-                    'image' => $product->thumbnail?->url,
+                    'image' => $product->thumbnail?->url ? url($product->thumbnail->url) : null,
                     'brand' => $product->brand ? ['@type' => 'Brand', 'name' => $product->brand->name] : null,
                     'offers' => [
                         '@type' => 'Offer',

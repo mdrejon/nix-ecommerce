@@ -29,7 +29,14 @@ const metaDescription = computed(() => {
     return text.length > 160 ? `${text.slice(0, 157)}…` : text;
 });
 const canonicalUrl = computed(() => props.canonical || page.props.ziggy?.location || defaults.value.canonical || '');
-const imageUrl = computed(() => props.image || page.props.settings?.logos?.light_url || '');
+const imageUrl = computed(() => {
+    const image = props.image || page.props.settings?.logos?.light_url || '';
+    if (!image || typeof window === 'undefined') {
+        return image;
+    }
+    // Media URLs are root-relative (/storage/...); og:image must be absolute.
+    return new URL(image, window.location.origin).href;
+});
 const jsonLdBlocks = computed(() => {
     if (!props.jsonLd) {
         return [];

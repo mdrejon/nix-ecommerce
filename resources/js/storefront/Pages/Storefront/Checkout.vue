@@ -139,7 +139,7 @@ function submit() {
 <template>
     <Head :title="t('Checkout')" />
 
-    <div class="mx-4 lg:mx-4 xl:mx-32 2xl:mx-64 3xl:mx-92 px-0 md:px-4 lg:px-0">
+    <div class="store-container">
         <form class="tw-grid tw-grid-cols-1 lg:tw-grid-cols-12 tw-gap-6" @submit.prevent="submit">
             <!-- Left Column: Addresses, Shipping, Payment -->
             <div class="lg:tw-col-span-8 tw-space-y-6">

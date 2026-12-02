@@ -14,7 +14,7 @@ const items = computed(() => {
 </script>
 
 <template>
-    <section v-if="items.length" class="mx-4 lg:mx-4 xl:mx-32 2xl:mx-64 3xl:mx-92 px-0 md:px-4 lg:px-0 tw-py-6">
+    <section v-if="items.length" class="store-container tw-py-6">
         <div class="tw-grid tw-grid-cols-2 lg:tw-grid-cols-4 tw-gap-4 tw-bg-white tw-border tw-border-gray-200 tw-rounded-lg tw-p-4 sm:tw-p-5">
             <div v-for="(item, idx) in items" :key="idx" class="tw-flex tw-items-center tw-gap-3">
                 <span class="tw-w-10 tw-h-10 tw-rounded-full primary-bg-color tw-bg-[#fcca19]/20 tw-text-gray-900 tw-flex tw-items-center tw-justify-center tw-shrink-0">

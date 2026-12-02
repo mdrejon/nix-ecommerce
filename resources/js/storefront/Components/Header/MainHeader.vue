@@ -21,7 +21,7 @@ const logoUrl = computed(
 
 <template>
     <div id="site-header" class="tw-bg-white tw-border-b tw-border-gray-100">
-        <div class="mx-4 lg:mx-4 xl:mx-32 2xl:mx-64 3xl:mx-92 px-0 md:px-4 lg:px-0 tw-py-3 md:tw-py-4">
+        <div class="store-container tw-py-3 md:tw-py-4">
             <div class="tw-flex tw-items-center tw-justify-between tw-gap-3 md:tw-gap-6">
                 <!-- Mobile burger + Logo -->
                 <div class="tw-flex tw-items-center tw-gap-3 tw-shrink-0">

@@ -13,7 +13,7 @@ const { t } = useTrans();
 <template>
     <Head :title="t('Payment Failed')" />
 
-    <div class="mx-4 lg:mx-4 xl:mx-32 2xl:mx-64 3xl:mx-92 px-0 md:px-4 lg:px-0">
+    <div class="store-container">
         <div class="tw-max-w-lg tw-mx-auto tw-bg-white tw-border tw-border-gray-200 tw-rounded-xl tw-p-8 tw-text-center tw-space-y-4">
             <div class="tw-w-14 tw-h-14 tw-mx-auto tw-rounded-full tw-bg-red-50 tw-text-red-600 tw-flex tw-items-center tw-justify-center">
                 <i class="fas fa-times-circle tw-text-2xl" />

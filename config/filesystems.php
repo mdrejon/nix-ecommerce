@@ -33,7 +33,8 @@ return [
         'local' => [
             'driver' => 'local',
             'root' => storage_path('app/private'),
-            'serve' => true,
+            // Private files are streamed by controllers (downloads); /storage/* belongs to the public disk.
+            'serve' => false,
             'throw' => false,
             'report' => false,
         ],
@@ -41,7 +42,10 @@ return [
         'public' => [
             'driver' => 'local',
             'root' => storage_path('app/public'),
-            'url' => rtrim(env('APP_URL', 'http://localhost'), '/').'/storage',
+            // Root-relative by default, so uploaded images load on any domain/scheme even when
+            // APP_URL is wrong (e.g. "example.com" without "http://"). Set PUBLIC_STORAGE_URL
+            // to a full URL for a CDN or a sub-folder install (e.g. https://example.com/shop/storage).
+            'url' => env('PUBLIC_STORAGE_URL', '/storage'),
             'visibility' => 'public',
             'throw' => false,
             'report' => false,

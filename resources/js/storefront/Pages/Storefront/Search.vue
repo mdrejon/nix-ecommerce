@@ -97,7 +97,7 @@ function resetAll() {
         :noindex="Boolean(filters.keyword)"
     />
 
-    <div class="mx-4 lg:mx-4 xl:mx-32 2xl:mx-64 3xl:mx-92 px-0 md:px-4 lg:px-0 tw-py-6">
+    <div class="store-container tw-py-6">
         <Breadcrumb :items="[{ label: t('Home'), url: route('home') }, { label: t('Products') }]" />
 
         <div class="tw-grid tw-grid-cols-1 lg:tw-grid-cols-12 tw-gap-6 tw-mt-2">

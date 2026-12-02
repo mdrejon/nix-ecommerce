@@ -19,7 +19,7 @@ const items = computed(() => {
     if (props.gallery.length > 0) {
         return props.gallery;
     }
-    return [{ id: 'fallback', url: '/themes/storefront/assets/img/placeholder.png', alt: props.productName }];
+    return [{ id: 'fallback', url: '/themes/storefront/assets/img/placeholder.svg', alt: props.productName }];
 });
 
 const currentUrl = computed(() => {

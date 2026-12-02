@@ -20,6 +20,7 @@ const breakpoints = {
     640: { slidesPerView: 3, spaceBetween: 16 },
     1024: { slidesPerView: 4, spaceBetween: 18 },
     1280: { slidesPerView: 5, spaceBetween: 20 },
+    1600: { slidesPerView: 6, spaceBetween: 20 },
 };
 </script>
 

@@ -23,7 +23,7 @@ function submit() {
 </script>
 
 <template>
-    <section class="mx-4 lg:mx-4 xl:mx-32 2xl:mx-64 3xl:mx-92 px-0 md:px-4 lg:px-0 tw-py-6">
+    <section class="store-container tw-py-6">
         <div class="tw-bg-gray-900 tw-text-white tw-rounded-xl tw-p-6 sm:tw-p-8 tw-flex tw-flex-col md:tw-flex-row tw-items-center tw-justify-between tw-gap-6">
             <div class="tw-space-y-1 tw-text-center md:tw-text-start">
                 <h2 class="tw-text-lg sm:tw-text-xl tw-font-bold">

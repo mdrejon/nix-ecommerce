@@ -30,7 +30,7 @@ const gridClass = computed(() => {
 </script>
 
 <template>
-    <section v-if="tabs.length" class="mx-4 lg:mx-4 xl:mx-32 2xl:mx-64 3xl:mx-92 px-0 md:px-4 lg:px-0 tw-py-6">
+    <section v-if="tabs.length" class="store-container tw-py-6">
         <div class="tw-flex tw-flex-wrap tw-items-center tw-justify-between tw-gap-3 tw-mb-4 tw-border-b tw-border-gray-200 tw-pb-3">
             <h2 v-if="title" class="tw-text-lg sm:tw-text-xl tw-font-bold tw-text-gray-900">
                 {{ title }}

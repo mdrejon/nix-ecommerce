@@ -3,13 +3,14 @@
 namespace App\Console\Commands;
 
 use Database\Seeders\DemoCatalogSeeder;
+use Database\Seeders\DemoStorefrontMediaSeeder;
 use Illuminate\Console\Command;
 
 class DemoCatalogCommand extends Command
 {
     protected $signature = 'nix:demo-catalog';
 
-    protected $description = 'Import the demo catalogue (63 products with real photos, brands, demo shops) and the demo login accounts.';
+    protected $description = 'Import the demo catalogue (63 products with real photos, brands, demo shops) the demo login accounts, and fill empty storefront image slots (slides, banners, category icons, shop logos).';
 
     /**
      * Execute the console command.
@@ -17,6 +18,7 @@ class DemoCatalogCommand extends Command
     public function handle(): int
     {
         $this->call('db:seed', ['--class' => DemoCatalogSeeder::class, '--force' => true]);
+        $this->call('db:seed', ['--class' => DemoStorefrontMediaSeeder::class, '--force' => true]);
 
         $this->newLine();
         $this->table(['Panel', 'Email', 'Password'], [

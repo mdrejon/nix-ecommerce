@@ -38,7 +38,7 @@ async function copyCode(code) {
 <template>
     <SeoHead :title="t('Available Coupons')" :description="t('Grab the latest discount coupons and save on your next order.')" />
 
-    <div class="mx-4 lg:mx-4 xl:mx-32 2xl:mx-64 3xl:mx-92 px-0 md:px-4 lg:px-0 tw-py-6 tw-space-y-6">
+    <div class="store-container tw-py-6 tw-space-y-6">
         <Breadcrumb :items="[{ label: t('Home'), url: route('home') }, { label: t('Coupons') }]" />
 
         <div>

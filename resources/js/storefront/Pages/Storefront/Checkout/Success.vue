@@ -27,7 +27,7 @@ const isPaymentFailed = computed(
 <template>
     <Head :title="`${t('Order')} #${order.number}`" />
 
-    <div class="mx-4 lg:mx-4 xl:mx-32 2xl:mx-64 3xl:mx-92 px-0 md:px-4 lg:px-0">
+    <div class="store-container">
         <div class="tw-max-w-3xl tw-mx-auto tw-bg-white tw-border tw-border-gray-200 tw-rounded-xl tw-p-6 sm:tw-p-8 tw-space-y-6">
             <div class="tw-text-center tw-space-y-2">
                 <div
