@@ -38,6 +38,15 @@ class SocialLoginTest extends TestCase
         $this->get(route('auth.social.redirect', 'unknown'))->assertNotFound();
     }
 
+    public function test_login_page_lists_only_enabled_social_providers(): void
+    {
+        $this->get('/login')->assertInertia(fn (AssertableInertia $page) => $page->where('settings.social_login', []));
+
+        app(SettingsRepository::class)->set('sso.google_enabled', true);
+
+        $this->get('/login')->assertInertia(fn (AssertableInertia $page) => $page->where('settings.social_login', ['google']));
+    }
+
     public function test_admin_can_configure_sso_and_secrets_are_masked(): void
     {
         $this->actingAs($this->admin)->put(route('admin.settings.sso.update'), [

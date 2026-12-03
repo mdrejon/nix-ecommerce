@@ -21,8 +21,12 @@ use Inertia\Response;
 
 class SellerSignupController extends Controller
 {
-    public function create(): Response
+    public function create(): Response|RedirectResponse
     {
+        if (! config('fortify.registration.seller')) {
+            return redirect()->route('login')->with('error', __('Seller registration is currently closed.'));
+        }
+
         return Inertia::render('Storefront/Auth/SellerSignup');
     }
 

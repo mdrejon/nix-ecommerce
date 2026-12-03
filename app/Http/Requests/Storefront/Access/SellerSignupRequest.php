@@ -9,7 +9,7 @@ class SellerSignupRequest extends FormRequest
 {
     public function authorize(): bool
     {
-        return true;
+        return (bool) config('fortify.registration.seller');
     }
 
     /**

@@ -24,6 +24,8 @@ class CreateNewUser implements CreatesNewUsers
      */
     public function create(array $input): User
     {
+        abort_unless(config('fortify.registration.customer'), 403, __('New account registration is currently closed.'));
+
         Validator::make($input, [
             'name' => ['required', 'string', 'max:150'],
             'email' => ['nullable', 'required_without:phone', 'string', 'email', 'max:191', 'unique:users,email'],

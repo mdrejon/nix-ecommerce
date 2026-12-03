@@ -55,7 +55,7 @@ router.on('navigate', () => {
                 <div class="pcoded-content">
                     <div class="pcoded-inner-content">
                         <div class="main-body">
-                            <div class="page-wrapper">
+                            <div class="page-wrapper" data-page-transition>
                                 <ImpersonationBanner />
                                 <slot />
                             </div>

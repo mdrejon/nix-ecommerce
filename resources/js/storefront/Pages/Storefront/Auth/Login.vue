@@ -1,10 +1,18 @@
 <script setup>
-import { ref } from 'vue';
-import { Head, Link, useForm } from '@inertiajs/vue3';
+import { computed, ref } from 'vue';
+import { Head, Link, useForm, usePage } from '@inertiajs/vue3';
 import { useTrans } from '@shared/composables/useTrans';
 
 const { t } = useTrans();
+const page = usePage();
 const showPassword = ref(false);
+
+const socialProviders = {
+    google: { label: 'Google', icon: 'fab fa-google tw-text-red-500' },
+    facebook: { label: 'Facebook', icon: 'fab fa-facebook tw-text-blue-600' },
+};
+const enabledSocialLogins = computed(() => (page.props.settings?.social_login || []).filter((key) => socialProviders[key]));
+const canRegister = computed(() => Boolean(page.props.settings?.registration?.customer));
 
 const form = useForm({
     email: '',
@@ -93,33 +101,30 @@ function submit() {
             </button>
         </form>
 
-        <div class="tw-relative tw-py-2">
-            <div class="tw-absolute tw-inset-0 tw-flex tw-items-center">
-                <div class="tw-w-full tw-border-t tw-border-gray-200" />
+        <template v-if="enabledSocialLogins.length">
+            <div class="tw-relative tw-py-2">
+                <div class="tw-absolute tw-inset-0 tw-flex tw-items-center">
+                    <div class="tw-w-full tw-border-t tw-border-gray-200" />
+                </div>
+                <div class="tw-relative tw-flex tw-justify-center tw-text-xs">
+                    <span class="tw-px-2 tw-bg-white tw-text-gray-400">{{ t('Or continue with') }}</span>
+                </div>
             </div>
-            <div class="tw-relative tw-flex tw-justify-center tw-text-xs">
-                <span class="tw-px-2 tw-bg-white tw-text-gray-400">{{ t('Or continue with') }}</span>
+
+            <div class="tw-grid tw-gap-2.5" :class="enabledSocialLogins.length > 1 ? 'tw-grid-cols-2' : 'tw-grid-cols-1'">
+                <a
+                    v-for="provider in enabledSocialLogins"
+                    :key="provider"
+                    :href="route('auth.social.redirect', provider)"
+                    class="tw-flex tw-items-center tw-justify-center tw-gap-2 tw-h-9 tw-rounded tw-border tw-border-gray-300 tw-text-xs tw-font-semibold tw-text-gray-700 hover:tw-bg-gray-50"
+                >
+                    <i :class="socialProviders[provider].icon" />
+                    <span>{{ socialProviders[provider].label }}</span>
+                </a>
             </div>
-        </div>
+        </template>
 
-        <div class="tw-grid tw-grid-cols-2 tw-gap-2.5">
-            <a
-                :href="route('auth.social.redirect', 'google')"
-                class="tw-flex tw-items-center tw-justify-center tw-gap-2 tw-h-9 tw-rounded tw-border tw-border-gray-300 tw-text-xs tw-font-semibold tw-text-gray-700 hover:tw-bg-gray-50"
-            >
-                <i class="fab fa-google tw-text-red-500" />
-                <span>Google</span>
-            </a>
-            <a
-                :href="route('auth.social.redirect', 'facebook')"
-                class="tw-flex tw-items-center tw-justify-center tw-gap-2 tw-h-9 tw-rounded tw-border tw-border-gray-300 tw-text-xs tw-font-semibold tw-text-gray-700 hover:tw-bg-gray-50"
-            >
-                <i class="fab fa-facebook tw-text-blue-600" />
-                <span>Facebook</span>
-            </a>
-        </div>
-
-        <p class="tw-text-center tw-text-xs tw-text-gray-600 tw-pt-2">
+        <p v-if="canRegister" class="tw-text-center tw-text-xs tw-text-gray-600 tw-pt-2">
             {{ t("Don't have an account?") }}
             <Link :href="route('register')" class="tw-font-bold tw-text-gray-900 hover:tw-underline">
                 {{ t('Create Account') }}

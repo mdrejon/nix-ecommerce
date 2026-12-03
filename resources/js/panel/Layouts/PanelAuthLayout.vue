@@ -5,7 +5,7 @@ import FlashMessages from '@panel/Components/Layout/FlashMessages.vue';
 <template>
     <div class="auth-wrapper">
         <FlashMessages />
-        <div class="auth-content">
+        <div class="auth-content" data-page-transition>
             <slot />
         </div>
     </div>

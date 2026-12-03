@@ -61,7 +61,7 @@ function logout() {
             </nav>
         </header>
 
-        <main class="container-fluid px-3 pt-3" style="max-width: 1140px">
+        <main class="container-fluid px-3 pt-3" style="max-width: 1140px" data-page-transition>
             <ImpersonationBanner />
             <slot />
         </main>

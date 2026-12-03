@@ -179,6 +179,14 @@ class SharedSettingsBuilder
                 ? ($this->settings->get('recaptcha.site_key') ?: null)
                 : null,
             'modules' => $this->enabledModulesMap(),
+            'registration' => [
+                'customer' => (bool) config('fortify.registration.customer'),
+                'seller' => (bool) config('fortify.registration.seller'),
+            ],
+            'social_login' => array_values(array_filter(
+                SsoConfigLoader::PROVIDERS,
+                fn (string $provider): bool => (bool) $this->settings->get("sso.{$provider}_enabled", false),
+            )),
             'seo' => [
                 'title' => $general['site_name'] ?? config('app.name', 'NIX eCommerce'),
                 'description' => $general['tagline'] ?? null,

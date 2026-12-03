@@ -11,8 +11,8 @@ use Modules\MediaManager\Services\DemoMediaImporter;
 /**
  * Demo hero sliders with real banner photos (database/seeders/demo/uploads/storefront/slides).
  *
- * Safe to re-run: a slider is (re)filled only when it has no slide whose image file exists,
- * so sliders edited in the admin panel are never touched.
+ * Safe to re-run: a slider is (re)filled only when none of its slides shows a working image
+ * other than an earlier demo image, so sliders edited in the admin panel are never touched.
  */
 class SliderSeeder extends Seeder
 {
@@ -20,46 +20,59 @@ class SliderSeeder extends Seeder
      * @var array<string, array{name: string, slides: list<string>}>
      */
     protected const SLIDERS = [
-        'home-page' => ['name' => 'Home Page Slider', 'slides' => ['just-for-you', 'modern-furniture', 'sports-gear', 'wireless-earphones']],
-        'fashion' => ['name' => 'Fashion Slider', 'slides' => ['just-for-you', 'sports-gear']],
-        'fashion-accessories' => ['name' => 'Fashion Accessories Slider', 'slides' => ['wireless-earphones', 'just-for-you']],
-        'grocery' => ['name' => 'Grocery Slider', 'slides' => ['modern-furniture', 'wireless-earphones']],
+        'home-page' => ['name' => 'Home Page Slider', 'slides' => ['fashion-sale', 'gaming-gear', 'wireless-headphones', 'home-living']],
+        'fashion' => ['name' => 'Fashion Slider', 'slides' => ['fashion-sale', 'home-living']],
+        'fashion-accessories' => ['name' => 'Fashion Accessories Slider', 'slides' => ['wireless-headphones', 'fashion-sale']],
+        'grocery' => ['name' => 'Grocery Slider', 'slides' => ['home-living', 'gaming-gear']],
     ];
 
     /**
-     * Slide content. The "just-for-you" artwork already carries its own headline, so that
-     * slide has no text overlay — the whole banner links to the shop instead.
+     * Images of earlier demo sets. A slider that only shows these (or broken images) is
+     * refreshed with the current set; anything uploaded in the admin panel is kept.
+     *
+     * @var list<string>
+     */
+    protected const PREVIOUS_DEMO_IMAGES = [
+        'default-slide.webp',
+        'just-for-you.webp',
+        'modern-furniture.webp',
+        'sports-gear.webp',
+        'wireless-earphones.webp',
+    ];
+
+    /**
+     * Slide content. Photos: Pexels (free for commercial use) — see slides/SOURCES.txt.
      *
      * @var array<string, array{title: ?string, sub_title: ?string, description: ?string, button_title: ?string, button_link: string}>
      */
     protected const SLIDES = [
-        'just-for-you' => [
-            'title' => null,
-            'sub_title' => null,
-            'description' => null,
-            'button_title' => null,
+        'fashion-sale' => [
+            'title' => 'Mega Fashion Sale',
+            'sub_title' => 'New Season',
+            'description' => 'Fresh styles for men and women — up to 30% off this week.',
+            'button_title' => 'Shop Fashion',
             'button_link' => '/search-products?categories=fashion',
         ],
-        'modern-furniture' => [
-            'title' => 'Modern Furniture',
-            'sub_title' => 'Home Living',
-            'description' => 'Flash sale — up to 10% off on sofas, chairs and decor.',
-            'button_title' => 'Shop Now',
-            'button_link' => '/search-products?categories=home-appliances',
+        'gaming-gear' => [
+            'title' => 'Level Up Your Game',
+            'sub_title' => 'Gaming Zone',
+            'description' => 'Consoles, controllers and accessories with official warranty.',
+            'button_title' => 'Shop Gaming',
+            'button_link' => '/search-products?categories=gaming-accessories',
         ],
-        'sports-gear' => [
-            'title' => 'Sports Gear',
-            'sub_title' => 'Ride & Play',
-            'description' => 'Helmets, riding gear and outdoor essentials — up to 30% off.',
-            'button_title' => 'Shop Now',
-            'button_link' => '/search-products?categories=sports-outdoor',
-        ],
-        'wireless-earphones' => [
-            'title' => 'Wireless Earphones',
+        'wireless-headphones' => [
+            'title' => 'Wireless Headphones',
             'sub_title' => 'Gadgets',
-            'description' => 'True wireless sound for work, travel and gaming — up to 30% off.',
-            'button_title' => 'Shop Now',
-            'button_link' => '/search-products?categories=electronic-accessories',
+            'description' => 'Crystal-clear sound for work, travel and play — up to 25% off.',
+            'button_title' => 'Shop Audio',
+            'button_link' => '/search-products?categories=audio',
+        ],
+        'home-living' => [
+            'title' => 'Cozy Home Living',
+            'sub_title' => 'Home & Furniture',
+            'description' => 'Sofas, decor and kitchen essentials for every corner of your home.',
+            'button_title' => 'Shop Home',
+            'button_link' => '/search-products?categories=home-appliances',
         ],
     ];
 
@@ -101,6 +114,7 @@ class SliderSeeder extends Seeder
     {
         return $slider->slides()->with('image')->get()->contains(
             fn (Slide $slide): bool => $slide->image !== null
+                && ! in_array($slide->image->original_name, self::PREVIOUS_DEMO_IMAGES, true)
                 && Storage::disk($slide->image->disk)->exists($slide->image->relativePath()),
         );
     }

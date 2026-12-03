@@ -195,8 +195,42 @@ class AuthenticationTest extends TestCase
             ->assertRedirect(route('delivery.index'));
     }
 
+    public function test_public_sign_up_is_closed_by_default(): void
+    {
+        $this->get('/register')->assertRedirect(route('login'));
+        $this->get('/seller/sign-up')->assertRedirect(route('login'));
+
+        $this->post('/register', [
+            'name' => 'New Buyer',
+            'email' => 'buyer@example.com',
+            'password' => 'Password123!',
+            'password_confirmation' => 'Password123!',
+        ])->assertForbidden();
+
+        $this->post('/seller/sign-up', [
+            'f_name' => 'Jamal',
+            'l_name' => 'Uddin',
+            'email' => 'jamal@shop.test',
+            'phone' => '+8801811111111',
+            'address' => '123 Gulshan Ave',
+            'shop_name' => 'Jamal Electronics',
+            'password' => 'Password123!',
+            'password_confirmation' => 'Password123!',
+        ])->assertForbidden();
+
+        $this->assertDatabaseCount('users', 0);
+
+        $this->get('/login')->assertInertia(fn (Assert $page) => $page
+            ->where('settings.registration.customer', false)
+            ->where('settings.registration.seller', false)
+            ->where('settings.social_login', [])
+        );
+    }
+
     public function test_customer_registration_creates_user_with_customer_role(): void
     {
+        config(['fortify.registration.customer' => true]);
+
         $this->post('/register', [
             'name' => 'New Buyer',
             'email' => 'buyer@example.com',
@@ -211,6 +245,7 @@ class AuthenticationTest extends TestCase
     public function test_seller_sign_up_creates_user_vendor_pivot_and_fires_event(): void
     {
         Event::fake([VendorRegistered::class]);
+        config(['fortify.registration.seller' => true]);
 
         $this->get('/seller/sign-up')
             ->assertOk()

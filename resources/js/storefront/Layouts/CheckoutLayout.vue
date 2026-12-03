@@ -53,7 +53,7 @@ watch(
             </div>
         </header>
 
-        <main class="tw-flex-1 tw-py-8">
+        <main class="tw-flex-1 tw-py-8" data-page-transition>
             <slot />
         </main>
 

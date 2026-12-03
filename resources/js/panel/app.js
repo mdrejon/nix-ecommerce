@@ -1,4 +1,5 @@
 import '../../css/panel/app.css';
+import '../../css/shared/page-transition.css';
 import '@vueform/multiselect/themes/default.css';
 import '@vuepic/vue-datepicker/dist/main.css';
 import 'intl-tel-input/styles';
@@ -9,6 +10,7 @@ import { createPinia } from 'pinia';
 import { ZiggyVue } from 'ziggy-js';
 import { i18n } from '@shared/plugins/i18n';
 import { money } from '@shared/plugins/money';
+import { pageTransition } from '@shared/plugins/pageTransition';
 import { makeResolver } from '@shared/resolvePage';
 import AdminLayout from './Layouts/AdminLayout.vue';
 import VendorLayout from './Layouts/VendorLayout.vue';
@@ -47,9 +49,11 @@ createInertiaApp({
             .use(ZiggyVue)
             .use(i18n)
             .use(money)
+            .use(pageTransition)
             .mount(el);
     },
     progress: {
         color: '#fcca19',
+        delay: 150,
     },
 });

@@ -114,7 +114,7 @@ function logout() {
                                 class="tw-text-[#fcca19] hover:tw-underline"
                                 @click="ui.closeMobileNav()"
                             >
-                                {{ t('Register or login now') }}
+                                {{ settings.registration?.customer ? t('Register or login now') : t('Login now') }}
                             </Link>
                         </div>
                     </div>
@@ -165,7 +165,7 @@ function logout() {
                                     </span>
                                 </Link>
                             </li>
-                            <li>
+                            <li v-if="settings.registration?.seller">
                                 <Link
                                     :href="route('seller.signup')"
                                     class="tw-block tw-py-1 tw-text-gray-200 hover:tw-text-[#fcca19]"

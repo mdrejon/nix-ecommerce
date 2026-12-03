@@ -72,6 +72,21 @@ class DemoStorefrontMediaSeederTest extends TestCase
         $this->assertNotContains($missing->id, $slides->pluck('image_id')->all());
     }
 
+    public function test_a_slider_still_showing_an_earlier_demo_image_gets_the_current_photos(): void
+    {
+        $slider = Slider::query()->create(['name' => 'Fashion Slider', 'slug' => 'fashion', 'is_active' => true]);
+        $old = $this->media('just-for-you.webp');
+        Storage::disk('public')->put($old->relativePath(), 'old demo');
+        $slider->slides()->create(['title' => 'Old', 'image_id' => $old->id, 'sort_order' => 0, 'is_active' => true]);
+
+        $this->seed(DemoStorefrontMediaSeeder::class);
+
+        $this->assertSame(
+            ['fashion-sale.webp', 'home-living.webp'],
+            $slider->slides()->with('image')->orderBy('sort_order')->get()->map(fn (Slide $slide) => $slide->image->original_name)->all(),
+        );
+    }
+
     public function test_images_set_in_the_admin_panel_are_kept_and_reruns_add_nothing(): void
     {
         $custom = $this->media('my-slide.webp');

@@ -26,7 +26,7 @@ const footerCol1 = computed(() => {
     return [
         { id: 'f1-1', label: t('About Us'), url: '/page/about-us' },
         { id: 'f1-2', label: t('Track Order'), url: route('track-order') },
-        { id: 'f1-3', label: t('Be a seller'), url: route('seller.signup') },
+        ...(settings.value.registration?.seller ? [{ id: 'f1-3', label: t('Be a seller'), url: route('seller.signup') }] : []),
     ];
 });
 
@@ -76,7 +76,7 @@ const activeSocials = computed(() => {
         <div class="store-container tw-py-12">
             <div class="tw-grid tw-grid-cols-1 md:tw-grid-cols-2 lg:tw-grid-cols-12 tw-gap-8">
                 <!-- Brand & Contact -->
-                <div class="lg:tw-col-span-4 tw-space-y-4">
+                <div class="lg:tw-col-span-3 tw-space-y-4">
                     <Link :href="route('home')" class="tw-inline-block">
                         <img
                             :src="logoDarkUrl"
@@ -133,7 +133,7 @@ const activeSocials = computed(() => {
                 </div>
 
                 <!-- Newsletter -->
-                <div class="md:tw-col-span-2 lg:tw-col-span-2">
+                <div class="md:tw-col-span-2 lg:tw-col-span-3 tw-min-w-0">
                     <Newsletter />
                 </div>
             </div>

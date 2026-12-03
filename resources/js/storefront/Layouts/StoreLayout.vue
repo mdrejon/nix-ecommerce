@@ -71,7 +71,7 @@ function leaveImpersonation() {
 
         <MobileNav />
 
-        <main class="tw-flex-1">
+        <main class="tw-flex-1" data-page-transition>
             <slot />
         </main>
 

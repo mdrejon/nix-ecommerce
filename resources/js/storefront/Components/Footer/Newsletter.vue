@@ -33,7 +33,7 @@ function submit() {
                 type="email"
                 required
                 :placeholder="t('Enter your email')"
-                class="tw-flex-1 tw-h-10 tw-px-3 tw-text-xs tw-rounded tw-bg-white/10 tw-border tw-border-white/15 tw-text-white tw-placeholder-gray-400 focus:tw-outline-none focus:tw-border-[#fcca19]"
+                class="tw-flex-1 tw-min-w-0 tw-w-full tw-h-10 tw-px-3 tw-text-xs tw-rounded tw-bg-white/10 tw-border tw-border-white/15 tw-text-white tw-placeholder-gray-400 focus:tw-outline-none focus:tw-border-[#fcca19]"
             />
             <button
                 type="submit"

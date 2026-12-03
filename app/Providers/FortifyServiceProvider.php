@@ -45,7 +45,9 @@ class FortifyServiceProvider extends ServiceProvider
         Fortify::redirectUserForTwoFactorAuthenticationUsing(RedirectIfTwoFactorAuthenticatable::class);
 
         Fortify::loginView(fn () => Inertia::render('Storefront/Auth/Login'));
-        Fortify::registerView(fn () => Inertia::render('Storefront/Auth/Register'));
+        Fortify::registerView(fn () => config('fortify.registration.customer')
+            ? Inertia::render('Storefront/Auth/Register')
+            : redirect()->route('login')->with('error', __('New account registration is currently closed.')));
         Fortify::requestPasswordResetLinkView(fn () => Inertia::render('Storefront/Auth/ForgotPassword'));
         Fortify::resetPasswordView(fn (Request $request) => Inertia::render('Storefront/Auth/ResetPassword', [
             'email' => $request->input('email'),

@@ -169,4 +169,20 @@ return [
         Features::updatePasswords(),
     ],
 
+    /*
+    |--------------------------------------------------------------------------
+    | Public Sign-up
+    |--------------------------------------------------------------------------
+    |
+    | Self sign-up for customers (/register) and sellers (/seller/sign-up).
+    | Both are closed unless switched on in the environment; accounts can
+    | still be created from the admin and vendor panels.
+    |
+    */
+
+    'registration' => [
+        'customer' => (bool) env('CUSTOMER_REGISTRATION_ENABLED', false),
+        'seller' => (bool) env('SELLER_REGISTRATION_ENABLED', false),
+    ],
+
 ];

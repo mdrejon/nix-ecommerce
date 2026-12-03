@@ -1,9 +1,10 @@
 <script setup>
 import { ref } from 'vue';
-import { Head, Link, useForm } from '@inertiajs/vue3';
+import { Head, Link, useForm, usePage } from '@inertiajs/vue3';
 import { useTrans } from '@shared/composables/useTrans';
 
 const { t } = useTrans();
+const page = usePage();
 const showPassword = ref(false);
 
 const form = useForm({
@@ -124,7 +125,7 @@ function submit() {
                     {{ t('Sign In') }}
                 </Link>
             </p>
-            <p>
+            <p v-if="page.props.settings?.registration?.seller">
                 {{ t('Want to sell with us?') }}
                 <Link :href="route('seller.signup')" class="tw-font-bold tw-text-amber-700 hover:tw-underline">
                     {{ t('Register as Seller') }}

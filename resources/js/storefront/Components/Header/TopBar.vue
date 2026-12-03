@@ -48,6 +48,7 @@ function switchLocale(code) {
             <div class="tw-flex tw-items-center tw-justify-between tw-h-9 tw-text-xs">
                 <div class="tw-flex tw-items-center tw-gap-4">
                     <Link
+                        v-if="settings.registration?.seller"
                         :href="route('seller.signup')"
                         class="tw-font-medium tw-text-gray-900 hover:tw-underline tw-flex tw-items-center tw-gap-1.5"
                     >
